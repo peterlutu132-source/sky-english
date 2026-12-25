@@ -33,5 +33,5 @@ self.addEventListener("message",e=>e.waitUntil((async()=>{const c=await caches.o
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(e.request);if(h&&/\\.(mp3|png|webp)$/.test(e.request.url))return h;try{const r=await fetch(e.request.url,{cache:'no-cache'});if(r.ok&&new URL(e.request.url).origin===location.origin)c.put(e.request,r.clone());return r}catch(x){return h||c.match("./")}})())});
 ''')
 for n in(180,512):im=Image.open('icon.png').convert('RGB').resize((n,n),Image.LANCZOS);im.save(f'../site/icon-{n}.png')
-for n in('maplibre-gl.mjs','maplibre-gl-worker.mjs','maplibre-gl.css'):shutil.copy(n,'../site/'+n)
+for n in('maplibre-gl.js','maplibre-gl-worker.js','maplibre-gl.css'):shutil.copy(n,'../site/'+n)
 import subprocess,sys;subprocess.run([sys.executable,'build_friend.py'],check=True)
