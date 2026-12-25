@@ -15,16 +15,16 @@ print('clips',len(M),'missing',len(J)-len(M))
 s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s);s=re.sub(r'<link rel="stylesheet" href="https://fonts[^>]*>\n','',s)
 r('content="width=device-width,initial-scale=1"','content="width=device-width,initial-scale=1,viewport-fit=cover"')
 r('</title>','''</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#ffcf1a" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#3a2f08" media="(prefers-color-scheme:dark)">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffc91a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SKY Power">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">''')
-r('<button id="good">','<button id="rec" hidden>录音对比</button><button id="good">')
+r('<!--rec-->','<button id="rec" hidden>录音对比</button>')
 r('<script>\n/* 场景数据',open('shim.html').read().replace('__MAP__',json.dumps(M,ensure_ascii=False).replace('<','\\u003c'))+'<script>\n/* 场景数据')
 open('../site/index.html','w').write(s)
 import shutil;
 for n in ('news','books','cases','masters'):json.load(open(n+'.json'));shutil.copy(n+'.json',f'../site/{n}.json')
-json.dump({"name":"SKY Power","short_name":"SKY Power","start_url":"./","display":"standalone","background_color":"#ffcf1a","theme_color":"#ffcf1a","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(180,512)]},open('../site/manifest.json','w'),ensure_ascii=False)
-open('../site/sw.js','w').write('''const C="sky-v2";
+json.dump({"name":"SKY Power","short_name":"SKY Power","start_url":"./","display":"standalone","background_color":"#ffc91a","theme_color":"#ffc91a","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(180,512)]},open('../site/manifest.json','w'),ensure_ascii=False)
+open('../site/sw.js','w').write('''const C="sky-v3";
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","manifest.json","icon-180.png"])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("message",e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const i of e.data){const u="a/"+i+".mp3";if(!await c.match(u))try{await c.add(u)}catch(x){}}})()));
