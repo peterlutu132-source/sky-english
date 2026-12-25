@@ -1,0 +1,168 @@
+{
+ "editions": [
+  {
+   "id": "2026-12-25",
+   "label": "12 月 25 日 周五",
+   "asof": "越南时间 12 月 25 日晚",
+   "key": [
+    "美联储 12 月加息后，市场大多押注 1 月还会再加一次。",
+    "比特币反弹到 5 万美元附近，但情绪仍是“极度恐惧”。",
+    "越南交易所披露新规已生效，截至 12 月初首张牌照还没发出。"
+   ],
+   "items": [
+    {
+     "cat": "宏观",
+     "conf": "多家来源",
+     "title": "美联储仍在加息路上，10 年期美债收益率站上 5%",
+     "fact": "12 月会议一致决定加息 25 个基点，利率区间到 4.00%～4.25%。11 月核心 PCE 通胀同比 3.4%，略高于预期。有市场统计显示，1 月再加息的概率约 85%。",
+     "why": "利率高、美元强，通常会压低风险资产的估值，新兴市场的资金也更紧。现在股市在涨、债券收益率也高，两者能不能并存，要看通胀是否回落。",
+     "watch": "12 月 30 日（周三）公布的美联储会议纪要。",
+     "src": [
+      [
+       "XTB",
+       "https://www.xtb.com/en/market-analysis/three-markets-to-watch-next-week-24-12-2026"
+      ],
+      [
+       "Investrade",
+       "https://investrade.com/market-review-december-24-2026/"
+      ],
+      [
+       "路透 / Investing.com",
+       "https://www.investing.com/news/economy-news/investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year-5103739"
+      ]
+     ]
+    },
+    {
+     "cat": "宏观",
+     "conf": "多家来源",
+     "title": "中美贸易休战延长六个月",
+     "fact": "美方的贝森特和格里尔宣布，中美贸易休战再延长六个月。",
+     "why": "短期少了一个突发风险，有利于市场情绪和跨境供应链。但这是延期，不是解决，半年后同样的问题会再回来。",
+     "watch": "双方是否公布具体条款，以及明年年中的新期限。",
+     "src": [
+      [
+       "CNBC",
+       "https://www.cnbc.com/video/2026/12/24/the-pre-market-rundown-december-24-2026.html"
+      ],
+      [
+       "Geopolitics Daily",
+       "https://fontesablaze.substack.com/p/geopolitics-daily-thursday-dec-24"
+      ]
+     ]
+    },
+    {
+     "cat": "地缘",
+     "conf": "多家来源",
+     "title": "油价回落到 90 美元附近，但中东航运袭击没停",
+     "fact": "特朗普排除立即对伊朗动武后，油价周三跌超 3%。周四布伦特收在 90.80 美元。同一时间，阿曼外海仍有油轮遇袭。",
+     "why": "市场押注的是“不会马上升级”，不是风险消失。油价比一年前高出不少，会继续推高通胀，也就影响加息节奏。",
+     "watch": "霍尔木兹海峡的通航情况，以及节后开盘的油价反应。",
+     "src": [
+      [
+       "The Company Chronicle（引路透）",
+       "https://thecompanychronicle.com/story/oil-brent-wti-christmas-eve-settle-december-24-2026"
+      ],
+      [
+       "DTN",
+       "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/24/oil-ends-christmas-week-lower-amid"
+      ]
+     ]
+    },
+    {
+     "cat": "加密",
+     "conf": "多家来源，数字有出入",
+     "title": "比特币反弹到 5 万美元附近，需求仍偏弱",
+     "fact": "比特币圣诞节当天上涨约 4%～5%，各家报价在 4.9 万到 5.03 万美元之间。当天有约 90 亿到 100 亿美元的期权到期。恐惧与贪婪指数为 15，仍属“极度恐惧”。",
+     "why": "多家报道把上涨归因于空头回补和风险情绪好转，不是大量新资金入场。节日期间成交薄，涨跌都容易被放大。",
+     "watch": "节后现货 ETF 资金是否持续流入，比单日涨幅更说明问题。",
+     "src": [
+      [
+       "KuCoin",
+       "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-25-2026"
+      ],
+      [
+       "首尔经济日报",
+       "https://en.sedaily.com/finance/2026/12/25/bitcoin-jumps-5-percent-on-christmas-nears-50000"
+      ],
+      [
+       "FX Leaders",
+       "https://fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry"
+      ]
+     ]
+    },
+    {
+     "cat": "市场监管",
+     "conf": "多家来源",
+     "title": "越南：交易所披露新规 12 月 18 日生效",
+     "fact": "财政部第 165/2026/TT-BTC 号通告要求持牌平台每天 15 点前报送前一日交易数据，技术故障 24 小时内上报。加密服务也从 12 月 1 日起纳入反洗钱法范围。截至 12 月 1 日，首张交易所牌照还没有发出。",
+     "why": "规则先于牌照落地，说明监管在为持牌市场铺路。对依赖境外平台的业务，牌照发出后的过渡安排是关键变量，合规和客户沟通要提前准备。",
+     "watch": "首张牌照何时发出，以及之后对境外平台用户的过渡要求。具体义务请让当地律师确认。",
+     "src": [
+      [
+       "crypto.news",
+       "https://crypto.news/vietnam-crypto-reporting-disclosure-regulations/"
+      ],
+      [
+       "Blockwarp",
+       "https://blockwarp.io/blog/vietnam-december-2026-crypto-fintech-market-entry"
+      ],
+      [
+       "Achivx",
+       "https://achivx.org/regulation/vietnam/"
+      ]
+     ]
+    },
+    {
+     "cat": "市场监管",
+     "conf": "单一来源，待核实",
+     "title": "迪拜：Bitget 据报获得 VARA 交易所牌照",
+     "fact": "据 Coinpedia 整理的时间线，VARA 于 12 月 18 日向 BTGT MENA FZE（Bitget）发放牌照，涵盖现货和杠杆交易服务。",
+     "why": "如果属实，又多一家国际平台以持牌身份进入迪拜，当地获客竞争会更激烈，“是否持牌”也会更常成为客户的第一个问题。",
+     "watch": "在 VARA 官网的持牌名单里核对该公司和业务范围。",
+     "src": [
+      [
+       "Coinpedia",
+       "https://coinpedia.org/cryptocurrency-regulation/cryptocurrency-regulations-dubai/"
+      ]
+     ]
+    },
+    {
+     "cat": "市场监管",
+     "conf": "多家来源",
+     "title": "阿根廷：交易平台月报已开始，税务申报也扩到加密资产",
+     "fact": "CNV 第 1172/2026 号决议设定了最低净资产和客户资产隔离等要求，登记的服务商从 11 月起按月报送。12 月 23 日又公布了第 5938/2026 号税务决议，把数字货币纳入金融账户申报框架。",
+     "why": "阿根廷走的是登记制，进入门槛低于牌照制，但持续申报的工作量在增加。筹备当地业务时，要把合规人力算进成本。",
+     "watch": "针对加密交易的单独申报细则。面向当地用户推广前，先确认是否需要登记。",
+     "src": [
+      [
+       "Crypto Assets 监管追踪",
+       "https://cryptoassets.gi/jurisdictions/argentina/"
+      ],
+      [
+       "crypto.news",
+       "https://crypto.news/argentina-crypto-tax-reporting-financial-accounts-2027/"
+      ]
+     ]
+    },
+    {
+     "cat": "AI",
+     "conf": "多家来源",
+     "title": "OpenAI 发布可长时间工作的新模型，同时呼吁设立联邦监管机构",
+     "fact": "OpenAI 在 12 月 11 日发布 GPT-6.3 Astra，可直接处理音频和视频，并有一个最长能连续工作 24 小时的模式。CEO 奥特曼还呼吁由联邦机构监管 AI。",
+     "why": "竞争重点从“回答得好”转到“能独立把活干完”。对运营团队，先受影响的可能是剪辑、资料整理、数据汇总这类步骤清楚的工作。",
+     "watch": "长时间任务在真实工作里的出错率，别只看发布会演示。",
+     "src": [
+      [
+       "GoRemy 周报",
+       "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
+      ],
+      [
+       "CNBC",
+       "https://www.cnbc.com/video/2026/12/24/the-pre-market-rundown-december-24-2026.html"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

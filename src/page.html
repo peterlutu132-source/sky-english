@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SKY终身学习</title>
-<meta name="claude:search" content="英语口语跟读工具：按工作、迪拜、阿根廷和国外生活场景分组的中英对话与词汇，可听原音、慢速、连续跟读、角色扮演，用麦克风跟读后逐词标出漏读的词。另有词汇复习卡和与 Claude 自由对练。黄底黑字红色强调的招牌风格。English speaking practice, shadowing, flashcards, role-play.">
+<title>SKY Power</title>
+<meta name="claude:search" content="个人成长工具，分语言、认知、资讯、锻炼四个模块，首页是每日习惯清单。语言：英语和西班牙语场景跟读、角色扮演、间隔复习。认知：书籍精读计划、商业案例拆解、投资人观点、思维工具。资讯：带来源的简报。锻炼：徒手动作计时跟练。黄底黑字红色强调。Habit tracker, language shadowing, reading plan, home workout timer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16130b);--ink:light-dark(#1b1708,#f6efd9);--sub:light-dark(#625a40,#b9ae8c);--sun:light-dark(#ffcf1a,#3a2f08);--line:light-dark(#e4dcc0,#3b3420);--red:light-dark(#c81e14,#ff7a66);--btn:light-dark(#c81e14,#d2382a);--soft:light-dark(#fff6d2,#221d10);--ok:light-dark(#14713d,#6fd397)}
@@ -29,19 +29,22 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 .top .row{justify-content:space-between}
 .stat b{font-size:22px;font-weight:800}
 .tabs{display:flex;gap:4px;margin-top:14px}
+@media(max-width:560px){.tabs button{flex:1;padding-inline:4px}}
 .tabs button{border:0;border-radius:8px 8px 0 0;font-weight:600}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .rail{display:flex;gap:8px;overflow-x:auto;padding-block:14px;scrollbar-width:thin}
-.groups{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:12px}
+.groups{display:flex;flex-wrap:wrap;gap:4px 18px;}
+.sub2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:12px}
 .groups button{border:0;border-radius:0;padding:8px 2px;border-bottom:3px solid transparent;color:var(--sub);font-weight:600}
-.groups button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:var(--red)}
+.groups button[aria-selected=true]{background:none;color:var(--ink);border-bottom-color:var(--red)}
 .rail button{flex:none;font-size:15px}
 </style>
 <header class="top"><div class="w">
-<div class="row"><h1>SKY终身学习</h1><div class="stat">今天 <b id="sToday">0</b> 次　连续 <b id="sStreak">0</b> 天</div></div>
-<div class="tabs" role="tablist"><button role="tab" id="t-talk" aria-selected="true">对话跟读</button><button role="tab" id="t-words" aria-selected="false">词汇</button><button role="tab" id="t-free" aria-selected="false">自由对练</button></div>
+<div class="row"><h1>SKY Power</h1><div class="stat">今天 <b id="sToday">0</b>/4　连续 <b id="sStreak">0</b> 天</div></div>
+<div class="tabs" role="tablist"><button role="tab" id="m-home" aria-selected="true">今日</button><button role="tab" id="m-lang" aria-selected="false">语言</button><button role="tab" id="m-mind" aria-selected="false">认知</button><button role="tab" id="m-news" aria-selected="false">资讯</button><button role="tab" id="m-body" aria-selected="false">锻炼</button></div>
 </div></header>
-<nav class="w groups" id="groups" aria-label="分组"></nav>
+<nav class="w sub2" id="langNav" aria-label="语言学习"><div class="groups"><button id="t-talk">对话跟读</button><button id="t-words">复习</button><button id="t-free">自由对练</button></div><div class="row"><select id="lang" aria-label="学习语言"><option value="en">英语</option><option value="es">西班牙语</option></select><select id="region" aria-label="场景分组"></select></div></nav>
+<nav class="w sub2" id="mindNav" aria-label="认知提升" hidden><div class="groups"><button id="k-book">书籍</button><button id="k-case">案例</button><button id="k-master">大牛</button><button id="k-tool">思维工具</button></div></nav>
 <nav class="w rail" id="rail" aria-label="场景"></nav>
 
 <style>
@@ -56,6 +59,9 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 .live{outline:4px solid var(--btn)}
 .msg{min-height:26px;margin:0}
 .bar{padding-block:14px;justify-content:space-between}
+.plan{margin:4px 0 22px}.plan>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.plan button{text-align:start;padding:8px 12px;line-height:1.35;font-weight:600}.plan button small{display:block;font-weight:400;color:var(--sub);font-size:13px}.plan button.done{background:var(--soft);border-color:var(--ok);color:var(--ok)}
+@media(max-width:600px){.plan>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lines{list-style:none;margin:0 0 56px;padding:0;border-top:1.5px solid var(--ink)}
 .lines button{display:grid;grid-template-columns:56px minmax(0,1fr) 52px;gap:10px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 8px}
 .lines button[aria-current=true]{background:var(--soft)}
@@ -63,6 +69,18 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 .lines small{display:block;color:var(--sub);font-size:14px}
 </style>
 <main>
+<style>
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:14px}.week i{display:block;height:34px;border-radius:8px;margin-top:4px;background:var(--bg);font-style:normal;line-height:34px;font-weight:700}.week .on{background:var(--ink);color:var(--bg)}.week .now{outline:3px solid var(--btn)}
+#p-home{padding-block:18px 56px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;border-bottom:1px solid var(--line);padding-block:18px}
+.task h3{font-size:21px;margin:0}.task p{margin:2px 0;max-width:38em}.task.ok h3{color:var(--ok)}.task select{min-height:44px;font-size:16px}
+</style>
+<section class="w" id="p-home" hidden>
+<div class="stage" style="min-height:0"><p class="big" id="hTitle" style="flex:none"></p><div class="week" id="week"></div><p id="hMsg" style="margin:0"></p>
+<div class="row"><button id="mini" aria-pressed="false">今天很忙，用 5 分钟版</button></div></div>
+<div id="tasks"></div>
+<h2 style="margin-top:28px">习惯规则</h2><p class="sub" style="max-width:44em">一天完成任意 2 项就算达标。偶尔断一天不清零，连断两天才重新计。把每项绑在一个已有的习惯后面，比靠意志力更容易坚持；忙的时候做 5 分钟版，保住节奏最重要。</p>
+</section>
 <section class="w" id="p-talk">
 <div class="stage" id="stage">
 <div class="row" style="justify-content:space-between"><span class="who" id="who"></span><span id="pos"></span></div>
@@ -74,6 +92,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 <div class="row bar"><div class="row"><button id="auto" aria-pressed="false">连续跟读</button><button id="role" aria-pressed="false">角色扮演</button><button id="hideZh" aria-pressed="false">隐藏中文</button></div>
 <label class="sub">语速 <select id="rate"><option value="0.75">慢</option><option value="0.9">稍慢</option><option value="1">正常</option><option value="1.2">快</option></select></label></div>
 <p class="sub" id="modeTip" style="margin-top:0"></p>
+<div class="plan"><b id="plTitle"></b><div id="plan"></div></div>
 <div class="row" style="justify-content:space-between"><h2 id="scTitle"></h2><button id="delScene" hidden>删除这个场景</button></div>
 <ol class="lines" id="lines"></ol>
 </section>
@@ -90,7 +109,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 <section class="w" id="p-words" hidden>
 <div class="stage card"><div id="wLeft"></div><p class="big" id="wEn" lang="en"></p><p class="ipa" id="wIpa"></p><p class="zh" id="wZh"></p><p class="msg" id="wMsg" aria-live="polite"></p>
 <div class="row"><button class="main" id="wPlay">听发音</button><button id="wMic" class="main" hidden>跟读</button><button id="wShow">看释义</button><button id="wNo">不熟</button><button id="wYes">记住了</button></div></div>
-<div class="row bar"><div class="row"><button id="scopeOne" aria-pressed="true">本场景</button><button id="scopeAll" aria-pressed="false">全部场景</button></div><input id="q" type="search" placeholder="搜单词或中文" aria-label="搜索词汇"></div>
+<div class="row bar"><div class="row"><button id="scopeMix" aria-pressed="false">每日混练</button><button id="scopeOne" aria-pressed="true">本场景</button><button id="scopeAll" aria-pressed="false">全部场景</button></div><input id="q" type="search" placeholder="搜单词或中文" aria-label="搜索词汇"></div>
 <div class="vl" id="vl"></div>
 </section>
 
@@ -106,12 +125,75 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 </style>
 <section class="w two" id="p-free" hidden>
 <div><h2>围绕当前场景，跟 Claude 聊</h2><div class="chat" id="chat" aria-live="polite"></div>
-<textarea id="say" rows="2" placeholder="用英语说或输入；不会的词直接写中文" aria-label="你的回答"></textarea>
+<textarea id="say" rows="2" placeholder="用正在学的语言说或输入；不会的词直接写中文" aria-label="你的回答"></textarea>
 <div class="row"><button class="main" id="send">发送</button><button id="sayMic" hidden>用语音说</button><button id="restart">重新开始</button></div></div>
-<div><h2>加一个自己的场景</h2><p class="sub">写清楚跟谁、为了什么事，Claude 会生成对话和词汇，之后同样能跟读、复习。</p>
+<div><h2>加一个自己的场景</h2><p class="sub">写清楚跟谁、为了什么事，Claude 会按当前选的语言生成对话和词汇，之后同样能跟读、复习。</p>
 <textarea id="idea" rows="4" placeholder="例：跟阿根廷的 MCN 谈主播分成" aria-label="场景描述"></textarea>
 <button class="main" id="make">生成场景</button><p class="msg" id="mkMsg" aria-live="polite"></p></div>
 </section>
+
+<style>
+.les{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 36px;padding-block:22px}
+@media(max-width:700px){.les{grid-template-columns:minmax(0,1fr)}}
+.les h3{font-size:18px;margin:14px 0 4px}.les p{margin:0;max-width:34em}
+.les .opts{display:grid;gap:8px;margin-top:12px}.opts button{text-align:start}
+.opts .right{border-color:var(--ok);color:var(--ok);font-weight:600;opacity:1}.opts .wrong{border-color:var(--red);color:var(--red);opacity:1}
+.les textarea{width:100%;margin-top:10px}
+.enline{font-size:19px;font-weight:600;margin:0}
+.ll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;padding-bottom:48px}
+.ll h3{grid-column:1/-1;font-size:16px;margin:18px 0 4px}
+.ll button{display:flex;justify-content:space-between;gap:10px;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 8px}
+.ll button[aria-current=true]{background:var(--soft);font-weight:600}
+</style>
+<section class="w" id="p-learn" hidden style="padding-top:18px">
+<div class="stage" style="min-height:0"><div class="row" style="justify-content:space-between"><span class="who" id="lGroup"></span><span id="lPos"></span></div>
+<p class="big" id="lName" style="flex:none"></p><p class="zh" id="lSum"></p>
+<div><p class="enline" id="lEn" lang="en"></p><p class="sub" id="lZh" style="margin:0;color:inherit"></p></div>
+<p class="msg" id="lMsg" aria-live="polite"></p>
+<div class="row"><button class="main" id="lPlay">听英文</button><button id="lPrev">上一课</button><button id="lNext">下一课</button><button id="lDue">去复习</button></div></div>
+<div class="les"><div><h3>讲解</h3><p id="lBody"></p><h3>例子</h3><p id="lEx"></p><h3>用起来</h3><p id="lTodo"></p><textarea id="lNote" rows="4" placeholder="写在这里，自动保存" aria-label="我的笔记"></textarea></div>
+<div><h3>判断题</h3><p id="lQ"></p><div class="opts" id="lOpts"></div><p id="lWhy" style="margin-top:12px" aria-live="polite"></p></div></div>
+<h2 id="lTitle"></h2><div class="ll" id="lList"></div>
+</section>
+
+<style>
+#newsTop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;padding-block:20px 6px}#newsTop h2{font-size:28px;font-weight:800;margin:0}
+#cats{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px}
+.key{background:var(--sun);border-radius:14px;padding:18px 22px;margin-block:8px}.key ul{margin:6px 0 0;padding-left:20px}.key li{margin-block:6px;font-weight:600}
+#newsList article{border-top:1.5px solid var(--ink);padding-block:18px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 20px}
+#newsList h3{font-size:21px;line-height:1.3;margin:0 0 8px}#newsList p{margin:0 0 8px;max-width:42em}#newsList b.k{color:var(--red)}
+#newsList .src{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}#newsList a{color:inherit;padding-block:8px}
+@media(max-width:600px){#newsList article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w" id="p-news" hidden style="padding-bottom:48px">
+<div id="newsTop"><h2 id="nTitle">SKY资讯</h2><select id="nEd" aria-label="选择期数"></select></div>
+<p class="sub" id="nMeta" style="margin:0" aria-live="polite"></p>
+<div id="cats"></div><div class="key" id="nKey" hidden><b>先看这几条</b><ul id="nKeys"></ul></div><div id="newsList"></div>
+<div class="item"><h2>我的判断</h2><p class="sub" style="max-width:42em">读完写一句：哪条最影响我？我预计会发生什么，多久能验证？过几期翻回来对照，判断力就是这样练出来的。</p><textarea id="nNote" rows="3" style="width:100%" aria-label="我的判断"></textarea><button class="main" id="nSave" style="margin-top:10px">记下判断，完成今天的资讯</button><span id="nOk" class="sub" aria-live="polite" style="margin-left:10px"></span></div>
+<p class="sub">内容来自公开报道的整理和分析，不是内幕消息，也不构成投资建议。重要决定请点开来源核对。</p>
+</section>
+
+<style>
+.deep{padding-block:18px 56px}.deep .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 36px}
+@media(max-width:700px){.deep .two2{grid-template-columns:minmax(0,1fr)}}
+.deep h3{font-size:18px;margin:18px 0 4px}.deep p,.deep li{max-width:42em}.deep p{margin:0 0 8px}.deep textarea{width:100%;margin-top:8px}
+.classic{font:19px/1.95 "Noto Serif SC","Songti SC","STSong",serif;background:var(--soft);border-radius:14px;padding:18px 22px;margin-block:14px}.classic p{max-width:36em;margin-bottom:12px}
+.deep .row+.sub{margin-top:10px}.days{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.days button{min-width:48px;padding-inline:10px}.days .done{border-color:var(--ok);color:var(--ok)}.days button[aria-pressed=true].done{color:var(--bg);background:var(--ok)}
+.src2{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.src2 a{color:inherit;padding-block:10px}
+.item{border-top:1.5px solid var(--ink);padding-block:18px}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
+.mv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding-block:14px}.mv p{font-size:14px;margin:2px 0}
+.fig{width:100%;aspect-ratio:1;background:var(--sun);border-radius:12px;display:block}.fig g{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.fig .pr{stroke:var(--red);stroke-width:3}.fig circle{fill:var(--ink);stroke:none}
+.fig .b{animation:bb 2.4s steps(1) infinite}.fig .a{animation:aa 2.4s steps(1) infinite}@keyframes aa{50%{opacity:0}}@keyframes bb{0%{opacity:0}50%{opacity:1}}
+.go{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}.go .fig{background:var(--bg)}#bClock{font-size:clamp(64px,14vw,120px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.go{grid-template-columns:minmax(0,1fr)}.go .fig{max-width:210px;margin:auto}}
+.warn{border:2px solid var(--red);border-radius:12px;padding:14px 18px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){.fig .b{opacity:0}}
+</style>
+<section class="w deep" id="p-deep" hidden></section>
+<section class="w deep" id="p-body" hidden>
+<div class="stage" id="bRun" style="min-height:0" hidden><div class="go"><div id="bFig"></div><div><b id="bPos"></b><p class="big" id="bName" style="font-size:32px"></p><div id="bClock" role="timer">0</div><p id="bHow" style="margin:6px 0"></p><div class="row"><button class="main" id="bPause">暂停</button><button id="bSkip">下一个</button><button id="bStop">结束</button></div></div></div></div>
+<div id="bHome"></div></section>
 </main>
 
 <script>
@@ -339,15 +421,188 @@ words:[["SIM card","ˈsɪm kɑːrd","手机卡","Where can I buy a SIM card?"],[
 [1,"Can I have a copy for my embassy and insurance?","能给我一份副本吗？交给使馆和保险用。"],
 [1,"Is there someone here who speaks Chinese?","这里有会说中文的人吗？"]],
 words:[["stolen","ˈstoʊlən","被偷的","My wallet was stolen."],["police report","pəˈliːs rɪˌpɔːrt","报案记录","I need a police report."],["embassy","ˈembəsi","大使馆","Call the embassy first."],["fill in","ˌfɪl ˈɪn","填写","Please fill in this form."],["lost and found","ˌlɔːst ən ˈfaʊnd","失物招领处","Try the lost and found."],["block a card","ˌblɑːk ə ˈkɑːrd","冻结卡片","I need to block a card."],["witness","ˈwɪtnəs","目击者","Did any witness see it?"],["interpreter","ɪnˈtɜːrprɪtər","口译员","I need an interpreter."]]});
-for(const s of SCENES)s.g=s.g||(["food","trip"].includes(s.id)?"国外生活":"工作");
+/* 认知课程。opts 里第 a 个（从 0 数）是正确答案 */
+const LESSONS=[
+{id:"m-confirm",m:"mind",g:"看清事实",name:"确认偏误",en:"confirmation bias",line:"Look for evidence that you are wrong.",lineZh:"去找能证明自己错了的证据。",
+sum:"人会自动寻找支持自己想法的信息，忽略反面的。",body:"越有经验、越有立场，越容易中招。破解办法不是“保持客观”，而是主动去找反面证据，并提前写下：看到什么我就改主意。",ex:"你看好一位新主播，于是只记得他爆的那两场，忘了另外八场都很平。",
+q:"你认为“直播时间越长，注册越多”。哪种做法最能检验它？",opts:["找几场时间长、注册也多的直播来看","专门找时间长但注册少，和时间短但注册多的直播","问问主播自己觉得有没有用"],a:1,why:"找反例才有机会推翻想法。只看支持的案例，什么观点都能“证实”。",todo:"写下一个你最近很确定的判断，再写：看到什么数据我会改主意？"},
+{id:"m-base",m:"mind",g:"看清事实",name:"基准率",en:"base rate",line:"How often does this usually happen?",lineZh:"这种事通常多久发生一次？",
+sum:"判断一件事之前，先看同类事情平均有多大概率。",body:"我们容易被眼前生动的细节带走，忘了问“一般情况下呢”。先拿同类的平均水平当起点，再根据具体情况小幅调整。",ex:"合作方说新渠道三个月能回本。先问：过去试过的新渠道，三个月回本的有几个？",
+q:"过去 10 个新渠道里有 2 个做成。新渠道负责人非常有激情，你估计成功率时应该？",opts:["以两成左右为起点，再看有没有实际证据往上调","他这么有激情，按七八成算","没做过就没法估计"],a:0,why:"激情很生动，但不是强证据。从基准率出发，比从感觉出发可靠。",todo:"挑一个正在推进的项目，写下同类事情过去的成功比例。"},
+{id:"m-surv",m:"mind",g:"看清事实",name:"幸存者偏差",en:"survivorship bias",line:"Who is missing from this picture?",lineZh:"这幅画面里少了谁？",
+sum:"只看到活下来的，就会误以为那套方法有效。",body:"失败的人和账号大多安静消失了，不会出来分享。学习成功案例时，要问用同样方法却失败的有多少。",ex:"十个头部账号都日更，不代表日更能做成头部。日更却没起来的账号，你看不到。",
+q:"培训课展示了 5 位靠某策略赚钱的学员。最该问的是？",opts:["他们用了多大本金","他们现在还在用吗","一共多少人学过，其他人的结果怎么样"],a:2,why:"没有总人数，5 个成功案例说明不了什么。",todo:"想一个你正在模仿的成功案例，列出“没看到的人”可能是谁。"},
+{id:"m-cause",m:"mind",g:"看清事实",name:"相关不等于因果",en:"correlation and causation",line:"They moved together, but did one cause the other?",lineZh:"它们一起变了，但真是一个导致另一个吗？",
+sum:"两件事同时发生，不代表一件引起了另一件。",body:"常见的另外三种可能：因果反了、背后有共同原因、纯属巧合。想确认，最好只改一个变量，留一组不变来对比。",ex:"换了封面后播放上涨，可同一周行情也在大涨，全平台流量都多了。",
+q:"想知道新封面有没有用，哪种做法最好？",opts:["全部换成新封面，跟上个月比","同一时期，一半内容用新封面，一半用旧的","让团队投票选更好看的"],a:1,why:"同一时期对比，行情、节假日等影响两边一样，差别才更可能来自封面。",todo:"选一个你以为“因为 A 所以 B”的结论，写出另一种解释。"},
+{id:"m-regress",m:"mind",g:"看清事实",name:"均值回归",en:"regression to the mean",line:"An extreme result is often followed by a normal one.",lineZh:"极端结果之后，往往会回到正常。",
+sum:"特别好或特别差的一次里，运气通常占了不少。",body:"所以爆发之后回落、惨败之后回升，很多时候不需要原因。用一次结果就奖罚，容易奖了运气、罚了坏运气。",ex:"某主播首场破纪录，第二场“退步”了，也许他只是回到真实水平。",
+q:"一位主播上周成绩最差，被批评后这周回升了。能说明批评有效吗？",opts:["能，回升就是证明","能，但要再批评一次确认","不一定，最差的一周之后本来就容易回升"],a:2,why:"没有对比，就分不清是批评的作用，还是自然回升。",todo:"看人看事用连续 4 周以上的数据，别只看一次。你现在哪个评价只基于一次结果？"},
+{id:"m-sunk",m:"mind",g:"做好决定",name:"沉没成本",en:"sunk cost",line:"Would I start this today?",lineZh:"如果今天才开始，我还会做吗？",
+sum:"已经花掉、收不回来的，不该影响下一步。",body:"决定继续还是停，只看未来：接下来还要投入多少，能换回什么。舍不得过去的投入，会让你投进更多。",ex:"一个账号养了半年没起色。问题不是“已经花了半年”，而是“接下来半年值不值”。",
+q:"项目已花 8 万，还需 5 万完成，完成后预计只值 3 万。应该？",opts:["停下，因为再投 5 万只换回 3 万","继续，不然 8 万白花了","先投一半看看，别浪费前面的"],a:0,why:"8 万无论如何都回不来。只比较未来的 5 万和 3 万。",todo:"列出一件你因为“都做到这了”而继续的事，用今天的眼光重新决定。"},
+{id:"m-opp",m:"mind",g:"做好决定",name:"机会成本",en:"opportunity cost",line:"What am I giving up to do this?",lineZh:"做这件事，我放弃了什么？",
+sum:"做一件事的真正代价，是你因此没做的最好的那件事。",body:"时间、人手和注意力都有限。“这件事有没有用”问得不够，要问“它是不是比另一件更有用”。",ex:"同时开三个新市场都“有机会”，但最强的负责人只有一位。",
+q:"有人提议一个“不花钱”的合作，只要你每周开 3 小时会。它的成本是？",opts:["零，因为不花钱","这 3 小时本来能做的最有价值的事","3 小时的工资"],a:1,why:"免费的事也占用时间。成本要用你放弃的最佳选择来衡量。",todo:"写下本周最占时间的三件事，哪一件可以不做？"},
+{id:"m-invert",m:"mind",g:"做好决定",name:"逆向思考",en:"inversion",line:"What would make this fail?",lineZh:"怎样会让这件事失败？",
+sum:"与其只想怎么成功，不如先想怎么一定会失败，再避开。",body:"芒格常用这种方法。失败的原因往往比成功的原因更清楚、更容易预防。开工前假设“半年后失败了”，倒推原因。",ex:"新分公司启动前，先列“三个月内会搞砸它的五件事”，比列愿景更有用。",
+q:"新团队启动会，哪个问题最能用上逆向思考？",opts:["我们的目标有多大？","谁最适合当负责人？","假设半年后失败了，最可能是什么原因？"],a:2,why:"先假设失败，大家更敢说出平时不好意思提的风险。",todo:"选一个项目，写出 3 个最可能的失败原因，和每个的预防动作。"},
+{id:"m-second",m:"mind",g:"做好决定",name:"二阶思考",en:"second-order thinking",line:"And then what?",lineZh:"然后呢？",
+sum:"多问一两次“然后呢”，看到后果的后果。",body:"一阶后果明显又快，二阶后果隐蔽又慢。很多麻烦来自只解决眼前问题，忽略了别人会怎么反应。",ex:"按注册数发奖金：注册先涨，然后有人拉假注册，然后转化端被垃圾客户拖垮。",
+q:"为冲业绩大幅提高新客奖励，最该提前想的二阶后果是？",opts:["会吸引专门来领奖励的人，真实客户比例下降","新客数量会增加","设计部要做新海报"],a:0,why:"数量增加是一阶后果，谁会来、来了以后怎样，才是二阶。",todo:"拿一个准备推出的规则，连续写三次“然后呢”。"},
+{id:"m-result",m:"mind",g:"做好决定",name:"决策与结果分开看",en:"decision quality",line:"A good decision can have a bad result.",lineZh:"好决定也可能有坏结果。",
+sum:"结果里有运气，不能只凭结果评价决定。",body:"复盘时先看：当时知道什么、怎么想的、有没有漏掉该查的。这样才能把运气和能力分开，下次做得更好。",ex:"冲动加码却赚了钱，这是坏决定碰上好运气，照着重复会很危险。",
+q:"哪种做法最能让复盘有用？",opts:["只复盘亏钱、失败的事","做决定时就写下理由和预期，事后对照","等结果出来再回忆当时的想法"],a:1,why:"事后的记忆会被结果改写，提前写下来才能对照。",todo:"今天做一个决定时，写下理由、预期结果和把握有几成。"},
+{id:"m-incent",m:"mind",g:"带人与成长",name:"激励机制",en:"incentives",line:"What does this rule really reward?",lineZh:"这条规则真正奖励的是什么？",
+sum:"想知道人会怎么做，先看规则奖励什么。",body:"人会朝着被考核的方向努力，有时是钻空子。指标一旦变成目标，就容易失真，所以要搭配一个质量指标互相制约。",ex:"只考核线索数量，就会得到很多线索，不一定得到客户。",
+q:"想让前端带来更优质的客户，哪种考核更合理？",opts:["只看线索数量","开会强调质量很重要","数量加上客户后续是否真正活跃"],a:2,why:"数量和质量一起看，钻空子的收益就小了。光靠强调改变不了行为。",todo:"看一条你团队的考核规则，写下最省力的钻空子办法，再补上漏洞。"},
+{id:"m-practice",m:"mind",g:"带人与成长",name:"刻意练习",en:"deliberate practice",line:"Practice the part you find hardest.",lineZh:"练你觉得最难的那一部分。",
+sum:"重复做会的事不会进步，专攻薄弱点并马上得到反馈才会。",body:"三个要素：目标小而具体、难度略高于现在、立刻知道对错。十五分钟高质量练习，胜过一小时走过场。",ex:"练英语时反复录同一句最不顺的话，比把整段流畅地读十遍更有用。",
+q:"主播想提高结尾的引导能力，哪种练法最好？",opts:["只练最后一分钟，每次录下来马上点评","每天多播一小时","多看优秀主播的回放"],a:0,why:"目标具体、可以重复、有即时反馈，三个要素都有。",todo:"选一项技能，写下最弱的一小块，和今天 15 分钟怎么练。"}
+];
+SCENES.push(
+{id:"en-meet",g:"工作",name:"线上会议",other:"同事",lines:[
+[1,"Can everyone hear me clearly?","大家能听清我说话吗？"],
+[0,"You're breaking up a little.","你的声音有点断断续续。"],
+[1,"Let me reconnect. Is it better now?","我重新连一下。现在好点了吗？"],
+[0,"Much better. Please go ahead.","好多了，请继续。"],
+[1,"I'll share my screen and walk you through the numbers.","我共享屏幕，带大家过一遍数据。"],
+[0,"Could you go back to the last slide?","能回到上一页吗？"],
+[1,"Sure. Let me sum up the next steps before we finish.","好的。结束前我总结一下后续安排。"],
+[1,"Who will own this task, and by when?","这项任务谁负责，什么时候完成？"]],
+words:[["break up","ˌbreɪk ˈʌp","（声音）断断续续","You're breaking up."],["share my screen","ˌʃer maɪ ˈskriːn","共享屏幕","Let me share my screen."],["go ahead","ˌɡoʊ əˈhed","请继续，请说","Please go ahead."],["sum up","ˌsʌm ˈʌp","总结","Let me sum up quickly."],["next steps","ˌnekst ˈsteps","后续安排","What are the next steps?"],["deadline","ˈdedlaɪn","截止时间","The deadline is Friday."]]},
+{id:"en-fly",g:"出差",name:"航班延误改签",other:"地勤",lines:[
+[1,"My flight was cancelled. Can you help me rebook?","我的航班取消了，能帮我改签吗？"],
+[0,"The next one leaves at nine tonight.","下一班今晚九点起飞。"],
+[1,"I have a meeting tomorrow morning. Is there anything earlier?","我明早有会，有更早的吗？"],
+[0,"There's one with a stop in Doha.","有一班在多哈中转的。"],
+[1,"How long is the layover?","中转停多久？"],
+[0,"About two hours.","大约两小时。"],
+[1,"I'll take it. Will my luggage be transferred?","就这班。我的行李会直挂吗？"],
+[1,"Do you provide a meal or a hotel voucher?","你们提供餐食或酒店券吗？"]],
+words:[["rebook","ˌriːˈbʊk","改签","I need to rebook my flight."],["layover","ˈleɪoʊvər","中转停留","It's a short layover."],["transfer","ˈtrænsfɜːr","转机，转运","Where is the transfer desk?"],["voucher","ˈvaʊtʃər","代金券","Can I get a meal voucher?"],["aisle seat","ˈaɪl siːt","靠过道座位","An aisle seat, please."],["gate","ɡeɪt","登机口","The gate has changed."]]},
+{id:"en-hotel",g:"出差",name:"酒店出问题",other:"前台",lines:[
+[1,"Hi, the air conditioning in my room isn't working.","你好，我房间的空调坏了。"],
+[0,"I'm sorry about that. Which room are you in?","非常抱歉，您是哪个房间？"],
+[1,"Room five oh two. Could I change rooms?","五零二。可以换房吗？"],
+[0,"Let me check. Yes, we have one on the same floor.","我查一下。可以，同一层有一间。"],
+[1,"Thank you. I also need an invoice for my company.","谢谢。我还需要给公司的发票。"],
+[0,"What name should I put on it?","抬头写什么？"],
+[1,"I'll write it down for you.","我写给你。"],
+[1,"Could I check out late, around two?","我可以晚点退房吗，两点左右？"]],
+words:[["air conditioning","ˈer kənˌdɪʃənɪŋ","空调","The air conditioning is too cold."],["invoice","ˈɪnvɔɪs","发票，账单","Please email me the invoice."],["check out","ˌtʃek ˈaʊt","退房","What time do I check out?"],["front desk","ˌfrʌnt ˈdesk","前台","Ask the front desk."],["wake-up call","ˈweɪk ʌp kɔːl","叫醒服务","A wake-up call at six, please."],["outlet","ˈaʊtlet","电源插座","Is there an outlet near the desk?"]]},
+{id:"en-sight",g:"旅行",name:"问路与买票",other:"路人/售票员",lines:[
+[1,"Excuse me, how do I get to the old town?","打扰一下，去老城怎么走？"],
+[0,"Go straight and turn left at the bank.","直走，到银行左转。"],
+[1,"Is it within walking distance?","走路能到吗？"],
+[0,"Yes, about ten minutes.","能，大约十分钟。"],
+[1,"Two tickets, please. Is there a guided tour?","两张票。有导览吗？"],
+[0,"The next tour in English starts at three.","下一场英文导览三点开始。"],
+[1,"Great. Are we allowed to take photos inside?","太好了。里面可以拍照吗？"],
+[1,"Could you take a picture of us, please?","能帮我们拍张照吗？"]],
+words:[["go straight","ˌɡoʊ ˈstreɪt","直走","Go straight for two blocks."],["turn left","ˌtɜːrn ˈleft","左转","Turn left at the light."],["walking distance","ˈwɔːkɪŋ ˌdɪstəns","步行距离","It's within walking distance."],["guided tour","ˌɡaɪdɪd ˈtʊr","导览","The guided tour is free."],["ticket office","ˈtɪkɪt ˌɔːfɪs","售票处","The ticket office is closed."],["opening hours","ˈoʊpənɪŋ ˌaʊərz","开放时间","What are the opening hours?"]]},
+{id:"es-intro",g:"工作",lang:"es",name:"自我介绍",other:"新同事",lines:[
+[1,"Hola, mucho gusto. Soy el director de operaciones.","你好，很高兴认识你。我是运营负责人。"],
+[0,"Mucho gusto. ¿De dónde sos?","很高兴认识你。你是哪里人？"],
+[1,"Soy de China, pero vivo en Vietnam.","我是中国人，但住在越南。"],
+[0,"¿Es tu primera vez en Argentina?","你第一次来阿根廷吗？"],
+[1,"Sí. Vamos a abrir una oficina acá.","是的，我们要在这里开办公室。"],
+[1,"Estoy aprendiendo español. Tené paciencia, por favor.","我在学西语，请多包涵。"]],
+words:[["mucho gusto","ˈmutʃo ˈɣusto","很高兴认识你","Mucho gusto, soy Pablo."],["trabajo","tɾaˈβaxo","工作","¿Dónde queda tu trabajo?"],["empresa","emˈpɾesa","公司","La empresa es nueva."],["oficina","ofiˈsina","办公室","La oficina está cerca."],["equipo","eˈkipo","团队","El equipo es muy bueno."],["acá","aˈka","这里（阿根廷常用）","Trabajo acá."]]},
+{id:"es-meet",g:"工作",lang:"es",name:"开会常用句",other:"当地负责人",lines:[
+[1,"Buenos días. ¿Empezamos?","早上好，我们开始吧？"],
+[0,"Sí, dale. ¿Cuál es el tema de hoy?","好，来吧。今天谈什么？"],
+[1,"Quiero ver los números de la semana.","我想看看这周的数据。"],
+[0,"Tenemos más registros, pero pocos depósitos.","注册多了，但充值少。"],
+[1,"¿Cuál es el problema principal?","主要问题是什么？"],
+[0,"Los clientes tienen muchas dudas.","客户有很多疑问。"],
+[1,"Mandame un resumen mañana, por favor.","明天请发我一份总结。"],
+[1,"Quedamos así. ¡Buen trabajo!","那就这么定。做得好！"]],
+words:[["reunión","rewˈnjon","会议","La reunión es a las tres."],["dale","ˈdale","好的，来吧（阿根廷口语）","Dale, vamos."],["registro","reˈxistɾo","注册","El registro es gratis."],["depósito","deˈposito","充值，押金","El depósito llegó hoy."],["cliente","ˈkljente","客户","El cliente está contento."],["mañana","maˈɲana","明天；早上","Nos vemos mañana."]]},
+{id:"es-host",g:"工作",lang:"es",name:"面试主播",other:"应聘者",lines:[
+[1,"Gracias por venir. Contame de tu experiencia.","谢谢你来。讲讲你的经验。"],
+[0,"Hago videos y transmisiones en vivo.","我做短视频和直播。"],
+[1,"¿Cuántas horas podés transmitir por día?","你每天能播几个小时？"],
+[0,"Tres horas, de lunes a viernes.","三个小时，周一到周五。"],
+[1,"Una regla importante: nunca prometemos ganancias.","一条重要规则：我们从不承诺收益。"],
+[0,"Perfecto. ¿Cuándo puedo empezar?","没问题。我什么时候可以开始？"],
+[1,"Hacemos una prueba el lunes.","我们周一试播一次。"]],
+words:[["en vivo","em ˈbiβo","直播，现场","Estamos en vivo."],["sueldo","ˈsweldo","工资","El sueldo es mensual."],["horario","oˈɾaɾjo","时间表","¿Cuál es el horario?"],["prueba","ˈpɾweβa","测试，试用","Es una prueba corta."],["ganancia","ɡaˈnansja","收益","La ganancia no es segura."],["riesgo","ˈrjesɣo","风险","Hay mucho riesgo."]]},
+{id:"es-air",g:"出差",lang:"es",name:"机场入境",other:"海关人员",lines:[
+[0,"Buenas tardes. ¿Motivo del viaje?","下午好，旅行目的是什么？"],
+[1,"Trabajo. Me quedo una semana.","工作，我待一周。"],
+[0,"¿Dónde se va a alojar?","您住在哪里？"],
+[1,"En un hotel en Palermo. Acá está la reserva.","住巴勒莫的酒店，这是预订单。"],
+[0,"¿Tiene algo que declarar?","有要申报的物品吗？"],
+[1,"No, nada. ¿Dónde retiro el equipaje?","没有。在哪里取行李？"]],
+words:[["pasaporte","pasaˈpoɾte","护照","Mi pasaporte, por favor."],["equipaje","ekiˈpaxe","行李","Falta mi equipaje."],["vuelo","ˈbwelo","航班","Mi vuelo está demorado."],["reserva","reˈseɾβa","预订","Tengo una reserva."],["salida","saˈliða","出口；出发","¿Dónde está la salida?"],["semana","seˈmana","星期，周","Vuelvo en una semana."]]},
+{id:"es-hotel",g:"出差",lang:"es",name:"酒店入住",other:"前台",lines:[
+[1,"Hola, tengo una reserva a mi nombre.","你好，我有预订，用我的名字。"],
+[0,"Bienvenido. ¿Me da su pasaporte?","欢迎，请给我您的护照。"],
+[1,"Sí, acá está. ¿El desayuno está incluido?","好的，给您。含早餐吗？"],
+[0,"Sí, de siete a diez.","含，七点到十点。"],
+[1,"¿Cuál es la clave del wifi?","无线网密码是多少？"],
+[1,"El aire acondicionado no funciona.","空调坏了。"],
+[0,"Disculpe, ya lo cambiamos de habitación.","抱歉，马上给您换房。"],
+[1,"Necesito una factura, por favor.","我需要一张发票。"]],
+words:[["habitación","aβitaˈsjon","房间","La habitación es grande."],["desayuno","desaˈʃuno","早餐","El desayuno es a las ocho."],["clave","ˈklaβe","密码","¿Me da la clave?"],["factura","fakˈtuɾa","发票","Quiero la factura."],["llave","ˈʃaβe","钥匙（阿根廷 ll 读“sh”）","Perdí la llave."],["funciona","funˈsjona","能用，运转","El wifi no funciona."]]},
+{id:"es-taxi",g:"出差",lang:"es",name:"打车",other:"司机",lines:[
+[1,"Buenas. A esta dirección, por favor.","你好，请到这个地址。"],
+[0,"Dale. Hay mucho tránsito.","好的，现在很堵。"],
+[1,"¿Cuánto tarda más o menos?","大概要多久？"],
+[0,"Unos treinta minutos.","三十分钟左右。"],
+[1,"Pare acá en la esquina, por favor.","请停在这个街角。"],
+[1,"¿Puedo pagar con tarjeta?","可以刷卡吗？"]],
+words:[["dirección","diɾekˈsjon","地址；方向","Esta es la dirección."],["tránsito","ˈtɾansito","交通，车流","Hay mucho tránsito."],["esquina","esˈkina","街角","Nos vemos en la esquina."],["derecha","deˈɾetʃa","右边","A la derecha, por favor."],["izquierda","isˈkjeɾða","左边","A la izquierda."],["derecho","deˈɾetʃo","直走","Siga derecho."]]},
+{id:"es-food",g:"旅行",lang:"es",name:"餐厅点菜",other:"服务员",lines:[
+[1,"Hola, una mesa para dos, por favor.","你好，请给我两人桌。"],
+[0,"Pasen. ¿Qué van a tomar?","请进，喝点什么？"],
+[1,"Un agua sin gas y una copa de vino tinto.","一瓶无气水，一杯红酒。"],
+[0,"¿Ya saben qué van a comer?","想好吃什么了吗？"],
+[1,"Un bife de chorizo, a punto, con ensalada.","一份西冷牛排，五分熟，配沙拉。"],
+[1,"Sin picante, por favor.","请不要放辣。"],
+[1,"Estaba muy rico. La cuenta, por favor.","很好吃，请结账。"]],
+words:[["mesa","ˈmesa","桌子","Una mesa afuera."],["carne","ˈkaɾne","肉","La carne es muy buena."],["pollo","ˈpoʃo","鸡肉（阿根廷 ll 读“sh”）","Quiero pollo con arroz."],["a punto","a ˈpunto","五分熟","La carne a punto."],["rico","ˈriko","好吃的","¡Qué rico!"],["propina","pɾoˈpina","小费","¿La propina está incluida?"]]},
+{id:"es-shop",g:"旅行",lang:"es",name:"购物问价",other:"店员",lines:[
+[0,"Hola, ¿te ayudo en algo?","你好，需要帮忙吗？"],
+[1,"Solo estoy mirando, gracias.","我先看看，谢谢。"],
+[1,"¿Cuánto sale esta campera?","这件外套多少钱？"],
+[0,"Ochenta mil pesos.","八万比索。"],
+[1,"Es un poco caro. ¿Hay descuento en efectivo?","有点贵。付现金有折扣吗？"],
+[0,"Sí, diez por ciento.","有，九折。"],
+[1,"¿Tenés un talle más grande?","有大一号的吗？"],
+[1,"Perfecto, me lo llevo.","很好，我要了。"]],
+words:[["caro","ˈkaɾo","贵的","Es muy caro."],["barato","baˈɾato","便宜的","Este es más barato."],["descuento","desˈkwento","折扣","¿Hay descuento?"],["talle","ˈtaʃe","尺码","¿Qué talle usás?"],["campera","kamˈpeɾa","外套（阿根廷用词）","Me gusta la campera."],["tarjeta","taɾˈxeta","银行卡","Pago con tarjeta."]]},
+{id:"es-way",g:"旅行",lang:"es",name:"问路与交通",other:"路人",lines:[
+[1,"Disculpe, ¿dónde está el subte?","打扰一下，地铁在哪里？"],
+[0,"A dos cuadras, a la derecha.","走两个街区，在右边。"],
+[1,"¿Está lejos caminando?","走路远吗？"],
+[0,"No, cinco minutos.","不远，五分钟。"],
+[1,"¿Dónde puedo cargar la tarjeta SUBE?","哪里可以给 SUBE 卡充值？"],
+[0,"En el kiosco de la esquina.","街角的小店。"],
+[1,"Muchas gracias, muy amable.","非常感谢，您真好。"]],
+words:[["subte","ˈsubte","地铁（阿根廷用词）","Tomo el subte."],["cuadra","ˈkwaðɾa","街区","Está a una cuadra."],["cerca","ˈseɾka","近","¿Está cerca?"],["lejos","ˈlexos","远","Está muy lejos."],["colectivo","kolekˈtiβo","公交车（阿根廷用词）","Espero el colectivo."],["parada","paˈɾaða","车站，站点","¿Dónde está la parada?"]]},
+{id:"es-sos",g:"旅行",lang:"es",name:"看病与报警",other:"工作人员",lines:[
+[1,"Necesito un médico, por favor.","我需要看医生。"],
+[0,"¿Qué le duele?","您哪里疼？"],
+[1,"Me duele la cabeza y tengo fiebre.","我头疼，还发烧。"],
+[1,"Me robaron el celular.","我的手机被偷了。"],
+[0,"¿Dónde fue? ¿Está bien?","在哪里？您没事吧？"],
+[1,"Fue en la calle. Quiero hacer la denuncia.","在街上。我要报案。"],
+[1,"¿Alguien habla inglés o chino?","有人会说英语或中文吗？"]],
+words:[["médico","ˈmeðiko","医生","¿Hay un médico?"],["dolor","doˈloɾ","疼痛","Tengo dolor de cabeza."],["fiebre","ˈfjeβɾe","发烧","No tengo fiebre."],["celular","seluˈlaɾ","手机","Perdí el celular."],["policía","poliˈsia","警察","Llame a la policía."],["denuncia","deˈnunsja","报案","Necesito la denuncia."]]}
+);
+{const G={trip:"出差","dxb-id":"出差","dxb-go":"出差","dxb-man":"出差","life-sim":"出差",food:"旅行","arg-food":"旅行","arg-go":"旅行","arg-es":"旅行","life-shop":"旅行","life-med":"旅行","life-lost":"旅行","dxb-rent":"长住","arg-rent":"长住"};
+for(const s of SCENES)s.g=G[s.id]||s.g&&!["迪拜","阿根廷","国外生活"].includes(s.g)&&s.g||"工作";const O=["工作","出差","旅行","长住"];SCENES.sort((a,b)=>O.indexOf(a.g)-O.indexOf(b.g))}
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,0)+"-"+String(d.getDate()).padStart(2,0)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-let P={lines:{},words:{},days:{}},custom=[],S={tab:"talk",scene:"kol",i:0,rate:"1",hideZh:false,scope:"one"},chat=[];
+let P={lines:{},words:{},days:{},les:{},notes:{},steps:{},hab:{},body:{}},custom=[],S={tab:"home",cue:{},mind:"book",book:"sunzi",bd:{},lv:{},scene:"kol",i:0,rate:"1",hideZh:false,scope:"one",les:{}},chat=[];
 try{P=Object.assign(P,JSON.parse(localStorage.getItem("en.p")||"{}"));Object.assign(S,JSON.parse(localStorage.getItem("en.s")||"{}"));custom=JSON.parse(localStorage.getItem("en.c")||"[]")}catch(e){}
+if(!S.v2){S.v2=1;S.tab="home"}for(const k of["cue","bd","lv","les"])S[k]=S[k]||{};
 let tts=null,dic=null,ask=null,db=null,uid=null,synced=false,mode="",run=0,shown=true,listening=null,queue=[],timer,busy=false;
 
 /* 存储：本机 + 云端私有数据 */
@@ -355,28 +610,34 @@ const local=()=>{try{localStorage.setItem("en.p",JSON.stringify(P));localStorage
 let writing=false,again=false;
 async function push(){if(!synced)return;if(writing){again=true;return}writing=true;try{await db.doc("data/users/"+uid+"/progress").set(JSON.parse(JSON.stringify(P)))}catch(e){}writing=false;if(again){again=false;push()}}
 function save(){local();clearTimeout(timer);timer=setTimeout(push,1500)}
-function merge(r){for(const k in r.lines||{})P.lines[k]=Math.max(P.lines[k]||0,r.lines[k]);for(const k in r.days||{})P.days[k]=Math.max(P.days[k]||0,r.days[k]);for(const k in r.words||{})if(!P.words[k]||r.words[k].t>P.words[k].t)P.words[k]={...r.words[k]}}
-function did(){P.days[day()]=(P.days[day()]||0)+1;save();stats()}
-function stats(){$("sToday").textContent=P.days[day()]||0;let n=0,o=P.days[day()]?0:-1;while(P.days[day(o)]){n++;o--}$("sStreak").textContent=n}
+function merge(r){for(const d in r.hab||{})P.hab[d]={...r.hab[d],...P.hab[d]};for(const d in r.body||{})P.body[d]=P.body[d]||[...r.body[d]];for(const k in r.lines||{})P.lines[k]=Math.max(P.lines[k]||0,r.lines[k]);for(const k in r.days||{})P.days[k]=Math.max(P.days[k]||0,r.days[k]);for(const k in r.words||{})if(!P.words[k]||r.words[k].t>P.words[k].t)P.words[k]={...r.words[k]};for(const f of["les","notes","steps"])for(const k in r[f]||{})if(!P[f][k]||r[f][k].t>P[f][k].t)P[f][k]={...r[f][k]}}
+function did(){P.days[day()]=(P.days[day()]||0)+1;if(["talk","words","free"].includes(S.tab)&&++langN>=(P.hab[day()]?.mini?3:8))habit("lang");save();stats()}
+let langN=0;
+const MOD=["lang","mind","news","body"],cnt=d=>MOD.filter(m=>P.hab[d]?.[m]).length,good=d=>cnt(d)>=2;
+function streak(){let n=0,miss=0;for(let o=good(day())?0:-1;o>-3000;o--){if(good(day(o))){n++;miss=0}else if(++miss>1)break}return n}
+function habit(m){const d=day();P.hab[d]=P.hab[d]||{};if(P.hab[d][m])return;P.hab[d][m]=1;save();stats();if(S.tab==="home")homeV()}
+function stats(){$("sToday").textContent=cnt(day());$("sStreak").textContent=streak()}
 
 const all=()=>[...SCENES,...custom],scene=()=>all().find(s=>s.id===S.scene)||SCENES[0],line=()=>scene().lines[S.i];
 
 /* 发音：优先 Claude 语音，没有则用浏览器语音 */
-const ES=new Set(SCENES.filter(s=>s.lang==="es").flatMap(s=>[...s.lines.map(l=>l[1]),...s.words.flatMap(w=>[w[0],w[3]])]));
-const isEs=t=>ES.has(t)||scene().lang==="es"&&S.tab!=="words";
+const esOf=()=>new Set(all().filter(s=>s.lang==="es").flatMap(s=>[...s.lines.map(l=>l[1]),...s.words.flatMap(w=>[w[0],w[3]])]));
+let ES=esOf();
+const isEs=t=>ES.has(t)||scene().lang==="es"&&["talk","free"].includes(S.tab);
 function hush(){try{tts?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 async function speak(text,me,rate=+S.rate){
   if(tts){try{await tts.speak(text,{voice:me?"rounded":"glassy",rate,...(isEs(text)?{}:{language:"en"})});return true}catch(e){if(!["not_granted","unavailable"].includes(e?.code))return e?.code==="rate_limited"?(note("播放太频繁，稍等几秒再试"),false):false;tts=null}}
   if(!("speechSynthesis" in self)){note("这个环境不能播放声音，请用电脑浏览器打开");return false}
   return new Promise(r=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const lg=isEs(text)?"es":"en";u.lang=lg==="es"?"es-AR":"en-US";u.rate=rate;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(lg==="es"?"es":"en-US"));if(v)u.voice=v;const to=setTimeout(()=>r(false),20000);u.onend=()=>{clearTimeout(to);r(true)};u.onerror=()=>{clearTimeout(to);r(false)};speechSynthesis.speak(u)})}
-const note=t=>{$(S.tab==="words"?"wMsg":S.tab==="free"?"mkMsg":"msg").textContent=t};
+const learn=()=>S.tab==="mind"&&S.mind==="tool";
+const note=t=>{$(S.tab==="words"?"wMsg":S.tab==="free"?"mkMsg":learn()?"lMsg":"msg").textContent=t};
 
 /* 识别结果比对 */
 const ONE="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" "),TEN="  twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
 const num=n=>n<20?ONE[n]:n<100?TEN[n/10|0]+(n%10?" "+ONE[n%10]:""):n<1000?ONE[n/100|0]+" hundred"+(n%100?" "+num(n%100):""):String(n);
-const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\$(\d+)/g,"$1 dollars").replace(/%/g," percent").replace(/\b(\d{1,3})\b/g,(_,n)=>num(+n)).replace(/won't/g,"will not").replace(/can't|cannot/g,"can not").replace(/n't\b/g," not").replace(/'re\b/g," are").replace(/'ll\b/g," will").replace(/'ve\b/g," have").replace(/'m\b/g," am").replace(/'d\b/g," would").replace(/\blet's\b/g,"let us").replace(/\b(it|that|what|where|here|there|he|she|how)'s\b/g,"$1 is").replace(/'/g,"").replace(/wi[- ]?fi/g,"wifi").replace(/\bok\b/g,"okay").replace(/\bsign[- ]?ups?\b/g,m=>/s$/.test(m)?"signups":"signup").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
+const norm=(s,es)=>es?s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean):s.toLowerCase().replace(/[’‘]/g,"'").replace(/\$(\d+)/g,"$1 dollars").replace(/%/g," percent").replace(/\b(\d{1,3})\b/g,(_,n)=>num(+n)).replace(/won't/g,"will not").replace(/can't|cannot/g,"can not").replace(/n't\b/g," not").replace(/'re\b/g," are").replace(/'ll\b/g," will").replace(/'ve\b/g," have").replace(/'m\b/g," am").replace(/'d\b/g," would").replace(/\blet's\b/g,"let us").replace(/\b(it|that|what|where|here|there|he|she|how)'s\b/g,"$1 is").replace(/'/g,"").replace(/wi[- ]?fi/g,"wifi").replace(/\bok\b/g,"okay").replace(/\bsign[- ]?ups?\b/g,m=>/s$/.test(m)?"signups":"signup").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
 function near(a,b){if(a===b)return true;if(a.length<6||a.length!==b.length)return false;let i=0;while(a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)}
-function grade(text,heard){const shownW=text.split(/\s+/),A=[],own=[];shownW.forEach((w,k)=>norm(w).forEach(x=>{A.push(x);own.push(k)}));const B=norm(heard),n=A.length,m=B.length,D=Array.from({length:n+1},()=>Array(m+1).fill(0));
+function grade(text,heard){const es=isEs(text);const shownW=text.split(/\s+/),A=[],own=[];shownW.forEach((w,k)=>norm(w,es).forEach(x=>{A.push(x);own.push(k)}));const B=norm(heard,es),n=A.length,m=B.length,D=Array.from({length:n+1},()=>Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=near(A[i],B[j])?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
   const bad=new Set;let i=0,j=0;while(i<n){if(j<m&&near(A[i],B[j])&&D[i][j]===D[i+1][j+1]+1){i++;j++}else if(j<m&&D[i][j+1]>=D[i+1][j])j++;else{bad.add(own[i]);i++}}
   return{score:n?Math.round(D[0][0]/n*100):0,bad}}
@@ -385,60 +646,67 @@ function grade(text,heard){const shownW=text.split(/\s+/),A=[],own=[];shownW.for
 function listen(btn,text,done){
   if(listening){stopListen();return}
   hush();const L=listening={btn,done,fin:"",part:"",label:btn.textContent,last:0,text};
-  let p;try{p=dic.start()}catch(e){p=Promise.reject(e)}
+  self.recLang=isEs(text||line()[1])?"es-AR":"en-US";let p;try{p=dic.start()}catch(e){p=Promise.reject(e)}
   btn.textContent="说完了";$("stage").classList.add("live");note("正在听，请读出来…");
   L.iv=setInterval(()=>{const t=L.fin+" "+L.part;if(L.last&&text&&Date.now()-L.last>(grade(text,t).score===100?500:2500))stopListen()},250);
   Promise.resolve(p).catch(e=>{if(listening===L){L.err=true;endListen();note(e?.code==="not_granted"?"没有麦克风权限，可以跟着念，再点“读顺了”":"没能打开麦克风，再点一次试试");if(e?.code==="not_granted"){dic=null;mics()}}})}
 async function stopListen(){const L=listening;if(!L||L.stopping)return;L.stopping=true;try{await Promise.race([dic.stop(),wait(3000)])}catch(e){}if(listening===L)endListen()}
 function endListen(){const L=listening;if(!L)return;listening=null;clearInterval(L.iv);L.btn.textContent=L.label;$("stage").classList.remove("live");if(L.err)return;const t=(L.fin+" "+L.part).trim();if(!t){note("没听到声音，靠近麦克风再试一次");return}note("");L.done(t)}
-function mics(){const es=scene().lang==="es";$("mic").hidden=$("sayMic").hidden=!dic||es;$("wMic").hidden=!dic||!!queue[0]&&ES.has(queue[0].w[0])}
+function mics(){const es=scene().lang==="es"&&!self.recES;$("mic").hidden=$("sayMic").hidden=!dic||es;$("wMic").hidden=!dic||!!queue[0]&&isEs(queue[0].w[0])&&!self.recES}
+
+/* 每个场景四步训练 */
+const PLAN=[["听懂跟念","连续跟读一遍"],["逐句练顺","录音、打分或标记 4 句"],["脱稿开口","角色扮演走完"],["记住词汇","过完本场景的词"]];
+const stepsOf=id=>P.steps[id]?.v||[];let prac=new Set;
+function plan(){const v=stepsOf(scene().id);$("plTitle").textContent=v.length===4?"这个场景的四步训练已完成":"四步练会这个场景（"+v.length+" / 4）";$("plan").replaceChildren(...PLAN.map(([a,b],i)=>{const e=mk("button",v.includes(i)?"done":"",(v.includes(i)?"✓ ":"")+a);e.append(mk("small","",b));e.onclick=()=>{if(i===0){if(mode!=="auto"){S.i=0;auto()}}else if(i===1){stopMode();go(0);speak(line()[1],line()[0])}else if(i===2){if(mode!=="role")role()}else{tab("words");scope("one")}if(i<3)scrollTo({top:0})};return e}))}
+function stepDone(i){const id=scene().id,v=stepsOf(id);if(!v.includes(i)){P.steps[id]={v:[...v,i],t:Date.now()};habit("lang");save();plan();rail()}}
+self.practiced=()=>{prac.add(scene().id+"-"+S.i);if([...prac].filter(x=>x.startsWith(scene().id+"-")).length>=4)stepDone(1)};
 
 /* 对话跟读 */
-const gOf=s=>s.g||"我的场景";
-function rail(){const r=$("rail"),G=gOf(scene());$("groups").replaceChildren(...[...new Set(all().map(gOf))].map(g=>{const b=mk("button","",g);b.setAttribute("aria-pressed",g===G);b.onclick=()=>pick(all().find(s=>gOf(s)===g).id);return b}));
-  r.replaceChildren(...all().filter(s=>gOf(s)===G).map(s=>{const b=mk("button","",s.name);b.setAttribute("aria-pressed",s.id===scene().id);b.onclick=()=>pick(s.id);return b}))}
+const gOf=s=>s.g||"我的场景",lOf=s=>s.lang||"en",mine=()=>all().filter(s=>lOf(s)===lOf(scene()));
+function rail(){ES=esOf();const r=$("rail"),G=gOf(scene());$("lang").value=lOf(scene());$("region").replaceChildren(...[...new Set(mine().map(gOf))].map(g=>{const o=mk("option","",g);o.selected=g===G;return o}));
+  r.replaceChildren(...mine().filter(s=>gOf(s)===G).map(s=>{const b=mk("button","",s.name+(stepsOf(s.id).length===4?" ✓":""));b.setAttribute("aria-pressed",s.id===scene().id);b.onclick=()=>pick(s.id);return b}))}
 function pick(id){if(listening)stopListen();stopMode();S.scene=id;stopMode();S.i=0;chat=[];rail();drawAll();local()}
 function words(el,text,bad){el.replaceChildren();text.split(/\s+/).forEach((w,k)=>{const s=mk("span",bad?(bad.has(k)?"miss":"hit"):"",w);s.title="点击听这个词";s.onclick=()=>speak(w.replace(/[.,?!¿¡]/g,""),true,.85);el.append(s," ")})}
 function stage(res){const s=scene(),[me,en,zh]=line();$("who").textContent=me?"你说":s.other+"说";$("pos").textContent=S.i+1+" / "+s.lines.length;
   shown=!(mode==="role"&&me)||!!res;
-  if(shown)words($("en"),en,res?.bad);else{const b=mk("button","","想不起来？点这里看英文");b.onclick=()=>{shown=true;words($("en"),en)};$("en").replaceChildren(b)}
-  $("zh").textContent=zh;$("zh").hidden=S.hideZh&&!(mode==="role"&&me);$("prev").disabled=S.i===0;$("next").disabled=S.i===s.lines.length-1;
+  if(shown)words($("en"),en,res?.bad);else{const b=mk("button","","想不起来？点这里看原文");b.onclick=()=>{shown=true;words($("en"),en)};$("en").replaceChildren(b)}
+  $("zh").textContent=zh;$("zh").hidden=S.hideZh&&!(mode==="role"&&me);$("prev").disabled=S.i===0;$("next").disabled=S.i===s.lines.length-1&&mode!=="role";
   [...$("lines").children].forEach((l,k)=>l.firstChild.setAttribute("aria-current",k===S.i))}
 const tag=b=>!b?"":b===1?"练过":b+"分";
 function list(){const s=scene();$("scTitle").textContent=s.name+"：整段对话";$("delScene").hidden=!custom.includes(s);
   $("lines").replaceChildren(...s.lines.map(([me,en,zh],k)=>{const li=mk("li"),b=mk("button"),d=mk("span"),t=mk("span","",en),best=P.lines[s.id+"-"+k];t.lang="en";d.append(t);if(!S.hideZh)d.append(mk("small","",zh));b.append(mk("span",me?"me":"sub",me?"你":"对方"),d,mk("i","",tag(best)));b.onclick=()=>{stopMode();go(k);speak(en,me)};li.append(b);return li}))}
 function go(k){S.i=Math.max(0,Math.min(k,scene().lines.length-1));$("msg").textContent="";stage();local()}
 function mark(score){const k=scene().id+"-"+S.i;P.lines[k]=Math.max(P.lines[k]||0,score);did();const c=$("lines").children[S.i];if(c)c.firstChild.lastChild.textContent=tag(P.lines[k])}
-function stopMode(){run++;if(mode)hush();mode="";$("auto").setAttribute("aria-pressed",false);$("role").setAttribute("aria-pressed",false);$("modeTip").textContent=scene().lang==="es"?"这组是阿根廷常用说法的西班牙语，只听和跟读，不打分。点任意单词可单独听。":"点任意单词可单独听发音。分数是语音识别听出了多少词，不评判口音。"}
+function stopMode(){run++;if(mode)hush();mode="";$("auto").setAttribute("aria-pressed",false);$("role").setAttribute("aria-pressed",false);$("modeTip").textContent=scene().lang==="es"?"用的是阿根廷常见说法，录音是通用拉美口音。点任意单词可单独听。":"点任意单词可单独听发音。分数是语音识别听出了多少词，不评判口音。"}
 async function auto(){if(mode==="auto"){stopMode();stage();return}stopMode();mode="auto";const id=run;$("auto").setAttribute("aria-pressed",true);$("modeTip").textContent="每句播完会留出时间给你跟读，然后自动下一句。再点一次停止。";if(S.i===scene().lines.length-1)S.i=0;
   for(;;){go(S.i);const t0=Date.now();$("msg").textContent="先听";const ok=await speak(line()[1],line()[0]);if(id!==run)return;if(!ok){stopMode();$("msg").textContent="播放中断了，点“连续跟读”重来";return}
     $("msg").textContent="该你跟读了";await wait(Math.max(1800,(Date.now()-t0)*1.3));if(id!==run)return;mark(1);if(S.i>=scene().lines.length-1)break;S.i++}
-  stopMode();$("msg").textContent="这段跟完了，试试“角色扮演”"}
+  stopMode();stepDone(0);$("msg").textContent="这段跟完了，挑几句难的逐句练"}
 function role(){if(mode==="role"){stopMode();stage();return}stopMode();mode="role";$("role").setAttribute("aria-pressed",true);$("modeTip").textContent="对方的话自动播放；轮到你时只给中文，自己说出英文，再点“下一句”继续。";S.i=0;roleStep()}
-async function roleStep(){const id=run;go(S.i);while(!line()[0]){const ok=await speak(line()[1],0);if(id!==run||mode!=="role")return;if(!ok){$("msg").textContent="没播出来，点“听原音”再试";return}if(S.i>=scene().lines.length-1){stopMode();$("msg").textContent="这段对话完成了";return}go(S.i+1)}$("msg").textContent="轮到你说"}
-function step(d){const last=scene().lines.length-1;hush();if(mode==="auto")stopMode();if(mode==="role"){run++;if(d>0&&S.i>=last)return;S.i=Math.max(0,S.i+d);roleStep();return}go(S.i+d)}
+async function roleStep(){const id=run;go(S.i);while(!line()[0]){const ok=await speak(line()[1],0);if(id!==run||mode!=="role")return;if(!ok){$("msg").textContent="没播出来，点“听原音”再试";return}if(S.i>=scene().lines.length-1){stopMode();stepDone(2);$("msg").textContent="这段对话完成了";return}go(S.i+1)}$("msg").textContent="轮到你说"}
+function step(d){const last=scene().lines.length-1;hush();if(mode==="auto")stopMode();if(mode==="role"){run++;if(d>0&&S.i>=last){stopMode();stepDone(2);$("msg").textContent="这段对话完成了";return}S.i=Math.max(0,S.i+d);roleStep();return}go(S.i+d)}
 $("play").onclick=()=>{if(mode==="auto")stopMode();if(mode==="role"&&!line()[0]){run++;roleStep()}else speak(line()[1],line()[0])};
 $("slow").onclick=()=>{if(mode==="auto")stopMode();speak(line()[1],line()[0],.7)};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("auto").onclick=auto;$("role").onclick=role;
-$("good").onclick=()=>{mark(1);if(S.i<scene().lines.length-1)step(1);else{stopMode();stage();$("msg").textContent="这段练完了"}};
-$("mic").onclick=()=>{if(mode==="auto")stopMode();const k=S.i,sc=S.scene,t=line()[1];listen($("mic"),t,h=>{if(k!==S.i||sc!==S.scene)return;const r=grade(t,h);stage(r);mark(Math.max(r.score,1));$("msg").textContent=r.score+" 分　"+(r.score===100?"全部听清了":r.score>=80?"很好，标红的词再练一下":"标红的词没听出来，慢速听一遍再读")})};
+$("good").onclick=()=>{mark(1);practiced();if(S.i<scene().lines.length-1)step(1);else{stopMode();stage();$("msg").textContent="这段练完了"}};
+$("mic").onclick=()=>{if(mode==="auto")stopMode();const k=S.i,sc=S.scene,t=line()[1];listen($("mic"),t,h=>{if(k!==S.i||sc!==S.scene)return;const r=grade(t,h);stage(r);mark(Math.max(r.score,1));practiced();$("msg").textContent=r.score+" 分　"+(r.score===100?"全部听清了":r.score>=80?"很好，标红的词再练一下":"标红的词没听出来，慢速听一遍再读")})};
 $("hideZh").onclick=()=>{S.hideZh=!S.hideZh;$("hideZh").setAttribute("aria-pressed",S.hideZh);list();stage();local()};
 $("rate").onchange=e=>{S.rate=e.target.value;local()};
 $("delScene").onclick=async()=>{const s=scene(),b=$("delScene");if(b.dataset.s!==s.id){b.dataset.s=s.id;b.textContent="再点一次确认删除";return}b.dataset.s="";b.textContent="删除这个场景";custom=custom.filter(c=>c!==s);if(synced)try{await db.doc("data/users/"+uid+"/"+s.id).delete()}catch(e){}pick("kol")};
 
 /* 词汇：记住后按 1、3、7、15、30 天再出现 */
-const GAP=[0,1,3,7,15,30],pool=()=>(S.scope==="all"?all():[scene()]).flatMap(s=>s.words.map((w,k)=>({id:s.id+"-"+k,w})));
+const GAP=[0,1,3,7,15,30],mixL=()=>mine().flatMap(s=>s.lines.map((l,k)=>({id:"L"+s.id+"-"+k,w:[l[1],"",l[2],""],me:l[0],on:P.lines[s.id+"-"+k]||s===scene()}))).filter(x=>x.me&&x.on),pool=()=>(S.scope==="one"?[scene()]:mine()).flatMap(s=>s.words.map((w,k)=>({id:s.id+"-"+k,w})));
 const due=x=>{const r=P.words[x.id];return!r||r.d<=day()};
-function requeue(){queue=pool().filter(due);card()}
+function requeue(){if(S.scope==="mix"){const o=x=>P.words[x.id]?0:1,ws=mine().flatMap(s=>s.words.map((w,k)=>({id:s.id+"-"+k,w}))).filter(x=>due(x)&&(P.words[x.id]||scene().words.includes(x.w))).sort((a,b)=>o(a)-o(b)).slice(0,5),ls=mixL().filter(due).sort((a,b)=>o(a)-o(b)).slice(0,10-ws.length);queue=[];while(ws.length||ls.length){if(ls.length)queue.push(ls.shift());if(ws.length)queue.push(ws.shift())}}else queue=pool().filter(due);card()}
 function card(open){const x=queue[0];$("wMsg").textContent="";for(const i of["wPlay","wNo","wYes","wShow"])$(i).disabled=!x;$("wMic").disabled=!x;mics();
-  $("wLeft").textContent=x?"今天还有 "+queue.length+" 个词":"";$("wEn").textContent=x?x.w[0]:"今天的词都过完了";$("wIpa").textContent=x?"/"+x.w[1]+"/":"";$("wZh").textContent=x?(open?x.w[2]+"　"+x.w[3]:"先想想意思"):"换个场景，或明天再来复习"}
-function vocab(){const q=$("q").value.trim().toLowerCase();const xs=(q?all().flatMap(s=>s.words.map((w,k)=>({id:s.id+"-"+k,w}))):pool()).filter(x=>!q||(x.w[0]+x.w[2]).toLowerCase().includes(q));
+  const mix=S.scope==="mix";$("wLeft").textContent=x?(mix?"看中文，先自己说出来。还剩 ":"今天还有 ")+queue.length+" 个":"";$("wEn").textContent=x?(mix&&!open?x.w[2]:x.w[0]):"今天的都过完了";$("wIpa").textContent=x&&x.w[1]&&!(mix&&!open)?"/"+x.w[1]+"/":"";$("wZh").textContent=x?(open?x.w[2]+"　"+x.w[3]:mix?"说完再点“看答案”":"先想想意思"):"换个场景，或明天再来复习";$("wShow").textContent=mix?"看答案":"看释义";$("wPlay").disabled=!x||mix&&!open}
+function vocab(){const q=$("q").value.trim().toLowerCase();const xs=(q?mine().flatMap(s=>s.words.map((w,k)=>({id:s.id+"-"+k,w}))):pool()).filter(x=>!q||(x.w[0]+x.w[2]).toLowerCase().includes(q));
   $("vl").replaceChildren(...xs.map(({id,w})=>{const d=mk("div"),l=mk("div"),b=mk("button","","听"),r=P.words[id],e=mk("p","",w[3]);l.append(mk("b","",w[0]),mk("span","sub","  /"+w[1]+"/"),mk("p","",w[2]+(r?.b?"　"+(r.d<=day()?"待复习":r.d.slice(5)+" 复习"):"")),e);b.setAttribute("aria-label","听 "+w[0]);e.lang="en";b.onclick=async()=>{if(await speak(w[0],true,.9))speak(w[3],true)};d.append(l,b);return d}));if(!xs.length)$("vl").append(mk("p","sub","没找到这个词"))}
-function rateW(ok){const x=queue.shift();if(!x)return;const b=ok?Math.min((P.words[x.id]?.b||0)+1,5):0;P.words[x.id]={b,d:day(GAP[b]),t:Date.now()};if(!ok)queue.push(x);did();card();vocab()}
-$("wPlay").onclick=()=>speak(queue[0].w[0],true,.85);$("wShow").onclick=()=>{card(true);speak(queue[0].w[3],true)};$("wNo").onclick=()=>rateW(false);$("wYes").onclick=()=>rateW(true);
+function rateW(ok){const x=queue.shift();if(!x)return;const b=ok?Math.min((P.words[x.id]?.b||0)+1,5):0;P.words[x.id]={b,d:day(GAP[b]),t:Date.now()};if(!ok)queue.push(x);if(ok&&!queue.length){if(S.scope==="one")stepDone(3);if(S.scope==="mix")habit("lang")}did();card();vocab()}
+$("wPlay").onclick=()=>speak(queue[0].w[0],true,.85);$("wShow").onclick=()=>{card(true);speak(queue[0].w[3]||queue[0].w[0],true)};$("wNo").onclick=()=>rateW(false);$("wYes").onclick=()=>rateW(true);
 $("wMic").onclick=()=>{const x=queue[0];listen($("wMic"),x.w[0],h=>{if(x!==queue[0])return;$("wMsg").textContent=grade(x.w[0],h).score===100?"听清了，读对了":"听成了 “"+h+"”，听一遍再试"})};
-$("q").oninput=vocab;function scope(v){S.scope=v;$("scopeOne").setAttribute("aria-pressed",v==="one");$("scopeAll").setAttribute("aria-pressed",v==="all");requeue();vocab();local()}
-$("scopeOne").onclick=()=>scope("one");$("scopeAll").onclick=()=>scope("all");
+$("q").oninput=vocab;function scope(v){S.scope=v;$("scopeOne").setAttribute("aria-pressed",v==="one");$("scopeAll").setAttribute("aria-pressed",v==="all");$("scopeMix").setAttribute("aria-pressed",v==="mix");requeue();vocab();local()}
+$("scopeOne").onclick=()=>scope("one");$("scopeAll").onclick=()=>scope("all");$("scopeMix").onclick=()=>scope("mix");
 
 /* 自由对练与自定义场景 */
 const opener=()=>{const s=scene(),k=s.lines.findIndex(l=>!l[0]);return s.lines[k]?.[1]||"Hi, how can I help?"};
@@ -456,18 +724,140 @@ $("sayMic").onclick=()=>listen($("sayMic"),"",h=>{$("say").value=($("say").value
 $("restart").onclick=()=>{hush();chat=[];drawChat()};
 $("make").onclick=async()=>{const t=$("idea").value.trim(),m=$("mkMsg");if(!t){m.textContent="先写一句场景描述";return}if(!ask){m.textContent="这里连不上 Claude，请在 Claude 里打开本页";return}
   $("make").disabled=true;m.textContent="正在写对话…";
-  try{const v=await ask.json(`Create a spoken-English practice scene for a Chinese operations lead based in Vietnam who runs overseas growth for crypto exchanges (intermediate-low English). Scene request: ${JSON.stringify(t)}. 8 alternating lines, natural, each under 14 words, numbers spelled out, no promises of profit. 8 useful words with American IPA (no slashes). Return only JSON: {"name":"short Chinese name, max 10 chars","other":"the other person's role in Chinese","lines":[[1 if learner speaks else 0,"English","Chinese"]],"words":[["word","ipa","Chinese","short English example"]]}`);
+  try{const es=scene().lang==="es",v=await ask.json(`Create a spoken-${es?"Argentine Spanish (voseo, very simple, for a total beginner)":"English"} practice scene for a Chinese operations lead based in Vietnam who runs overseas growth for crypto exchanges (intermediate-low English). Scene request: ${JSON.stringify(t)}. 8 alternating lines, natural, each under 14 words, numbers spelled out, no promises of profit. ${es?"Everywhere below, English means Spanish. ":""}8 useful words with ${es?"":"American "}IPA (no slashes). Return only JSON: {"name":"short Chinese name, max 10 chars","other":"the other person's role in Chinese","lines":[[1 if learner speaks else 0,"English","Chinese"]],"words":[["word","ipa","Chinese","short English example"]]}`);
     const lines=(v.lines||[]).filter(l=>Array.isArray(l)&&l[1]).map(l=>[+l[0]?1:0,String(l[1]),String(l[2]||"")]),ws=(v.words||[]).filter(w=>Array.isArray(w)&&w[0]).map(w=>[0,1,2,3].map(k=>String(w[k]||"")));if(!lines.length)throw{};
-    const s={id:"my"+Date.now(),name:String(v.name||"我的场景").slice(0,14),other:String(v.other||"对方"),lines,words:ws};custom.push(s);local();
+    const s={id:"my"+Date.now(),name:String(v.name||"我的场景").slice(0,14),other:String(v.other||"对方"),lines,words:ws,...(es?{lang:"es"}:{})};custom.push(s);local();
     if(synced)db.doc("data/users/"+uid+"/"+s.id).set({json:JSON.stringify(s)}).catch(()=>{});$("idea").value="";m.textContent="";tab("talk");pick(s.id)}
   catch(e){m.textContent=fail(e)}finally{$("make").disabled=false}};
 
-function tab(t){if(listening)stopListen();stopMode();hush();S.tab=t;for(const x of["talk","words","free"]){$("p-"+x).hidden=x!==t;$("t-"+x).setAttribute("aria-selected",x===t)}stage();local()}
+/* 认知课程：答对按 1、3、7、15、30 天复习，答错第二天再来 */
+const course=()=>LESSONS,cur=()=>course().find(l=>l.id===S.les[S.tab])||course().find(l=>!P.les[l.id])||course()[0];
+const lDue=l=>P.les[l.id]&&P.les[l.id].d<=day();
+function lList(){const C=course(),c=cur(),done=C.filter(l=>P.les[l.id]).length,n=C.filter(lDue).length;$("lTitle").textContent="全部课程："+done+" / "+C.length+" 课已学";$("lDue").hidden=!n;$("lDue").textContent="去复习（"+n+"）";
+  
+  let g="";const out=[];for(const l of C){if(l.g!==g)out.push(mk("h3","",g=l.g));const b=mk("button"),p=P.les[l.id];b.append(mk("span","",l.name),mk("span","sub",!p?"":p.d<=day()?"待复习":"已学"));b.setAttribute("aria-current",l===c);b.onclick=()=>openL(l.id);out.push(b)}$("lList").replaceChildren(...out)}
+function lesson(){const C=course(),l=cur(),k=C.indexOf(l);S.les[S.tab]=l.id;$("lGroup").textContent=l.g;$("lPos").textContent=k+1+" / "+C.length;$("lName").textContent=l.name;$("lSum").textContent=l.sum;$("lEn").textContent=l.en+": "+l.line;$("lZh").textContent=l.lineZh;$("lBody").textContent=l.body;$("lEx").textContent=l.ex;$("lTodo").textContent=l.todo;$("lNote").value=P.notes[l.id]?.v||"";$("lQ").textContent=l.q;$("lWhy").textContent="";$("lMsg").textContent="";$("lPrev").disabled=k===0;$("lNext").disabled=k===C.length-1;
+  $("lOpts").replaceChildren(...l.opts.map((o,i)=>{const b=mk("button","",o);b.onclick=()=>answer(l,i);return b}));lList()}
+function answer(l,i){const ok=i===l.a,old=P.les[l.id],B=[...$("lOpts").children];B.forEach((b,k)=>{b.disabled=true;if(k===l.a)b.className="right";else if(k===i)b.className="wrong"});$("lWhy").textContent=(ok?"答对了。":"不对，绿色的是正确答案。")+l.why;
+  const early=old&&old.d>day();if(!(ok&&early)){const b=ok?Math.min((old?.b||0)+1,5):0;P.les[l.id]={b,d:day(ok?GAP[b]:1),t:Date.now()}}habit("mind");did();lList()}
+function openL(id){hush();S.les[S.tab]=id;lesson();local();scrollTo({top:0})}
+$("lPrev").onclick=()=>{const C=course();openL(C[C.indexOf(cur())-1].id)};$("lNext").onclick=()=>{const C=course();openL(C[C.indexOf(cur())+1].id)};$("lDue").onclick=()=>{const l=course().find(lDue);if(l)openL(l.id)};
+$("lPlay").onclick=async()=>{const l=cur();if(await speak(l.en,true,.9))speak(l.line,true)};
+$("lNote").oninput=e=>{P.notes[cur().id]={v:e.target.value,t:Date.now()};save()};
+
+/* 资讯：读取 news.json，最新一期在最前 */
+let N=null,cat="全部";
+async function news(){if(!N)$("nMeta").textContent="正在加载…";try{const r=await fetch("news.json",{cache:"no-cache"});if(!r.ok)throw 0;N=(await r.json()).editions}catch(e){if(!N){$("nMeta").textContent="没加载出来，检查网络后再点一次“SKY资讯”";return}}
+  const v=$("nEd").value;$("nEd").replaceChildren(...N.map(e=>{const o=mk("option","",e.label);o.value=e.id;return o}));if(N.some(e=>e.id===v))$("nEd").value=v;edition()}
+function edition(){const e=N.find(x=>x.id===$("nEd").value)||N[0],C=["全部",...new Set(e.items.map(i=>i.cat))];if(!C.includes(cat))cat="全部";$("nOk").textContent="";$("nNote").value=P.notes["n-"+e.id]?.v||"";$("nMeta").textContent=e.label+"，共 "+e.items.length+" 条。截至 "+e.asof;
+  $("cats").replaceChildren(...C.map(c=>{const b=mk("button","",c);b.setAttribute("aria-pressed",c===cat);b.onclick=()=>{cat=c;edition()};return b}));
+  $("nKey").hidden=cat!=="全部"||!e.key?.length;$("nKeys").replaceChildren(...(e.key||[]).map(k=>mk("li","",k)));
+  $("newsList").replaceChildren(...e.items.filter(i=>cat==="全部"||i.cat===cat).map(i=>{const a=mk("article"),d=mk("div"),t=mk("div");d.append(mk("b","",i.cat),mk("div","sub",i.conf));t.append(mk("h3","",i.title));for(const[k,x]of[["事实",i.fact],["影响分析",i.why],["接下来看",i.watch]]){if(!x)continue;const p=mk("p");p.append(mk("b","k",k+"　"),x);t.append(p)}
+    const s=mk("div","src");for(const[n,u]of i.src)if(/^https:\/\//.test(u)){const l=mk("a","",n);l.href=u;l.target="_blank";l.rel="noopener noreferrer";s.append(l)}t.append(s);a.append(d,t);return a}))}
+$("nEd").onchange=edition;
+$("nSave").onclick=()=>{const v=$("nNote").value.trim();if(v.length<5){$("nOk").textContent="至少写一句完整的话";return}P.notes["n-"+$("nEd").value]={v,t:Date.now()};habit("news");save();$("nOk").textContent="已记下"};
+
+/* 今日：习惯清单 */
+const TASK={lang:["语言","跟读一个场景，再做每日混练","只跟读 3 句","主动回忆 + 间隔复习：先说出来再看答案，快忘时再练",["起床后","通勤路上","午饭后","睡前"]],
+ mind:["认知","读一篇或拆一个案例，用自己的话复述","只写一句复述","费曼复述：能讲给外行听，才算真懂",["午休时","起床后","下班后","睡前"]],
+ news:["资讯","扫一遍简报，写下一句判断","只看“先看这几条”并写一句","预测对照：先下判断，过几天回来验证",["午饭时","起床后","到公司后","晚饭时"]],
+ body:["锻炼","跟着做一组，约 10 分钟","做 3 分钟办公室版","微习惯：先保证出现，再慢慢加量",["饭后","起床后","下班后","开会间隙"]]};
+async function getJ(n){getJ.c=getJ.c||{};try{const r=await fetch(n+".json",{cache:"no-cache"});if(!r.ok)throw 0;return getJ.c[n]=await r.json()}catch(e){return getJ.c[n]||null}}
+function homeV(){const d=day(),h=P.hab[d]||{},n=cnt(d),mini=!!h.mini;$("hTitle").textContent=n===4?"今天全部完成":n>=2?"今天已达标":"今天做 "+(2-n)+" 项就达标";$("mini").setAttribute("aria-pressed",mini);
+  const st=streak();$("hMsg").textContent=st?"已连续 "+st+" 天。":"从今天开始，先完成最容易的一项。";
+  const now=new Date(),w=(now.getDay()+6)%7;$("week").replaceChildren(..."一二三四五六日".split("").map((c,i)=>{const k=day(i-w),e=mk("div","",c),b=mk("i",(good(k)?"on ":"")+(i===w?"now":""),cnt(k)?String(cnt(k)):"");e.append(b);return e}));
+  $("tasks").replaceChildren(...MOD.map(m=>{const[t,full,small,why,cues]=TASK[m],e=mk("div","task"+(h[m]?" ok":"")),l=mk("div"),r=mk("div"),s=mk("select"),b=mk("button",h[m]?"":"main",h[m]?"再练一次":"开始");
+    s.setAttribute("aria-label",t+"的触发时机");s.append(...cues.map(c=>{const o=mk("option","",c);o.selected=c===(S.cue[m]||cues[0]);return o}));s.onchange=()=>{S.cue[m]=s.value;local()};
+    const row=mk("div","row");row.append(mk("h3","",(h[m]?"✓ ":"")+t),s);l.append(row,mk("p","",mini?small:full),mk("p","sub",why));b.onclick=()=>{if(m==="lang"){tab("talk")}else tab(m)};r.append(b);e.append(l,r);return e}))}
+$("mini").onclick=()=>{const d=day();P.hab[d]=P.hab[d]||{};P.hab[d].mini=P.hab[d].mini?0:1;save();homeV()};
+
+/* 认知：书籍、案例、大牛 */
+const bit=(t,x)=>[mk("h3","",t),mk("p","",x)];
+const srcs=a=>{const d=mk("div","src2");d.append(...(a||[]).filter(x=>/^https:\/\//.test(x[1])).map(([n,u])=>{const l=mk("a","","来源："+n);l.href=u;l.target="_blank";l.rel="noopener noreferrer";return l}));return d};
+function recall(id,ask,btn){const f=mk("div"),t=mk("textarea"),b=mk("button","main",btn||"学完，安排复习"),m=mk("p","sub"),r=P.les[id];t.rows=4;t.id="rc-"+id;t.value=P.notes[id]?.v||"";t.setAttribute("aria-label","我的复述");t.placeholder="不看上面，用自己的话写";m.setAttribute("aria-live","polite");m.textContent=r?(r.d<=day()?"到复习日了：先盖住上面，重写一遍再对照。":"下次复习："+r.d.slice(5)):"";
+  t.oninput=()=>{P.notes[id]={v:t.value,t:Date.now()};save()};b.onclick=()=>{if(t.value.trim().length<10){m.textContent="先写一句完整的话，至少 10 个字";return}const o=P.les[id];if(!o||o.d<=day()){const k=Math.min((o?.b||0)+1,5);P.les[id]={b:k,d:day(GAP[k]),t:Date.now()}}habit("mind");did();m.textContent="已完成，"+P.les[id].d.slice(5)+" 再复习一次";f.done?.()};
+  f.append(mk("h3","","用自己的话讲一遍"),mk("p","",ask),t,mk("div"),b,m);b.style.marginTop="10px";return f}
+let dv=0,who="全部";
+async function deep(){const v=++dv,k=S.mind,box=$("p-deep");if(!box.firstChild)box.append(mk("p","sub","正在加载…"));
+  const J=await getJ({book:"books",case:"cases",master:"masters"}[k]);if(v!==dv||S.mind!==k)return;if(!J){box.replaceChildren(mk("p","","没加载出来，检查网络后再点一次。"));return}
+  box.replaceChildren(...(k==="book"?bookV(J):k==="case"?caseV(J):masterV(J)))}
+function bookV(J){const B=J.books.find(b=>b.id===S.book)||J.books[0],id=i=>"b-"+B.id+"-"+i,isDue=i=>P.les[id(i)]&&P.les[id(i)].d<=day();
+  let i=S.bd[B.id];if(i==null||!B.days[i]){i=B.days.findIndex((_,k)=>isDue(k)||!P.les[id(k)]);if(i<0)i=0}const d=B.days[i],done=B.days.filter((_,k)=>P.les[id(k)]).length;
+  const pick=mk("div","row");pick.append(...J.books.map(b=>{const x=mk("button","","《"+b.title+"》"+b.kind);x.setAttribute("aria-pressed",b===B);x.onclick=()=>{S.book=b.id;local();deep()};return x}));
+  const st=mk("div","stage");st.style.minHeight="0";st.style.marginTop="14px";const big=mk("p","big",d.t);big.style.flex="none";st.append(mk("span","who","《"+B.title+"》"+B.author+"，第 "+(i+1)+" 天 / 共 "+B.days.length+" 天，已学 "+done),big,mk("p","zh",d.idea));
+  const days=mk("div","days");days.append(...B.days.map((x,k)=>{const b=mk("button",P.les[id(k)]?"done":"",(k+1)+(isDue(k)?" 复习":""));b.title=x.t;b.setAttribute("aria-pressed",k===i);b.onclick=()=>{S.bd[B.id]=k;local();deep()};return b}));
+  const two=mk("div","two2"),l=mk("div"),r=mk("div");l.append(...bit("推导过程和依据",d.logic),...bit("书中的案例",d.case));const rc=recall(id(i),d.q);r.append(...bit("用到你身上",d.use),rc);two.append(l,r);
+  rc.done=()=>{const b=days.children[i];b.className="done";b.textContent=i+1};
+  const nx=mk("button","","下一天");nx.onclick=()=>{S.bd[B.id]=Math.min(i+1,B.days.length-1);local();deep();scrollTo({top:0})};nx.disabled=i===B.days.length-1;nx.style.marginTop="10px";r.append(nx);
+  const out=[pick,mk("p","sub",B.intro),days,st];if(d.text){const c=mk("div","classic");c.append(...d.text.map(x=>mk("p","",x)));out.push(mk("h3","","原文"),c)}out.push(two);return out}
+function caseV(J){return[mk("p","sub","先写下你会怎么做，再看实际发生了什么。猜错的地方，就是最该学的地方。"),...J.cases.map(c=>{const id="c-"+c.id,e=mk("div","item"),g=mk("textarea"),b=mk("button","main","看实际发生了什么"),a=mk("div"),m=mk("p","sub");g.rows=3;g.id="g-"+id;g.value=P.notes[id+"-g"]?.v||"";g.setAttribute("aria-label","我的预测");g.oninput=()=>{P.notes[id+"-g"]={v:g.value,t:Date.now()};save()};
+  const h=mk("h2","",c.title);e.append(mk("span","sub",c.tag+"　"+c.date),h,mk("p","",c.setup),...bit("你会怎么做？",c.ask),g,m,b);a.hidden=!P.les[id];b.hidden=!a.hidden;
+  const ul=mk("ul");ul.append(...c.why.map(x=>mk("li","",x)));a.append(...bit("实际做法和结果",c.what),mk("h3","","拆解：为什么这样做"),ul,...bit("搬到你的业务",c.move),...bit("要存疑的地方",c.doubt),srcs(c.src),recall(id,"我的预测和实际差在哪？这个案例我能用在哪里？","学完这个案例"));
+  b.onclick=()=>{if(g.value.trim().length<5){m.textContent="先写一句你的判断，再看答案";return}m.textContent="";a.hidden=false;b.hidden=true};e.append(a);return e})]}
+function masterV(J){const W=["全部",...new Set(J.items.map(x=>x.who))];if(!W.includes(who))who="全部";const f=mk("div","row");f.append(...W.map(w=>{const b=mk("button","",w);b.setAttribute("aria-pressed",w===who);b.onclick=()=>{who=w;deep()};return b}));
+  return[f,mk("p","sub","观点由公开报道和访谈整理，用自己的话转述。每条都附反面意见，学思路，不照抄操作。不构成投资建议。"),...J.items.filter(x=>who==="全部"||x.who===who).sort((a,b)=>a.date<b.date?1:-1).map(x=>{const e=mk("div","item"),t=mk("div","two2"),l=mk("div"),r=mk("div");e.append(mk("span","sub",x.who+"　"+x.date),mk("h2","",x.title));l.append(...bit("他的观点",x.view),...bit("推理过程",x.logic));r.append(...bit("反面意见",x.counter),...bit("你可以怎么用",x.use));t.append(l,r);const d=mk("details"),su=mk("summary","","写复述，记入复习");su.style.cssText="cursor:pointer;padding:12px 0;font-weight:600";d.append(su,recall("d-"+x.id,"他为什么这么想？我同意哪部分，不同意哪部分？"));if(P.les["d-"+x.id]?.d<=day())d.open=true;e.append(t,srcs(x.src),d);return e})]}
+
+/* 锻炼。fig: 两个姿势，每个 [头x, 头y, "折线|折线"]；prop 为器物 */
+const ST="50,22 50,55|50,55 50,92|50,28 44,42 46,55",F=[[50,14,ST]];
+const MV={
+march:["原地踏步","抬膝到舒服的高度，手臂自然摆动，能边走边说话。",[[50,14,"50,22 50,55|50,55 50,92|50,55 66,60 62,78|50,28 38,40 48,50|50,28 62,38 56,28"],[50,14,"50,22 50,55|50,55 50,92|50,55 34,60 38,78|50,28 62,40 52,50|50,28 38,38 44,28"]]],
+sit:["坐站","坐到椅子边，脚与肩同宽，站起时呼气，慢慢坐下。椅子要稳。",[[52,14,"52,22 52,55|52,55 54,74 52,92|52,28 72,30"],[56,32,"54,40 40,65|40,65 60,68 56,92|52,46 74,46"]],"30,68 30,92|30,68 46,68|30,68 26,42"],
+calf:["提踵","扶墙或椅背，慢慢踮起脚跟，停 1 秒再放下。",[[50,16,"50,24 50,56|50,56 50,92 58,92|50,30 72,42"],[50,9,"50,17 50,49|50,49 50,84 57,92|50,23 72,40"]],"74,30 74,92"],
+push1:["靠墙俯卧撑","双手撑墙，身体成一条直线，胸口靠近墙再推开。",[[52,22,"50,30 36,92|50,34 82,36"],[66,26,"63,34 38,92|63,38 66,52 82,40"]],"84,6 84,92"],
+push2:["桌边俯卧撑","手撑稳固的桌沿，身体绷直，手肘朝斜后方弯。",[[68,26,"64,33 20,92|64,36 74,60"],[80,42,"74,48 20,92|74,50 62,56 74,60"]],"68,62 94,62|90,62 90,92"],
+push3:["跪姿俯卧撑","膝盖垫软物，从头到膝成直线，下去吸气，推起呼气。",[[80,46,"73,52 36,84|36,84 16,86|73,54 73,92"],[82,72,"74,78 36,86|36,86 16,88|74,78 58,74 73,92"]]],
+push4:["标准俯卧撑","收紧腹部和臀部，不塌腰，胸口接近地面再推起。",[[84,48,"76,54 14,90|76,56 76,92"],[84,74,"76,79 14,91|76,79 60,75 76,92"]]],
+horse:["马步","脚比肩宽，膝盖朝脚尖方向，背挺直，自然呼吸。膝盖不舒服就站高一点。",[[50,24,"50,32 50,60|50,60 28,66 26,92|50,60 72,66 74,92|50,38 34,48 45,52|50,38 66,48 55,52"],[50,28,"50,36 50,64|50,64 26,67 26,92|50,64 74,67 74,92|50,42 34,52 45,56|50,42 66,52 55,56"]]],
+bridge:["臀桥","仰卧屈膝，脚跟踩地，臀部发力抬起，停 2 秒。",[[14,84,"21,87 50,87|50,87 64,66 72,92"],[14,84,"21,87 50,68|50,68 66,62 72,92"]]],
+bird:["鸟狗式","四点跪地，对侧手脚伸直，腰不晃，左右交替。",[[78,48,"71,54 36,56|36,56 36,90 18,90|71,54 71,90"],[78,46,"71,54 36,56|36,56 36,90 18,90|36,56 6,52|71,54 98,46"]]],
+angel:["靠墙天使","背、头贴墙，手臂贴墙慢慢上滑再下滑，不耸肩。",[[50,18,"50,26 50,60|50,60 42,92|50,60 58,92|50,32 34,38 32,20|50,32 66,38 68,20"],[50,18,"50,26 50,60|50,60 42,92|50,60 58,92|50,32 38,20 42,4|50,32 62,20 58,4"]]],
+chin:["收下巴","像挤双下巴那样把头水平向后收，停 3 秒，不低头。",[[64,24,"54,36 50,66|54,36 60,30|50,66 74,68 74,92|54,42 64,58"],[56,24,"54,36 50,66|54,36 55,30|50,66 74,68 74,92|54,42 64,58"]],"36,68 58,68|40,68 40,92"],
+chest:["门框拉胸","前臂贴门框，身体慢慢前移，胸口有轻微拉伸感即可。中途换边。",[[48,18,"48,26 48,58|48,58 40,92|48,58 58,92|48,34 68,36 70,16"],[58,18,"56,26 52,58|52,58 38,92|52,58 66,92|56,34 68,36 70,16"]],"73,4 73,92"],
+hip:["髋前侧拉伸","前后弓步，后膝着地，骨盆往前推，上身挺直。中途换边。",[[46,24,"46,32 46,62|46,62 66,64 66,92|46,62 34,90 14,90|46,38 60,52"],[54,26,"54,34 54,64|54,64 74,66 66,92|54,64 34,90 14,90|54,40 68,54"]]],
+cat:["猫牛式","四点跪地，吸气塌腰抬头，呼气拱背低头，跟着呼吸走。",[[80,64,"71,58 54,44 36,58|36,58 36,90 18,90|71,58 71,90"],[82,44,"71,54 54,64 36,54|36,54 36,90 18,90|71,54 71,90"]]],
+breath:["腹式呼吸","吸气 4 秒肚子鼓起，呼气 6 秒慢慢放松，肩膀不动。",[[50,26,"50,34 50,68|50,68 28,84 62,88|50,68 72,84 38,88|50,40 38,54 48,60|50,40 62,54 52,60"],[50,24,"50,32 50,68|50,68 28,84 62,88|50,68 72,84 38,88|50,38 34,54 44,60|50,38 66,54 56,60"]]],
+scap:["肩胛后夹","双臂弯曲，肩胛骨往中间夹，停 2 秒，胸口打开。",[[50,18,"50,26 50,60|50,60 42,92|50,60 58,92|50,32 38,46 48,54|50,32 62,46 52,54"],[50,18,"50,26 50,60|50,60 42,92|50,60 58,92|50,32 30,42 26,26|50,32 70,42 74,26"]]]};
+const RT=[["meal","饭后活动","饭后轻活动，帮助平稳餐后血糖",[["march",120],["sit",40],["calf",40],["march",90],["push",30],["sit",40],["march",120]],10],
+["power","力量训练","俯卧撑和马步为主，练肌肉、提代谢",[["march",60],["push",30],["horse",30],["bridge",40],["bird",40],["push",30],["horse",30],["bridge",40],["bird",40],["breath",60]],20],
+["pose","体态放松","缓解久坐含胸、头前伸和腰紧",[["cat",60],["angel",50],["chin",40],["chest",60],["hip",80],["scap",40],["breath",90]],8],
+["desk","办公室微运动","久坐时起来动一动，不用换衣服",[["march",60],["scap",30],["calf",40],["chin",30]],4]];
+const lv=()=>S.lv.n||1,mvOf=k=>MV[k==="push"?"push"+lv():k],secOf=(k,n)=>k==="horse"||k==="push"?n+(lv()-1)*5:n;
+function fig(m){const N="http://www.w3.org/2000/svg",v=document.createElementNS(N,"svg"),add=(p,t,a)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};v.setAttribute("viewBox","0 0 100 100");v.setAttribute("class","fig");v.setAttribute("role","img");v.setAttribute("aria-label",m[0]+"示意图");
+  if(m[3]){const g=add(v,"g",{class:"pr"});m[3].split("|").forEach(p=>add(g,"polyline",{points:p}))}add(add(v,"g",{class:"pr"}),"polyline",{points:"4,96 96,96"});
+  m[2].forEach(([x,y,l],i)=>{const g=add(v,"g",{class:i?"b":"a"});add(g,"circle",{cx:x,cy:y,r:7});l.split("|").forEach(p=>add(g,"polyline",{points:p}))});return v}
+let B=null,ac=null;
+function beep(f=880,t=.15){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch(e){}}
+const len=r=>Math.round((r[3].reduce((n,[k,s])=>n+secOf(k,s),0)+(r[3].length-1)*r[4])/60);
+function bodyV(){if(B)return;const box=$("bHome"),done=P.body[day()]||[],tot=Object.values(P.body).flat().length,out=[];
+  out.push(mk("h2","","选一组，跟着做"));const g=mk("div");g.append(...RT.map(r=>{const e=mk("div","task"+(done.includes(r[0])?" ok":"")),l=mk("div"),b=mk("button","main","开始");l.append(mk("h3","",(done.includes(r[0])?"✓ ":"")+r[1]),mk("p","",r[2]),mk("p","sub",r[3].map(([k])=>mvOf(k)[0]).filter((x,i,a)=>a.indexOf(x)===i).join("、")+"，约 "+len(r)+" 分钟"));b.onclick=()=>bStart(r);e.append(l,b);return e}));out.push(g);
+  const L=mk("div","row");L.style.margin="20px 0 4px";L.append(mk("b","","难度"),...["1 靠墙","2 桌边","3 跪姿","4 标准"].map((t,i)=>{const b=mk("button","",t);b.setAttribute("aria-pressed",lv()===i+1);b.onclick=()=>{S.lv={n:i+1,from:tot};local();bodyV()};return b}));out.push(L);
+  const at=tot-(S.lv.from||0);out.push(mk("p","sub","难度决定俯卧撑的做法，以及马步和俯卧撑的时长。"+(lv()<4&&at>=6?"这一级已经练了 "+at+" 次，动作轻松的话可以升一级。":"同一级练满 6 次、动作轻松了再往上加。")));
+  const R=mk("div","item"),h=mk("div","row");R.append(mk("h2","","每周测一次"),mk("p","sub","动作标准为准，做到还剩两三个的力气就停。"));
+  for(const[k,t,u]of[["pu","俯卧撑","个"],["hs","马步","秒"]]){const rec=P.notes["x-"+k]?.v||[],lab=mk("label","",t+" "),inp=mk("input"),b=mk("button","","记录"),last=rec.at(-1),prev=rec.at(-2);inp.type="number";inp.min=0;inp.max=999;inp.id="x-"+k;inp.style.width="96px";inp.inputMode="numeric";b.onclick=()=>{const n=Math.floor(+inp.value);if(!(n>0&&n<1000))return;const a=rec.filter(x=>x[0]!==day());a.push([day(),n]);P.notes["x-"+k]={v:a.slice(-30),t:Date.now()};save();bodyV()};lab.append(inp);h.append(lab,b,mk("span","sub",last?"最近 "+last[1]+" "+u+(prev?"，比上次"+(last[1]>=prev[1]?"多 "+(last[1]-prev[1]):"少 "+(prev[1]-last[1]))+" "+u:""):"还没有记录"))}R.append(h);out.push(R);
+  const M=mk("div","moves");M.append(...Object.keys(MV).filter(k=>!/^push/.test(k)||k==="push"+lv()).map(k=>{const m=MV[k],e=mk("div","mv"),t=mk("div");t.append(mk("b","",m[0]),mk("p","",m[1]));e.append(fig(m),t);return e}));out.push(mk("h2","","动作要领"),M);
+  const w=mk("div","warn");w.append(mk("b","","安全提醒"),mk("p","","出现胸痛、头晕、心慌或关节刺痛，马上停下；胸痛不缓解要立即就医。用力时呼气，不要憋气。"),mk("p","","如果有糖尿病、心脏病、高血压或关节伤，开始前先问医生。使用胰岛素或促胰岛素分泌的降糖药时，运动可能引起低血糖，要问清楚如何监测。这些练习能辅助控糖，不能代替药物和复查。"));const a=srcs([["美国糖尿病协会运动立场声明","https://pmc.ncbi.nlm.nih.gov/articles/PMC6908414"],["ADA 与 ACSM 建议汇总（IHS）","https://www.ihs.gov/diabetes/clinician-resources/soc/physical-activity1/"]]);w.append(mk("p","sub","参考建议：久坐每 30 分钟起来动一动，每周累计 150 分钟以上中等强度活动。"),a);out.push(w);box.replaceChildren(...out)}
+function bStart(r){try{ac=ac||new(self.AudioContext||self.webkitAudioContext)();ac.resume()}catch(e){}B={r,i:0,rest:5,left:0,first:true,end:Date.now()+5000};$("bRun").hidden=false;$("bHome").hidden=true;B.iv=setInterval(bTick,200);bShow();scrollTo({top:0})}
+function bShow(){const[k]=B.r[3][B.i],m=mvOf(k);$("bFig").replaceChildren(fig(m));$("bPos").textContent=(B.rest?(B.first?"准备":"休息，下一个"):"进行中")+"　"+(B.i+1)+" / "+B.r[3].length;$("bName").textContent=m[0];$("bHow").textContent=m[1]}
+function bTick(){if(!B||B.pause)return;const left=Math.max(0,Math.ceil((B.end-Date.now())/1000));if(left!==B.last){B.last=left;$("bClock").textContent=left;if(left>0&&left<=3)beep(660)}if(left===0)bNext()}
+function bNext(){if(!B)return;beep(990,.3);B.last=null;if(B.rest){B.rest=0;B.first=false;const[k,s]=B.r[3][B.i];B.end=Date.now()+secOf(k,s)*1000}else{if(!B.skip)B.ok=(B.ok||0)+1;B.skip=0;if(++B.i>=B.r[3].length){const r=B.r,ok=B.ok||0,n=r[3].length;bEnd();if(ok>=n/2){P.body[day()]=[...(P.body[day()]||[]),r[0]];habit("body");save()}bodyV();$("bHome").prepend(mk("p","zh",ok>=n/2?"完成了！喝口水，慢走一会儿。":"跳过的动作较多，这次没有记为完成。"));return}B.rest=B.r[4];B.end=Date.now()+B.rest*1000}if(B.pause)B.rem=B.end-Date.now();bShow();bTick()}
+function bEnd(){if(!B)return;clearInterval(B.iv);B=null;$("bRun").hidden=true;$("bHome").hidden=false;$("bPause").textContent="暂停"}
+$("bPause").onclick=()=>{if(!B)return;B.pause=!B.pause;if(B.pause)B.rem=B.end-Date.now();else B.end=Date.now()+B.rem;$("bPause").textContent=B.pause?"继续":"暂停"};
+$("bSkip").onclick=()=>{if(!B)return;if(!B.rest)B.skip=1;bNext()};$("bStop").onclick=()=>{bEnd();bodyV()};
+
+function tab(t){if(listening)stopListen();stopMode();hush();if(t!=="body")bEnd();S.tab=t;const lang=["talk","words","free"].includes(t),mind=t==="mind";
+  for(const x of["talk","words","free"]){$("p-"+x).hidden=x!==t;$("t-"+x).setAttribute("aria-selected",x===t)}
+  if(lang)S.lang=t;$("langNav").hidden=$("rail").hidden=!lang;$("mindNav").hidden=!mind;$("p-learn").hidden=!learn();$("p-deep").hidden=!mind||S.mind==="tool";$("p-home").hidden=t!=="home";$("p-news").hidden=t!=="news";$("p-body").hidden=t!=="body";
+  for(const x of["home","lang","mind","news","body"])$("m-"+x).setAttribute("aria-selected",x===(lang?"lang":t));
+  for(const x of["book","case","master","tool"])$("k-"+x).setAttribute("aria-selected",x===S.mind);
+  stage();if(t==="home")homeV();if(mind)S.mind==="tool"?lesson():deep();if(t==="news")news();if(t==="body")bodyV();local()}
+for(const x of["home","body"])$("m-"+x).onclick=()=>tab(x);for(const x of["book","case","master","tool"])$("k-"+x).onclick=()=>{S.mind=x;tab("mind")};
+$("m-lang").onclick=()=>tab(S.lang||"talk");$("m-mind").onclick=()=>tab("mind");$("m-news").onclick=()=>tab("news");
+$("lang").onchange=e=>pick(all().find(s=>lOf(s)===e.target.value).id);$("region").onchange=e=>pick(mine().find(s=>gOf(s)===e.target.value).id);
 for(const x of["talk","words","free"])$("t-"+x).onclick=()=>tab(x);
-function drawAll(){S.i=Math.min(S.i,scene().lines.length-1);list();stage();requeue();vocab();drawChat();stats()}
+function drawAll(){plan();S.i=Math.min(S.i,scene().lines.length-1);list();stage();requeue();vocab();drawChat();stats()}
 addEventListener("keydown",e=>{if(S.tab!=="talk"||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const f={" ":"play",ArrowRight:"next",ArrowLeft:"prev",r:"mic"}[e.key];if(f&&!$(f).hidden){e.preventDefault();$(f).click()}});
 
-function start(d){if(d?.S){Object.assign(S,d.S);chat=d.chat||[]}$("rate").value=S.rate;$("hideZh").setAttribute("aria-pressed",S.hideZh);if(d?.say)$("say").value=d.say;if(d?.idea)$("idea").value=d.idea;$("scopeOne").setAttribute("aria-pressed",S.scope==="one");$("scopeAll").setAttribute("aria-pressed",S.scope==="all");rail();drawAll();tab(S.tab)}
+function start(d){if(d?.S){Object.assign(S,d.S);chat=d.chat||[]}$("rate").value=S.rate;$("hideZh").setAttribute("aria-pressed",S.hideZh);if(d?.say)$("say").value=d.say;if(d?.idea)$("idea").value=d.idea;$("scopeOne").setAttribute("aria-pressed",S.scope==="one");$("scopeAll").setAttribute("aria-pressed",S.scope==="all");$("scopeMix").setAttribute("aria-pressed",S.scope==="mix");rail();drawAll();tab(S.tab)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,chat,say:$("say").value,idea:$("idea").value}));
 start(hot?.data);hot?.ready?.(d=>{if(d?.S)start(d)});
 if(window.claude?.use){const use=n=>claude.use(n).catch(()=>null);
@@ -478,7 +868,7 @@ if(window.claude?.use){const use=n=>claude.use(n).catch(()=>null);
     d.onState(({state})=>{if(state==="idle"&&listening&&!listening.stopping&&listening.last)setTimeout(endListen,300)})});
   (async()=>{const[a,u]=await Promise.all([use("db"),use("user")]);if(!a||!u)return;try{db=a;uid=await u.id();if(!uid)return;const c=await db.collection("data/users/"+uid).get();if(c.metadata?.fromCache)return;
     const cloud=[];c.docs.forEach(s=>{if(s.id==="progress")merge(s.data());else try{const v=JSON.parse(s.data().json);if(v.lines?.length)cloud.push(v)}catch(e){}});
-    custom=[...cloud,...custom.filter(x=>!cloud.some(y=>y.id===x.id))];synced=true;local();rail();list();stats();if(S.tab!=="talk"||!mode)stage();requeue();vocab()}catch(e){}})()}
+    custom=[...cloud,...custom.filter(x=>!cloud.some(y=>y.id===x.id))];synced=true;local();rail();list();plan();stats();if(S.tab!=="talk"||!mode)stage();requeue();vocab();if(S.tab==="home")homeV();if(S.tab==="mind"&&S.mind!=="tool"&&document.activeElement?.tagName!=="TEXTAREA")deep();if(learn()&&document.activeElement!==$("lNote")){const w=$("lWhy").textContent;w?lList():lesson()}}catch(e){}})()}
 }
 </script>
 </body></html>

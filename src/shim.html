@@ -21,9 +21,9 @@ const tts={stop(){token++;A.pause();end(false);try{speechSynthesis.cancel()}catc
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,wx=/MicroMessenger/i.test(navigator.userAgent);
 let part=()=>{},state=()=>{},rec=null,over=null;
 const dic=SR&&!wx?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
- start(){return new Promise((ok,no)=>{rec=new SR;rec.lang="en-US";rec.continuous=true;rec.interimResults=true;over=new Promise(r=>rec.onend=()=>{r();state({state:"idle"})});rec.onstart=()=>ok();rec.onerror=e=>no({code:/not-allowed|service/.test(e.error)?"not_granted":"error"});rec.onresult=e=>part({text:[...e.results].map(r=>r[0].transcript).join(" ")});rec.start()})},
+ start(){return new Promise((ok,no)=>{rec=new SR;rec.lang=window.recLang||"en-US";rec.continuous=true;rec.interimResults=true;over=new Promise(r=>rec.onend=()=>{r();state({state:"idle"})});rec.onstart=()=>ok();rec.onerror=e=>no({code:/not-allowed|service/.test(e.error)?"not_granted":"error"});rec.onresult=e=>part({text:[...e.results].map(r=>r[0].transcript).join(" ")});rec.start()})},
  async stop(){rec?.stop();await over}}:null;
-window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
+window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -34,7 +34,7 @@ window.addEventListener("load",()=>{
  b.onclick=async()=>{if(m){m.stop();return}tts.stop();b.disabled=true;let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){say("没有麦克风权限。微信里不行就用 Safari 打开");b.disabled=false;return}
   const text=document.getElementById("en").innerText.trim(),bits=[];m=new MediaRecorder(s);m.ondataavailable=e=>bits.push(e.data);
   const lim=setTimeout(()=>m?.stop(),20000);
-  m.onstop=async()=>{clearTimeout(lim);s.getTracks().forEach(t=>t.stop());const type=m.mimeType;m=null;b.textContent="录音对比";if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(bits,{type}));say("先放原音…");try{await tts.speak(text)}catch(e){}say("这是你的录音");say(await playUrl(url)?"对比一下重音和停顿，不满意再录一次":"录音没播出来，再录一次")};
+  m.onstop=async()=>{clearTimeout(lim);s.getTracks().forEach(t=>t.stop());const type=m.mimeType;m=null;b.textContent="录音对比";if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(bits,{type}));say("先放原音…");try{await tts.speak(text)}catch(e){}window.practiced?.();say("这是你的录音");say(await playUrl(url)?"对比一下重音和停顿，不满意再录一次":"录音没播出来，再录一次")};
   m.start();b.textContent="停止并对比";b.disabled=false;say("正在录音，请读出来…")}
 });
 }
