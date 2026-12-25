@@ -5,7 +5,7 @@ import onnxruntime as ort, numpy as np
 w,n=int(sys.argv[1]),int(sys.argv[2])
 o=ort.SessionOptions();o.intra_op_num_threads=1
 k=Kokoro.from_session(ort.InferenceSession('kokoro-v1.0.int8.onnx',o,providers=['CPUExecutionProvider']),'voices-v1.0.bin')
-J=json.load(open('jobs.json'))
+J=json.load(open('jobs.json'))+json.load(open('jobs-friend.json'))
 FIX={'SUBE':'Soobay','Ejari':'Eejaree','Nol':'Knoll','Shukran':'Shookrahn','As-salamu alaykum':'Assalaamu alaikum','cheques':'checks','cheque':'check'}
 os.makedirs('../site/a',exist_ok=True)
 for i,(t,v,es) in enumerate(J):

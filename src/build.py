@@ -9,8 +9,9 @@ J=json.load(open('jobs.json'));M={}
 for t,v,_ in J:
     h=hashlib.sha1((v+t).encode()).hexdigest()[:10]
     if os.path.exists(f'../site/a/{h}.mp3'): M[t]=h
+KEEP=set(M.values())|{hashlib.sha1((v+t).encode()).hexdigest()[:10] for t,v,_ in json.load(open('jobs-friend.json'))}
 for f in os.listdir('../site/a'):
-    if f[:-4] not in M.values(): os.remove('../site/a/'+f)
+    if f[:-4] not in KEEP: os.remove('../site/a/'+f)
 print('clips',len(M),'missing',len(J)-len(M))
 s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s);s=re.sub(r'<link rel="stylesheet" href="https://fonts[^>]*>\n','',s)
 r('content="width=device-width,initial-scale=1"','content="width=device-width,initial-scale=1,viewport-fit=cover"')
@@ -25,10 +26,11 @@ open('../site/index.html','w').write(s)
 import shutil;
 for n in ('news','books','cases','masters','explore','stories','deep'):json.load(open(n+'.json'));shutil.copy(n+'.json',f'../site/{n}.json')
 json.dump({"name":"SKY Power","short_name":"SKY Power","start_url":"./","display":"standalone","background_color":"#ffc91a","theme_color":"#ffc91a","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(180,512)]},open('../site/manifest.json','w'),ensure_ascii=False)
-open('../site/sw.js','w').write('''const C="sky-v10";
+open('../site/sw.js','w').write('''const C="sky-v11";
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","manifest.json","icon-180.png"])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("message",e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const i of e.data){const u="a/"+i+".mp3";if(!await c.match(u))try{await c.add(u)}catch(x){}}})()));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(e.request);if(h&&/\\.(mp3|png)$/.test(e.request.url))return h;try{const r=await fetch(e.request.url,{cache:'no-cache'});if(r.ok&&new URL(e.request.url).origin===location.origin)c.put(e.request,r.clone());return r}catch(x){return h||c.match("./")}})())});
 ''')
 for n in(180,512):im=Image.open('icon.png').convert('RGB').resize((n,n),Image.LANCZOS);im.save(f'../site/icon-{n}.png')
+import subprocess,sys;subprocess.run([sys.executable,'build_friend.py'],check=True)

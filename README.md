@@ -22,3 +22,10 @@
 - 仓库公开：不放密码、客户资料、业务数据、个人持仓或健康信息
 
 语音由 Kokoro 模型合成。
+
+## Sunny Power（同事版英语）
+
+- 网址：主站后面加 `/sunny/`。页面 `src/friend.html`，词句 `src/friend.json`（w 工作词汇、s 工作句子、l 生活口语），图标 `src/friend-icon.svg`。
+- 加词句：改 `friend.json`，同时把英文加进 `src/jobs-friend.json`（[文本, 声音, false]），再跑 `gen.py` 和 `build.py`。
+- 语音和主站共用 `site/a/`。不放平台名称、客户资料和内部数据。
+- 每日自动更新只管 SKY Power，不改这里。
