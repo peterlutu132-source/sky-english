@@ -62,6 +62,10 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 @keyframes slam{from{opacity:0;transform:scale(2.2) rotate(-6deg)}}@keyframes pfade{from{opacity:0}}
 #meter{display:block;width:100%;height:44px}
 
+#mkt{background:var(--ink);color:#fff;border-radius:22px;padding:16px 18px 14px;margin-bottom:14px}.mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mh b{font-size:18px}.mh span,#mkN{font-size:13px;color:#b9b29a}#mkN{margin-top:12px;line-height:1.5}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-top:12px}.mg div{border-top:1px solid #38342a;padding-top:10px}.mg div:nth-child(-n+3){border:0;padding-top:0}.mg span{display:block;font-size:14px;color:#cfc9b4;white-space:nowrap}.mg strong{display:block;font-size:clamp(17px,4.7vw,22px);line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;transition:color .6s}.mg em{font-style:normal;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.mg small{font-size:12px;color:#8f8974;margin-left:4px;font-weight:400}.up{color:#4fd18b}.dn{color:#ff8a75}
+.hd3{background:#fff;border-radius:var(--r);padding:4px 18px;margin-bottom:14px}.hd3 summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;list-style:none}.hd3 summary::-webkit-details-marker{display:none}.hd3 summary::after{content:"展开";font-size:14px;color:var(--sub);font-weight:600}.hd3[open] summary::after{content:"收起"}#hCat{margin-bottom:14px}#mindNav .seg{max-width:none}#mindNav .seg button{padding-inline:4px}
+
 /* 今日 */
 .motto{margin:2px 4px 16px;border-left:3px solid var(--ink);padding-left:14px}.motto blockquote{margin:0;font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;font-weight:700;font-size:clamp(21px,6.1vw,27px);line-height:1.35}.motto figcaption{margin-top:4px;font-size:14px;line-height:1.5;color:var(--onsun)}
 .hero{background:var(--ink);color:#fff;border-radius:24px;padding:22px}
@@ -207,14 +211,14 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 <div class="stat">今天 <b id="sToday">0</b>/4　连续 <b id="sStreak">0</b> 天</div>
 </div></header>
 <nav class="w subnav" id="langNav" aria-label="语言学习" hidden><div class="seg"><button id="t-hw">高频词汇</button><button id="t-hs">高频句子</button><button id="t-free">自由对练</button></div><select id="lang" aria-label="学习语言"><option value="en">英语</option><option value="es">西班牙语</option></select></nav>
-<nav class="w subnav" id="mindNav" aria-label="认知提升" hidden><div class="seg"><button id="k-book">书籍</button><button id="k-case">案例</button><button id="k-master">大牛</button><button id="k-tool">思维工具</button></div></nav>
+<nav class="w subnav" id="mindNav" aria-label="认知提升" hidden><div class="seg"><button id="k-book">书籍</button><button id="k-case">案例</button><button id="k-war">战例</button><button id="k-hist">历史</button><button id="k-master">大牛</button><button id="k-tool">工具</button></div></nav>
 
 <main>
 <section class="w" id="p-home">
 <figure class="motto"><blockquote>实践是检验真理的唯一标准</blockquote><figcaption>思想源自教员《实践论》（1937）<br>原句为《光明日报》1978 年文章标题</figcaption></figure>
 <div class="hero"><svg id="arc" viewBox="0 0 360 132" aria-hidden="true"></svg><div class="hm"><h2 id="hTitle"></h2><p id="hMsg"></p></div><div class="week" id="week"></div><button id="mini" aria-pressed="false">今天很忙，用 5 分钟版</button></div>
 <div id="tasks"></div>
-<button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：前沿、战例、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
+<button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：前沿、深度、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
 <p class="rule"><b>习惯规则</b>一天完成任意 2 项就算达标。偶尔断一天不清零，连断两天才重新计。把每项绑在一个已有的习惯后面，忙的时候做 5 分钟版，保住节奏最重要。</p>
 </section>
 
@@ -270,9 +274,10 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 </section>
 
 <section class="w" id="p-news" hidden>
-<div class="seg" id="nSeg" role="tablist"><button role="tab" data-k="deep">深度分析</button><button role="tab" data-k="brief">每日简报</button></div>
+<div id="mkt" aria-label="主要行情"><div class="mh"><b>主要行情</b><span id="mkT" aria-live="off">正在加载…</span></div><div class="mg" id="mkG"></div><p id="mkN">绿涨红跌。加密货币为 24 小时涨跌，其余对比前一交易日收盘。</p></div>
+<div class="seg" id="nSeg" role="tablist"><button role="tab" data-k="brief">资讯速递</button><button role="tab" data-k="deep">精选</button></div>
 <div id="dBody"></div><div id="nBrief">
-<div><div id="newsTop"><h2 id="nTitle">SKY资讯</h2><select id="nEd" aria-label="选择期数"></select></div><p class="sub" id="nMeta" aria-live="polite"></p></div>
+<div><div id="newsTop"><h2 id="nTitle">资讯速递</h2><select id="nEd" aria-label="选择期数"></select></div><p class="sub" id="nMeta" aria-live="polite"></p></div>
 <div class="chips" id="cats"></div><div class="key" id="nKey" hidden><b>先看这几条</b><ul id="nKeys"></ul></div><div id="newsList"></div>
 <div class="item"><h2>我的判断</h2><p class="sub">读完写一句：哪条最影响我？我预计会发生什么，多久能验证？过几期翻回来对照，判断力就是这样练出来的。</p><textarea id="nNote" rows="3" aria-label="我的判断"></textarea><div class="row" style="margin-top:12px"><button class="main" id="nSave">记下判断，完成今天的资讯</button><span id="nOk" class="sub" aria-live="polite"></span></div></div>
 <p class="foot">内容来自公开报道的整理和分析，不是内幕消息，也不构成投资建议。重要决定请点开来源核对。</p>
@@ -281,7 +286,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 
 <section class="w" id="p-exp" hidden>
 <div class="row sb hd"><h2 class="xt">探索</h2></div>
-<div class="seg" id="xSeg" role="tablist"><button role="tab" data-k="card">前沿</button><button role="tab" data-k="battles">战例</button><button role="tab" data-k="lives">人物</button></div>
+<div class="seg" id="xSeg" role="tablist"><button role="tab" data-k="card">前沿</button><button role="tab" data-k="deep">深度</button><button role="tab" data-k="lives">人物</button></div>
 <div id="xBody"></div>
 <div id="xFeed"><div class="chips" id="xCats"></div><div class="chips" id="xFields"></div><div id="xList"></div></div>
 <p class="foot">内容依据公开史料和报道编写，有争议处会注明。点开来源可以核对。</p>
@@ -888,24 +893,37 @@ $("lNote").oninput=e=>{P.notes[cur().id]={v:e.target.value,t:Date.now()};save()}
 /* 资讯：读取 news.json，最新一期在最前 */
 let N=null,cat="全部";
 /* 深度分析 */
-let DP=null,nk="deep",dOpen=null;
+/* 主要行情：加密来自币安公开接口，其余来自腾讯财经。腾讯接口返回脚本，所以放进隔离的 iframe 里执行，只收数字 */
+const MK=[["BTC","c","BTCUSDT"],["ETH","c","ETHUSDT"],["黄金","t","hf_XAU"],["标普500","t","usINX"],["纳斯达克","t","usIXIC"],["道琼斯","t","usDJI"],["上证指数","t","sh000001"],["深证成指","t","sz399001"],["创业板指","t","sz399006"]],MQ={};let mkAt=0,mkOk=0;
+function mkDraw(){$("mkG").replaceChildren(...MK.map(([n,,k])=>{const d=mk("div"),v=MQ[k],p=mk("strong","",v?v.p.toLocaleString("en-US",{maximumFractionDigits:v.p>=1e4?0:2,minimumFractionDigits:v.p>=1e4?0:2}):"—");d.append(mk("span","",n),p);if(v){const e=mk("em",v.c>=0?"up":"dn",(v.c>=0?"+":"−")+Math.abs(v.c).toFixed(2)+"%");if(v.d)e.append(mk("small","",v.d));d.append(e)}return d}));
+  $("mkT").textContent=mkOk?new Date(mkOk).toTimeString().slice(0,5)+" 更新":"正在加载…"}
+function mkSet(k,p,c,d){p=+p;c=+c;if(!(p>0)||!isFinite(c)||Math.abs(c)>60)return;MQ[k]={p,c,d};mkOk=Date.now()}
+function tq(L){return new Promise(ok=>{const f=document.createElement("iframe"),end=v=>{removeEventListener("message",h);clearTimeout(t);f.remove();ok(v)},h=e=>{if(e.source===f.contentWindow)end(e.data&&typeof e.data==="object"?e.data:null)},t=setTimeout(()=>end(null),9000);addEventListener("message",h);f.hidden=true;f.sandbox="allow-scripts";f.title="行情数据";
+  f.srcdoc='<script src="https://qt.gtimg.cn/q='+L.join(",")+'&r='+Date.now()+'"><\/script><script>var o={};'+JSON.stringify(L)+'.forEach(function(k){o[k]=String(window["v_"+k]||"")});parent.postMessage(o,"*")<\/script>';document.body.append(f)})}
+async function mkGo(){if(S.tab!=="news"||document.hidden||Date.now()-mkAt<20000)return;mkAt=Date.now();mkDraw();
+  const A=(async()=>{try{const r=await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?type=MINI&symbols='+encodeURIComponent('["BTCUSDT","ETHUSDT"]'));if(!r.ok)throw 0;for(const x of await r.json())mkSet(x.symbol,x.lastPrice,(x.lastPrice/x.openPrice-1)*100)}catch(e){for(const c of["BTC","ETH"])try{const x=(await(await fetch("https://www.okx.com/api/v5/market/ticker?instId="+c+"-USDT")).json()).data[0];mkSet(c+"USDT",x.last,(x.last/x.open24h-1)*100)}catch(e){}}mkDraw()})(),
+  B=(async()=>{const o=await tq(MK.filter(x=>x[1]==="t").map(x=>x[2]));if(!o)return;for(const k in o){const v=String(o[k]);if(k.startsWith("hf_")){const a=v.split(",");mkSet(k,a[0],a[1])}else{const a=v.split("~"),m=/^\d{4}-?(\d\d)-?(\d\d)/.exec(a[30]||"");mkSet(k,a[3],(a[3]/a[4]-1)*100,m?+m[1]+"/"+ +m[2]:"")}}mkDraw()})();
+  await Promise.all([A,B]);if(!mkOk)$("mkT").textContent="暂时取不到行情"}
+setInterval(()=>mkGo(),30000);document.addEventListener("visibilitychange",()=>mkGo());
+let DP=null,nk="brief",dOpen=null;
 const pts=a=>{const u=mk("ul","pl");u.append(...a.map(t=>mk("li","",t)));return u};
-function openDeep(id){dOpen=id;nk="deep";tab("news");scrollTo({top:0})}
-async function deepV(){const B=$("dBody");if(!DP)DP=(await getJ("deep"))?.items;if(!DP){B.replaceChildren(mk("p","","没加载出来，检查网络后再点一次"));return}const o=DP.find(x=>x.id===dOpen);if(o){B.replaceChildren(deepOne(o));return}
-  const G=mk("div","dgrid");G.append(...DP.map((x,i)=>{const b=mk("button","dx"+(i?"":" top")),t=mk("div","mt");t.append(mk("b","",x.field),mk("span","",(P.notes["d-"+x.id]?"已读　":"")+x.read));b.append(t,mk("h3","",x.title),mk("p","",x.lead));b.onclick=()=>{dOpen=x.id;deepV();scrollTo({top:0})};return b}));B.replaceChildren(G)}
-function deepOne(x){const e=mk("article","sv"),h=mk("div","top2 dp"),b=mk("div","sb2"),bk=mk("button","","返回深度分析"),H=t=>mk("h3","",t);bk.onclick=()=>{dOpen=null;deepV();scrollTo({top:0})};h.append(bk,mk("span","",x.field+"，"+x.date+"，约 "+x.read),mk("h2","",x.title),mk("p","",x.lead));
+const dz=()=>S.tab==="exp"?"exp":"news";
+async function openDeep(id){if(!DP)DP=(await getJ("deep"))?.items;const x=DP?.find(a=>a.id===id);if(!x)return;dOpen=id;if(x.zone==="exp"){xk="deep";tab("exp")}else{nk="deep";tab("news")}scrollTo({top:0})}
+async function deepV(){const Z=dz(),B=$(Z==="exp"?"xBody":"dBody");if(!DP)DP=(await getJ("deep"))?.items;if(!DP){B.replaceChildren(mk("p","","没加载出来，检查网络后再点一次"));return}const o=DP.find(x=>x.id===dOpen);if(o){B.replaceChildren(deepOne(o));return}
+  const G=mk("div","dgrid");G.append(...DP.filter(x=>(x.zone||"news")===Z).map((x,i)=>{const b=mk("button","dx"+(i?"":" top")),t=mk("div","mt");t.append(mk("b","",x.field),mk("span","",(P.notes["d-"+x.id]?"已读　":"")+x.read));b.append(t,mk("h3","",x.title),mk("p","",x.lead));b.onclick=()=>{dOpen=x.id;deepV();scrollTo({top:0})};return b}));B.replaceChildren(G)}
+function deepOne(x){const e=mk("article","sv"),h=mk("div","top2 dp"),b=mk("div","sb2"),bk=mk("button","","返回列表"),ez=x.zone==="exp",H=t=>mk("h3","",t);bk.onclick=()=>{dOpen=null;deepV();scrollTo({top:0})};h.append(bk,mk("span","",x.field+"，"+x.date+"，约 "+x.read),mk("h2","",x.title),mk("p","",x.lead));
   b.append(H("发生了什么"),...x.facts.map(t=>mk("p","",t)));
   if(x.chart){const f=mk("figure","bars"),mx=Math.max(...x.chart.rows.map(r=>r[1]));f.style.marginTop="26px";f.append(mk("figcaption","",x.chart.title+"（"+x.chart.unit+"）"),...x.chart.rows.map(([k,v],i)=>{const d=mk("div"),q=mk("i",i===x.chart.hl?"hl":"");q.style.width=v/mx*100+"%";d.append(mk("span","",k),q,mk("b","",v.toLocaleString("en-US")));return d}),mk("small","",x.chart.note));b.append(f)}
   b.append(H("为什么这样判断"),kList(x.args),H("反方怎么说"),pts(x.counter),H("接下来的三种可能"),...x.scen.map(([n,w,t,g])=>{const d=mk("div","sce");d.append(mk("b","",n),mk("span","",w),mk("p","",t),mk("small","","看到这个就是它："+g));return d}),H("可以怎么用"),pts(x.do),H("盯住这几个时间点"),pts(x.watch));
-  const id="d-"+x.id,g=mk("textarea"),sv1=mk("button","main","记下判断，完成今天的资讯"),m=mk("p","sub");g.rows=3;g.placeholder="我更相信哪一种可能？为什么？";g.setAttribute("aria-label","我的判断");g.value=P.notes[id]?.v||"";sv1.onclick=()=>{if(g.value.trim().length<4){m.textContent="先写一句你的判断";return}P.notes[id]={v:g.value.trim(),t:Date.now()};save();habit("news");m.textContent="记下了。过几周回来对照，看看哪里判断对了。"};
+  const id="d-"+x.id,g=mk("textarea"),sv1=mk("button","main",ez?"记下判断，计入今天的认知":"记下判断，完成今天的资讯"),m=mk("p","sub");g.rows=3;g.placeholder="我更相信哪一种可能？为什么？";g.setAttribute("aria-label","我的判断");g.value=P.notes[id]?.v||"";sv1.onclick=()=>{if(g.value.trim().length<4){m.textContent="先写一句你的判断";return}P.notes[id]={v:g.value.trim(),t:Date.now()};save();habit(ez?"mind":"news");m.textContent="记下了。过几周回来对照，看看哪里判断对了。"};
   b.append(H("我的判断"),g,sv1,m,mk("p","sub",x.note),srcs(x.src));e.append(h,b);return e}
 for(const b of $("nSeg").children)b.onclick=()=>{nk=b.dataset.k;dOpen=null;news()};
-async function news(){for(const b of $("nSeg").children)b.setAttribute("aria-selected",b.dataset.k===nk);$("dBody").hidden=nk!=="deep";$("nBrief").hidden=nk==="deep";if(nk==="deep")return deepV();if(!N)$("nMeta").textContent="正在加载…";try{const r=await fetch("news.json",{cache:"no-cache"});if(!r.ok)throw 0;N=(await r.json()).editions}catch(e){if(!N){$("nMeta").textContent="没加载出来，检查网络后再点一次“SKY资讯”";return}}
+async function news(){mkGo();for(const b of $("nSeg").children)b.setAttribute("aria-selected",b.dataset.k===nk);$("dBody").hidden=nk!=="deep";$("nBrief").hidden=nk==="deep";if(nk==="deep")return deepV();if(!N)$("nMeta").textContent="正在加载…";try{const r=await fetch("news.json",{cache:"no-cache"});if(!r.ok)throw 0;N=(await r.json()).editions}catch(e){if(!N){$("nMeta").textContent="没加载出来，检查网络后再点一次“SKY资讯”";return}}
   const v=$("nEd").value;$("nEd").replaceChildren(...N.map(e=>{const o=mk("option","",e.label);o.value=e.id;return o}));if(N.some(e=>e.id===v))$("nEd").value=v;edition()}
 function edition(){const e=N.find(x=>x.id===$("nEd").value)||N[0],C=["全部",...new Set(e.items.map(i=>i.cat))];if(!C.includes(cat))cat="全部";$("nOk").textContent="";$("nNote").value=P.notes["n-"+e.id]?.v||"";$("nMeta").textContent=e.label+"，共 "+e.items.length+" 条。截至 "+e.asof;
   $("cats").replaceChildren(...C.map(c=>{const b=mk("button","",c);b.setAttribute("aria-pressed",c===cat);b.onclick=()=>{cat=c;edition()};return b}));
   $("nKey").hidden=cat!=="全部"||!e.key?.length;$("nKeys").replaceChildren(...(e.key||[]).map(k=>mk("li","",k)));
-  $("newsList").replaceChildren(...e.items.filter(i=>cat==="全部"||i.cat===cat).map(i=>{const a=mk("article"),d=mk("div","meta"),t=mk("div");d.append(mk("b","",i.cat),mk("span","sub",i.conf));t.append(mk("h3","",i.title));for(const[k,x]of[["事实",i.fact],["影响分析",i.why],["接下来看",i.watch]]){if(!x)continue;const p=mk("p");p.append(mk("b","k",k),x);t.append(p)}if(i.deep){const q=mk("button","","看深度分析");q.onclick=()=>openDeep(i.deep);q.style.marginTop="10px";t.append(q)}
+  $("newsList").replaceChildren(...e.items.filter(i=>cat==="全部"||i.cat===cat).map(i=>{const a=mk("article"),d=mk("div","meta"),t=mk("div");d.append(mk("b","",i.cat),mk("span","sub",i.conf));t.append(mk("h3","",i.title));for(const[k,x]of[["事实",i.fact],["影响分析",i.why],["接下来看",i.watch]]){if(!x)continue;const p=mk("p");p.append(mk("b","k",k),x);t.append(p)}if(i.deep){const q=mk("button","","看完整分析");q.onclick=()=>openDeep(i.deep);q.style.marginTop="10px";t.append(q)}
     const s=mk("div","src");for(const[n,u]of i.src)if(/^https:\/\//.test(u)){const l=mk("a","",n);l.href=u;l.target="_blank";l.rel="noopener noreferrer";s.append(l)}t.append(s);a.append(d,t);return a}))}
 $("nEd").onchange=edition;
 $("nSave").onclick=()=>{const v=$("nNote").value.trim();if(v.length<5){$("nOk").textContent="至少写一句完整的话";return}P.notes["n-"+$("nEd").value]={v,t:Date.now()};habit("news");save();$("nOk").textContent="已记下"};
@@ -966,14 +984,16 @@ function drawMap(M,n,mini){const g=sv("svg",{viewBox:mini?"0 "+(M.cy||0)+" 360 2
    l:x=>late.push(x)};
   for(const e of[...M.base,...M.steps[n].el])P1[e[0]]?.(e);
   if(!mini)for(const[,x,y,t,an,c]of late)g.append(sv("text",{x,y,"text-anchor":an||"middle",class:"halo "+(c||"")},t));return g}
+const yr=y=>y<0?"前 "+-y:y+"";
 function axis(L,mini){const[a,b]=L.years,W=360,x=y=>28+(y-a)/(b-a)*304,g=sv("svg",{viewBox:"0 0 360 "+(mini?120:92),class:"M",role:"img","aria-label":L.name+"，"+a+" 年至 "+b+" 年"}),y=mini?82:44;
-  if(mini)g.append(sv("text",{x:26,y:50,style:"font:700 34px var(--serif)"},a+"–"+b));
+  if(mini)g.append(sv("text",{x:26,y:50,style:"font:700 34px var(--serif)"},yr(a)+"–"+yr(b)));
   g.append(sv("path",{d:`M28 ${y}H332`,stroke:INK,"stroke-width":1.5}));for(const v of[a,b])g.append(sv("path",{d:`M${x(v)} ${y-7}v14`,stroke:INK,"stroke-width":1.5}));
-  if(!mini)g.append(sv("text",{x:28,y:y+26,"text-anchor":"middle"},a),sv("text",{x:332,y:y+26,"text-anchor":"middle"},b));
+  if(!mini)g.append(sv("text",{x:28,y:y+26,"text-anchor":"middle"},yr(a)),sv("text",{x:332,y:y+26,"text-anchor":"middle"},yr(b)));
   L.axis.forEach(([v],i)=>g.append(sv("circle",{cx:x(Math.min(v,b)),cy:y,r:5,fill:"#ffc91a",stroke:INK,"stroke-width":1.6})));return g}
 const kList=a=>{const u=mk("ul","kk");u.append(...a.map(([h,t])=>{const l=mk("li");l.append(mk("b","",h),mk("span","",t));return l}));return u};
 async function sLoad(){if(!STO)STO=await getJ("stories");return STO}
-async function storyV(){const B=$("xBody");if(!await sLoad()){B.replaceChildren(mk("p","","没加载出来，检查网络后再点一次"));return}if(xk==="card")return;const A=STO[xk],o=A.find(x=>x.id===sOpen);if(o){B.replaceChildren(storyOne(o));return}
+let SK="lives",SB=null;
+async function storyV(k,box){if(k){SK=k;SB=box}const kk=SK,B=SB;if(!await sLoad()){B.replaceChildren(mk("p","","没加载出来，检查网络后再点一次"));return}if(kk!==SK)return;const A=STO[kk],o=A.find(x=>x.id===sOpen);if(o){B.replaceChildren(storyOne(o));return}
   const G=mk("div","sgrid");G.append(...A.map(x=>{const b=mk("button","sx"),c=mk("span","cv"),t=mk("span","tx"),r=P.les["s-"+x.id];c.append(x.map?drawMap(x.map,Math.min(1,x.map.steps.length-1),true):x.axis?axis(x,true):"");t.append(mk("span","",x.when?x.when+"，"+x.place:x.who),mk("h3","",x.name),mk("p","",x.line));if(r)t.append(mk("span","",r.d<=day()?"该复习了":"已读，"+r.d.slice(5)+" 复习"));b.append(c,t);b.onclick=()=>{sOpen=x.id;storyV();scrollTo({top:0})};return b}));B.replaceChildren(G)}
 function storyOne(x){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","sb2"),bk=mk("button","","返回"+(x.map||x.scene?"战例":"人物")),id="s-"+x.id,bat=!!x.scene;bk.onclick=()=>{hush();sOpen=null;storyV();scrollTo({top:0})};
   h.append(bk,mk("span","",bat?x.when+"，"+x.place:x.full+"，"+x.years.join("–")),mk("h2","",x.name),mk("p","",x.line));
@@ -988,20 +1008,30 @@ function storyOne(x){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","s
     const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);rest.append(en,l,recall(id,"",old||P.les[id]?"更新复盘":"完成，安排复习"),srcs(x.src))};
   o.append(...x.opts.map((t,i)=>{const k=mk("button","",t);k.onclick=()=>{P.exp[id]={ok:i===x.a?1:0,p:i,d:day(),t:Date.now()};save();show()};return k}));
   const sk=mk("button","fxm","不选，直接看分析");sk.onclick=()=>{P.exp[id]={ok:0,p:-1,d:day(),t:Date.now()};save();show()};rest.append(sk);b.append(H(bat?"如果你是主将":"如果是你"),mk("p","",x.q),o,rest);if(old)show();e.append(h,b);return e}
-for(const b of $("xSeg").children)b.onclick=()=>{hush();xk=b.dataset.k;sOpen=null;expV()};
+/* 认知·历史：朝代、帝国、国家 */
+let HI=null,hOpen=null,hc="全部";
+async function histV(B){if(!HI)HI=await getJ("history");if(S.mind!=="hist")return;if(!HI){B.replaceChildren(mk("p","","没加载出来，检查网络后再点一次"));return}const o=HI.items.find(x=>x.id===hOpen);if(o){B.replaceChildren(histOne(o,B));return}
+  const C=["全部","中国朝代","历史事件","世界帝国","国家"].filter(c=>c==="全部"||HI.items.some(x=>x.g===c)),ch=mk("div","chips"),G=mk("div","sgrid"),D=mk("details","hd3"),T=mk("table","vs");ch.id="hCat";if(!C.includes(hc))hc="全部";
+  ch.append(...C.map(c=>{const b=mk("button","",c);b.setAttribute("aria-pressed",c===hc);b.onclick=()=>{hc=c;histV(B)};return b}));
+  T.append(...HI.line.map(([a,b,c])=>{const r=mk("tr"),t=mk("td","",c),y=mk("span","sub",b);y.style.display="block";t.prepend(y);r.append(mk("th","",a),t);return r}));D.append(mk("summary","","中国朝代一览"),T);
+  G.append(...HI.items.filter(x=>hc==="全部"||x.g===hc).map(x=>{const b=mk("button","sx"),c=mk("span","cv"),t=mk("span","tx"),r=P.les["h-"+x.id];c.append(axis(x,true));t.append(mk("span","",x.g),mk("h3","",x.name),mk("p","",x.lead));if(r)t.append(mk("span","",r.d<=day()?"该复习了":"已读，"+r.d.slice(5)+" 复习"));b.append(c,t);b.onclick=()=>{hOpen=x.id;histV(B);scrollTo({top:0})};return b}));B.replaceChildren(ch,...(hc==="全部"||hc==="中国朝代"?[D]:[]),G)}
+function histOne(x,B){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","sb2"),bk=mk("button","","返回历史"),H=t=>mk("h3","",t),m=mk("div","mp"),tb=R=>{const T=mk("table","vs");T.append(...R.map(([k,v])=>{const r=mk("tr");r.append(mk("th","",k),mk("td","",v));return r}));return T};bk.onclick=()=>{hush();hOpen=null;histV(B);scrollTo({top:0})};
+  h.append(bk,mk("span","",x.g),mk("h2","",x.name),mk("p","",x.lead));b.append(tb(x.facts));m.append(axis(x));b.append(m,tb(x.axis.map(([y,t])=>[yr(y),t])),...x.parts.flatMap(([k,t])=>bit(k,t)),...bit("有争议的地方",x.debate),...bit("用在今天",x.use),H("一句英文"));
+  const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);b.append(en,l,recall("h-"+x.id,x.ask,"完成，安排复习"),srcs(x.src));e.append(h,b);return e}
+for(const b of $("xSeg").children)b.onclick=()=>{hush();xk=b.dataset.k;sOpen=null;dOpen=null;expV()};
 
 /* 探索·前沿：重磅、研究、推文，直接读 */
 let X=null,xCat="全部",xF="全部领域";const xOpen=new Set();
 async function xLoad(){const J=await getJ("explore");if(J)X=J.items||[];return X}
 const md=d=>{const[,m,x]=d.split("-");return+m+" 月 "+ +x+" 日"};
 async function expMini(){if(await xLoad()&&X.length)$("expMini").textContent="最新："+X[0].title}
-async function expV(){for(const b of $("xSeg").children)b.setAttribute("aria-selected",b.dataset.k===xk);const cd=xk==="card";$("xFeed").hidden=!cd;$("xBody").hidden=cd;if(!cd)return storyV();if(!await xLoad()){$("xList").replaceChildren(mk("p","sub","没加载出来，检查网络后再点一次“探索”"));return}xDraw()}
+async function expV(){for(const b of $("xSeg").children)b.setAttribute("aria-selected",b.dataset.k===xk);const cd=xk==="card";$("xFeed").hidden=!cd;$("xBody").hidden=cd;if(xk==="deep")return deepV();if(!cd)return storyV("lives",$("xBody"));if(!await xLoad()){$("xList").replaceChildren(mk("p","sub","没加载出来，检查网络后再点一次“探索”"));return}xDraw()}
 function xDraw(){$("xCats").replaceChildren(...["全部","推文","重磅","研究","项目","收藏"].map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xCat);b.onclick=()=>{xCat=k;xDraw()};return b}));
   const O=["AI","具身智能","医疗","能源","通信","科学","加密"].filter(f=>X.some(x=>x.field===f));$("xFields").replaceChildren(...["全部领域",...O].map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xF);b.onclick=()=>{xF=k;xDraw()};return b}));
   const L=X.filter(x=>(xF==="全部领域"||x.field===xF)&&(xCat==="全部"||(xCat==="收藏"?P.exp[x.id]?.fav:x.kind===xCat)));$("xList").replaceChildren(...(L.length?L.map(xItem):[mk("p","sub",xCat==="收藏"?"还没有收藏。展开一条，点“收藏”就会留在这里。":"这一类暂时没有内容。")]))}
 function xItem(x){const e=mk("article","fx"),t=mk("div","mt"),m=mk("div"),b=mk("button","fxm"),on=xOpen.has(x.id);const hd=mk("span");hd.append(mk("b","",x.field||""),mk("span","","　"+(x.kind==="推文"?"推文转述":x.kind)));t.append(hd,mk("span","",md(x.date)));e.append(t);
   if(x.who){const w=mk("p","wh");w.append(mk("b","",x.who),mk("span","",x.role));e.append(w)}
-  e.append(mk("h3","",x.title),mk("p","",x.sum));const w=mk("div");w.append(...bit("为什么重要",x.why));if(x.deep){const q=mk("button","","看深度分析");q.onclick=()=>openDeep(x.deep);w.append(q)}e.append(w);m.append(...bit("要留心",x.doubt),srcs(x.src));m.hidden=!on;
+  e.append(mk("h3","",x.title),mk("p","",x.sum));const w=mk("div");w.append(...bit("为什么重要",x.why));if(x.deep){const q=mk("button","","看完整分析");q.onclick=()=>openDeep(x.deep);w.append(q)}e.append(w);m.append(...bit("要留心",x.doubt),srcs(x.src));m.hidden=!on;
   const f=mk("button","",P.exp[x.id]?.fav?"已收藏":"收藏");f.setAttribute("aria-pressed",!!P.exp[x.id]?.fav);f.onclick=()=>{const v=P.exp[x.id]?.fav?0:1;P.exp[x.id]={...P.exp[x.id],fav:v,d:day(),t:Date.now()};save();f.textContent=v?"已收藏":"收藏";f.setAttribute("aria-pressed",!!v)};m.append(f);
   const lab=()=>{b.textContent=m.hidden?"要留心的地方和来源":"收起";b.setAttribute("aria-expanded",!m.hidden)};lab();b.onclick=()=>{m.hidden=!m.hidden;m.hidden?xOpen.delete(x.id):xOpen.add(x.id);lab()};e.append(m,b);return e}
 
@@ -1013,6 +1043,7 @@ function recall(id,ask,btn){const f=mk("div"),t=mk("textarea"),b=mk("button","ma
   f.append(mk("h3","","用自己的话讲一遍"),mk("p","",ask),t,mk("div"),b,m);b.style.marginTop="10px";return f}
 let dv=0,who="全部";
 async function deep(){const v=++dv,k=S.mind,box=$("p-deep");if(!box.firstChild)box.append(mk("p","sub","正在加载…"));
+  if(k==="war")return storyV("battles",box);if(k==="hist")return histV(box);
   const J=await getJ({book:"books",case:"cases",master:"masters"}[k]);if(v!==dv||S.mind!==k)return;if(!J){box.replaceChildren(mk("p","","没加载出来，检查网络后再点一次。"));return}
   box.replaceChildren(...(k==="book"?bookV(J):k==="case"?caseV(J):masterV(J)))}
 function bookV(J){const B=J.books.find(b=>b.id===S.book)||J.books[0],id=i=>"b-"+B.id+"-"+i,isDue=i=>P.les[id(i)]&&P.les[id(i)].d<=day();
@@ -1083,9 +1114,9 @@ function tab(t){if(listening)stopListen();stopMode();hush();if(t!=="body")bEnd()
   const both=t==="talk"||t==="words";$("p-words").hidden=$("p-talk").hidden=!both;$("p-free").hidden=t!=="free";segs();if(both){daily();rail()}
   if(lang)S.lang=t;$("langNav").hidden=!lang;$("mindNav").hidden=!mind;$("p-learn").hidden=!learn();$("p-deep").hidden=!mind||S.mind==="tool";$("p-home").hidden=t!=="home";$("p-news").hidden=t!=="news";$("p-body").hidden=t!=="body";$("p-exp").hidden=t!=="exp";
   for(const x of["home","lang","mind","news","exp","body"])$("m-"+x).setAttribute("aria-selected",x===(lang?"lang":t));
-  for(const x of["book","case","master","tool"])$("k-"+x).setAttribute("aria-selected",x===S.mind);
+  for(const x of["book","case","war","hist","master","tool"])$("k-"+x).setAttribute("aria-selected",x===S.mind);
   stage();if(t==="home")homeV();if(mind)S.mind==="tool"?lesson():deep();if(t==="news")news();if(t==="body")bodyV();if(t==="exp")expV();local()}
-for(const x of["home","body","exp"])$("m-"+x).onclick=()=>tab(x);for(const x of["book","case","master","tool"])$("k-"+x).onclick=()=>{S.mind=x;tab("mind")};
+for(const x of["home","body","exp"])$("m-"+x).onclick=()=>tab(x);for(const x of["book","case","war","hist","master","tool"])$("k-"+x).onclick=()=>{hush();sOpen=null;hOpen=null;S.mind=x;tab("mind")};
 $("m-lang").onclick=()=>tab(S.lang||"talk");$("m-mind").onclick=()=>tab("mind");$("m-news").onclick=()=>tab("news");
 $("lang").onchange=e=>{if(S.scope==="one")S.scope="hw";pick(all().find(s=>lOf(s)===e.target.value).id);segs()};$("region").onchange=e=>pick(e.target.value);
 $("t-free").onclick=()=>tab("free");

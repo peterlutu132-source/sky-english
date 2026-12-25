@@ -176,24 +176,6 @@
        "https://crypto.news/argentina-crypto-tax-reporting-financial-accounts-2027/"
       ]
      ]
-    },
-    {
-     "cat": "AI",
-     "conf": "多家来源",
-     "title": "OpenAI 发布可长时间工作的新模型，同时呼吁设立联邦监管机构",
-     "fact": "OpenAI 在 12 月 11 日发布 GPT-6.3 Astra，可直接处理音频和视频，并有一个最长能连续工作 24 小时的模式。CEO 奥特曼还呼吁由联邦机构监管 AI。",
-     "why": "竞争重点从“回答得好”转到“能独立把活干完”。对运营团队，先受影响的可能是剪辑、资料整理、数据汇总这类步骤清楚的工作。",
-     "watch": "长时间任务在真实工作里的出错率，别只看发布会演示。",
-     "src": [
-      [
-       "GoRemy 周报",
-       "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
-      ],
-      [
-       "CNBC",
-       "https://www.cnbc.com/video/2026/12/24/the-pre-market-rundown-december-24-2026.html"
-      ]
-     ]
     }
    ]
   }

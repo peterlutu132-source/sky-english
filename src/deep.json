@@ -106,7 +106,8 @@
      "COINOTAG：BIP-361",
      "https://en.coinotag.com/bitcoin-btc-developers-quantum-safe-signatures-january-2027"
     ]
-   ]
+   ],
+   "zone": "news"
   },
   {
    "id": "perps",
@@ -219,7 +220,8 @@
      "Babypips：欧洲监管立场",
      "https://www.babypips.com/news/explainer-perpetual-futures-funding-liquidation-risks"
     ]
-   ]
+   ],
+   "zone": "news"
   },
   {
    "id": "vaccine",
@@ -319,7 +321,8 @@
      "Alacrita：成本与周期",
      "https://www.alacrita.com/whitepapers/personalized-mrna-cancer-vaccine-analysis"
     ]
-   ]
+   ],
+   "zone": "exp"
   },
   {
    "id": "power",
@@ -427,7 +430,8 @@
      "Sulat：气电与煤电占比",
      "https://news.sulat.com/2026/11/21/iea-data-centres-cop31-ai-pledge/"
     ]
-   ]
+   ],
+   "zone": "exp"
   }
  ]
 }
