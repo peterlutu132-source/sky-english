@@ -25,6 +25,9 @@ const dic=SR&&!wx?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
  async stop(){rec?.stop();await over}}:null;
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
+/* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
+const VER="__VER__";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
  if(!alone&&!seen&&(wx||/iPhone|iPad/.test(navigator.userAgent))){const d=document.createElement("div");d.id="tip";d.innerHTML="<span></span><button>知道了</button>";d.firstChild.textContent=wx?"想当 App 用：点右上角 ···，选“在 Safari 中打开”，再添加到主屏幕。":"想当 App 用：点分享按钮，选“添加到主屏幕”。";d.lastChild.onclick=()=>{d.remove();try{localStorage.setItem("en.tip",1)}catch(e){}};document.body.prepend(d)}

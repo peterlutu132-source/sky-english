@@ -4,6 +4,7 @@
 
 - `site/`：网页成品。服务器每 5 分钟同步一次这个目录
 - `src/page.html`：页面、语言场景、思维工具、锻炼动作
+- `src/page.html` 里的 `HF`：高频词汇和句子，新词优先加到这里
 - `src/news.json`、`cases.json`、`masters.json`、`books.json`：资讯、案例、大牛、书籍
 - 只改 JSON：在 `src/` 下改完，复制到 `site/` 同名文件即可
 - 改页面或语言场景：在 `src/` 下依次运行 `node jobs.js`、`python3 gen.py 0 1`、`python3 build.py`
