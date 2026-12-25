@@ -29,3 +29,11 @@
 - 加词句：改 `friend.json`，同时把英文加进 `src/jobs-friend.json`（[文本, 声音, false]），再跑 `gen.py` 和 `build.py`。
 - 语音和主站共用 `site/a/`。不放平台名称、客户资料和内部数据。
 - 每日自动更新只管 SKY Power，不改这里。
+
+## 2026-12-26 栏目调整
+
+- 资讯：最上方“主要行情”（币安和腾讯财经公开接口，页面实时取，不用维护），下面是“今日要闻”（news.json 每期的 `top`，手机语音播报），再下面是“资讯速递”（每期 items）和“精选”（deep.json 中 zone 为 news 的文章）。只放金融、宏观、加密和交易所行业。
+- 探索：AI、医疗、能源、具身智能、通信、科学。“深度”是 deep.json 中 zone 为 exp 的文章；“人物”是 stories.json 的 lives。
+- 认知：书籍、案例、战例（stories.json 的 battles）、历史、大牛、工具。
+- 历史：世界地图 + 专题。专题在 history.json；地名和导读在 places.json（`p` 是地名，`g` 是导读：名称 → [一句话, 正文]）。底图 `site/map/` 和国界、地名来自 Natural Earth（公有领域）；其余章节由页面实时读取中文维基百科（CC BY-SA 4.0）。地图库 Leaflet 1.9.4（BSD-2）。
+- `top` 的写法：date（12 月 26 日）、min（分钟）、title、items（4 到 6 条 [标题, 播报稿]）。播报稿是给耳朵听的：短句，百分比和大数写成中文读法，不放网址、括号和符号。
