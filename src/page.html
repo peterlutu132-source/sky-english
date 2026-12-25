@@ -178,7 +178,8 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 @media(max-width:700px){.deep .two2{grid-template-columns:minmax(0,1fr)}}
 .deep h3{font-size:18px;margin:18px 0 4px}.deep p,.deep li{max-width:42em}.deep p{margin:0 0 8px}.deep textarea{width:100%;margin-top:8px}
 .classic{font:19px/1.95 "Noto Serif SC","Songti SC","STSong",serif;background:var(--soft);border-radius:14px;padding:18px 22px;margin-block:14px}.classic p{max-width:36em;margin-bottom:12px}
-.deep .row+.sub,#bookPick+.sub{margin-top:10px}.days{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.days button{min-width:48px;padding-inline:10px}.days .done{border-color:var(--ok);color:var(--ok)}.days button[aria-pressed=true].done{color:var(--bg);background:var(--ok)}
+.deep .row+.sub,#bookPick+.sub{margin-top:10px}.zhu{border-bottom:1px solid var(--line);padding-bottom:10px}.zhu b{display:block;color:var(--red);font-size:14px}.ci{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.days button{min-width:48px;padding-inline:10px}.days .done{border-color:var(--ok);color:var(--ok)}.days button[aria-pressed=true].done{color:var(--bg);background:var(--ok)}
 .src2{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.src2 a{color:inherit;padding-block:10px}
 .item{border-top:1.5px solid var(--ink);padding-block:18px}
 .moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
@@ -602,7 +603,7 @@ const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYe
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let P={lines:{},words:{},days:{},les:{},notes:{},steps:{},hab:{},body:{}},custom=[],S={tab:"home",cue:{},mind:"book",book:"sunzi",bd:{},lv:{},scene:"kol",i:0,rate:"1",hideZh:false,scope:"one",les:{}},chat=[];
 try{P=Object.assign(P,JSON.parse(localStorage.getItem("en.p")||"{}"));Object.assign(S,JSON.parse(localStorage.getItem("en.s")||"{}"));custom=JSON.parse(localStorage.getItem("en.c")||"[]")}catch(e){}
-if(!S.v2){S.v2=1;S.tab="home"}for(const k of["cue","bd","lv","les"])S[k]=S[k]||{};
+if(!S.v2){S.v2=1;S.tab="home"}if(!S.v3){S.v3=1;S.book="yinfu"}for(const k of["cue","bd","lv","les"])S[k]=S[k]||{};
 let tts=null,dic=null,ask=null,db=null,uid=null,synced=false,mode="",run=0,shown=true,listening=null,queue=[],timer,busy=false;
 
 /* 存储：本机 + 云端私有数据 */
@@ -787,10 +788,10 @@ function bookV(J){const B=J.books.find(b=>b.id===S.book)||J.books[0],id=i=>"b-"+
   pick.append(...[...new Set(J.books.map(b=>b.author))].map(w=>{const g=mk("optgroup");g.label=w;g.append(...J.books.filter(b=>b.author===w).map(b=>{const o=mk("option","","《"+b.title+"》"+(b.kind==="全本"?"全本":"")+"　"+prog(b)+"/"+b.days.length);o.value=b.id;o.selected=b===B;return o}));return g}));pick.onchange=()=>{S.book=pick.value;local();deep()};
   const st=mk("div","stage");st.style.minHeight="0";st.style.marginTop="14px";const big=mk("p","big",d.t);big.style.flex="none";st.append(mk("span","who","《"+B.title+"》"+B.author+"，第 "+(i+1)+" 天 / 共 "+B.days.length+" 天，已学 "+done),big,mk("p","zh",d.idea));
   const days=mk("div","days");days.append(...B.days.map((x,k)=>{const b=mk("button",P.les[id(k)]?"done":"",(k+1)+(isDue(k)?" 复习":""));b.title=x.t;b.setAttribute("aria-pressed",k===i);b.onclick=()=>{S.bd[B.id]=k;local();deep()};return b}));
-  const two=mk("div","two2"),l=mk("div"),r=mk("div");l.append(...bit("推导过程和依据",d.logic),...bit("书中的案例",d.case));const rc=recall(id(i),d.q);r.append(...bit("用到你身上",d.use),rc);two.append(l,r);
+  const two=mk("div","two2"),l=mk("div"),r=mk("div");if(d.notes){l.append(mk("h3","","历代怎么注"));for(const[w,x]of d.notes){const p=mk("p","zhu");p.append(mk("b","",w),mk("span","",x));l.append(p)}l.append(...bit("分歧在哪里",d.diff));r.append(...bit("推导",d.logic))}else l.append(...bit("推导过程和依据",d.logic),...bit("书中的案例",d.case));const rc=recall(id(i),d.q);r.append(...bit("用到你身上",d.use),rc);two.append(l,r);
   rc.done=()=>{const b=days.children[i];b.className="done";b.textContent=i+1};
   const nx=mk("button","","下一天");nx.onclick=()=>{S.bd[B.id]=Math.min(i+1,B.days.length-1);local();deep();scrollTo({top:0})};nx.disabled=i===B.days.length-1;nx.style.marginTop="10px";r.append(nx);
-  const out=[pick,mk("p","sub",B.intro),days,st];if(d.text){const c=mk("div","classic");c.append(...d.text.map(x=>mk("p","",x)));out.push(mk("h3","","原文"),c)}out.push(two);return out}
+  const out=[pick,mk("p","sub",B.intro),days,st];if(d.text){const c=mk("div","classic");c.append(...d.text.map(x=>mk("p","",x)));out.push(mk("h3","","原文"),c);if(d.words){const u=mk("div","ci");u.append(...d.words.map(([a,x])=>{const q=mk("p");q.append(mk("b","",a),mk("span","","　"+x));return q}));out.push(mk("h3","","字词"),u,...bit("白话",d.plain))}}out.push(two);return out}
 function caseV(J){return[mk("p","sub","先写下你会怎么做，再看实际发生了什么。猜错的地方，就是最该学的地方。"),...J.cases.map(c=>{const id="c-"+c.id,e=mk("div","item"),g=mk("textarea"),b=mk("button","main","看实际发生了什么"),a=mk("div"),m=mk("p","sub");g.rows=3;g.id="g-"+id;g.value=P.notes[id+"-g"]?.v||"";g.setAttribute("aria-label","我的预测");g.oninput=()=>{P.notes[id+"-g"]={v:g.value,t:Date.now()};save()};
   const h=mk("h2","",c.title);e.append(mk("span","sub",c.tag+"　"+c.date),h,mk("p","",c.setup),...bit("你会怎么做？",c.ask),g,m,b);a.hidden=!P.les[id];b.hidden=!a.hidden;
   const ul=mk("ul");ul.append(...c.why.map(x=>mk("li","",x)));a.append(...bit("实际做法和结果",c.what),mk("h3","","拆解：为什么这样做"),ul,...bit("搬到你的业务",c.move),...bit("要存疑的地方",c.doubt),srcs(c.src),recall(id,"我的预测和实际差在哪？这个案例我能用在哪里？","学完这个案例"));
