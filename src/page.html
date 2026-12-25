@@ -178,7 +178,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 @media(max-width:700px){.deep .two2{grid-template-columns:minmax(0,1fr)}}
 .deep h3{font-size:18px;margin:18px 0 4px}.deep p,.deep li{max-width:42em}.deep p{margin:0 0 8px}.deep textarea{width:100%;margin-top:8px}
 .classic{font:19px/1.95 "Noto Serif SC","Songti SC","STSong",serif;background:var(--soft);border-radius:14px;padding:18px 22px;margin-block:14px}.classic p{max-width:36em;margin-bottom:12px}
-.deep .row+.sub{margin-top:10px}.days{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.days button{min-width:48px;padding-inline:10px}.days .done{border-color:var(--ok);color:var(--ok)}.days button[aria-pressed=true].done{color:var(--bg);background:var(--ok)}
+.deep .row+.sub,#bookPick+.sub{margin-top:10px}.days{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.days button{min-width:48px;padding-inline:10px}.days .done{border-color:var(--ok);color:var(--ok)}.days button[aria-pressed=true].done{color:var(--bg);background:var(--ok)}
 .src2{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.src2 a{color:inherit;padding-block:10px}
 .item{border-top:1.5px solid var(--ink);padding-block:18px}
 .moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
@@ -783,7 +783,8 @@ async function deep(){const v=++dv,k=S.mind,box=$("p-deep");if(!box.firstChild)b
   box.replaceChildren(...(k==="book"?bookV(J):k==="case"?caseV(J):masterV(J)))}
 function bookV(J){const B=J.books.find(b=>b.id===S.book)||J.books[0],id=i=>"b-"+B.id+"-"+i,isDue=i=>P.les[id(i)]&&P.les[id(i)].d<=day();
   let i=S.bd[B.id];if(i==null||!B.days[i]){i=B.days.findIndex((_,k)=>isDue(k)||!P.les[id(k)]);if(i<0)i=0}const d=B.days[i],done=B.days.filter((_,k)=>P.les[id(k)]).length;
-  const pick=mk("div","row");pick.append(...J.books.map(b=>{const x=mk("button","","《"+b.title+"》"+b.kind);x.setAttribute("aria-pressed",b===B);x.onclick=()=>{S.book=b.id;local();deep()};return x}));
+  const pick=mk("select"),prog=b=>b.days.filter((_,k)=>P.les["b-"+b.id+"-"+k]).length;pick.id="bookPick";pick.style.cssText="width:100%;max-width:480px;font-weight:600";pick.setAttribute("aria-label","选择书籍");
+  pick.append(...[...new Set(J.books.map(b=>b.author))].map(w=>{const g=mk("optgroup");g.label=w;g.append(...J.books.filter(b=>b.author===w).map(b=>{const o=mk("option","","《"+b.title+"》"+(b.kind==="全本"?"全本":"")+"　"+prog(b)+"/"+b.days.length);o.value=b.id;o.selected=b===B;return o}));return g}));pick.onchange=()=>{S.book=pick.value;local();deep()};
   const st=mk("div","stage");st.style.minHeight="0";st.style.marginTop="14px";const big=mk("p","big",d.t);big.style.flex="none";st.append(mk("span","who","《"+B.title+"》"+B.author+"，第 "+(i+1)+" 天 / 共 "+B.days.length+" 天，已学 "+done),big,mk("p","zh",d.idea));
   const days=mk("div","days");days.append(...B.days.map((x,k)=>{const b=mk("button",P.les[id(k)]?"done":"",(k+1)+(isDue(k)?" 复习":""));b.title=x.t;b.setAttribute("aria-pressed",k===i);b.onclick=()=>{S.bd[B.id]=k;local();deep()};return b}));
   const two=mk("div","two2"),l=mk("div"),r=mk("div");l.append(...bit("推导过程和依据",d.logic),...bit("书中的案例",d.case));const rc=recall(id(i),d.q);r.append(...bit("用到你身上",d.use),rc);two.append(l,r);
