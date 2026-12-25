@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SKY Power</title>
-<meta name="claude:search" content="个人成长工具，分语言、认知、资讯、锻炼四个模块，首页是每日习惯清单。语言：英语和西班牙语场景跟读、角色扮演、间隔复习。认知：书籍精读计划、商业案例拆解、投资人观点、思维工具。资讯：带来源的简报。探索：历史与科技见闻、带态势图的经典战例、人物传记。锻炼：徒手动作计时跟练。黄色背景、白色卡片、底部导航栏。Habit tracker, language shadowing, reading plan, home workout timer.">
+<meta name="claude:search" content="个人成长工具，分语言、认知、资讯、锻炼四个模块，首页是每日习惯清单。语言：英语和西班牙语场景跟读、角色扮演、间隔复习。认知：书籍精读计划、商业案例拆解、投资人观点、思维工具。资讯：带来源的简报。探索：前沿要闻与研究、行业人物推文、带态势图的经典战例、人物传记。锻炼：徒手动作计时跟练。黄色背景、白色卡片、底部导航栏。Habit tracker, language shadowing, reading plan, home workout timer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light;--sun:#ffc91a;--card:#fff;--ink:#17150e;--sub:#6a644f;--onsun:#574600;--line:#ece6d4;--fill:#f5f2e8;--soft:#fff6d6;--red:#cf2e1c;--ok:#12733f;--bg:#fff;--r:20px}
@@ -120,10 +120,11 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 #p-exp{--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--paper:#f8f4e8;--foe:#a93c27;--hair:#d9d0b8}
 .xt{font-size:28px;font-weight:800}#xScore{color:var(--onsun);font-weight:600}#xSeg{max-width:none}
 #xFeed>*+*{margin-top:14px}
-.xc{background:#fff;border-radius:var(--r);overflow:hidden}.xh{background:var(--ink);color:#fff;padding:24px 22px 26px}.xh .row{font-size:14px;color:#cfc9b4}.xh b.t{color:var(--sun);font-weight:600}
-.xh h3,.sv h2,.sx h3{font-family:var(--serif);font-weight:700;letter-spacing:.01em}.xh h3{font-size:29px;line-height:1.35;margin-top:14px}
-.xb{padding:22px}.xb>*+*{margin-top:16px}.xb .ask{font-size:18px;font-weight:600;line-height:1.6}.xb h4{margin:0 0 4px;font-size:14px;color:var(--sub)}.xb .tell{border-top:1px solid var(--line);padding-top:16px}.xb .tell p{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.55;margin-bottom:4px}.res{font-weight:700;font-size:17px}.res.y{color:var(--ok)}.res.n{color:var(--red)}
-#xList{background:#fff;border-radius:var(--r);padding:6px 16px}#xList button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:start;background:none;padding:14px 4px;font-weight:600;font-size:16px;border-radius:0}#xList button+button{border-top:1px solid var(--line)}#xList .sub{font-weight:400;flex:none}#xList p{padding:14px 4px;color:var(--sub)}
+.sv h2,.sx h3,.fx h3{font-family:var(--serif);font-weight:700;letter-spacing:.01em}
+#xList{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+.fx{background:#fff;border-radius:var(--r);padding:18px 20px 8px}.fx .mt{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}.fx .mt b{color:var(--ink)}
+.fx .wh{margin-top:10px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.fx .wh span{font-size:14px;color:var(--sub)}.fx h3{font-size:21px;line-height:1.42;margin:8px 0}.fx .wh+h3{border-left:3px solid var(--sun);padding-left:12px}.fx p{line-height:1.7}
+.fx>div:not(.mt) h3{font-family:inherit;font-size:15px;margin:16px 0 2px}.fx>div button{margin:4px 0 6px}.fxm{width:100%;background:none;border-top:1px solid var(--line);border-radius:0;margin-top:12px;font-size:15px}
 #toExp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:start;background:rgba(255,255,255,.55);border-radius:var(--r);padding:16px 18px}#toExp small{display:block;font-weight:400;font-size:14px;color:var(--onsun)}#toExp b{font-size:17px}
 .sgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .sx{display:block;width:100%;padding:0;background:#fff;border-radius:var(--r);overflow:hidden;text-align:start;font-weight:400}.sx .cv{display:block;background:var(--paper);border-bottom:1px solid var(--hair)}.sx .cv svg{display:block;width:100%;height:auto}
@@ -185,7 +186,7 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 <figure class="motto"><blockquote>实践是检验真理的唯一标准</blockquote><figcaption>思想源自教员《实践论》（1937）<br>原句为《光明日报》1978 年文章标题</figcaption></figure>
 <div class="hero"><div class="now2"><div><h2 id="hTitle"></h2><p id="hMsg"></p></div><div id="ring" aria-hidden="true"></div></div><div class="week" id="week"></div><button id="mini" aria-pressed="false">今天很忙，用 5 分钟版</button></div>
 <div id="tasks"></div>
-<button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：见闻、战例、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
+<button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：前沿、战例、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
 <p class="rule"><b>习惯规则</b>一天完成任意 2 项就算达标。偶尔断一天不清零，连断两天才重新计。把每项绑在一个已有的习惯后面，忙的时候做 5 分钟版，保住节奏最重要。</p>
 </section>
 
@@ -248,11 +249,10 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 </section>
 
 <section class="w" id="p-exp" hidden>
-<div class="row sb hd"><h2 class="xt">探索</h2><span class="sub" id="xScore"></span></div>
-<div class="seg" id="xSeg" role="tablist"><button role="tab" data-k="card">见闻</button><button role="tab" data-k="battles">战例</button><button role="tab" data-k="lives">人物</button></div>
+<div class="row sb hd"><h2 class="xt">探索</h2></div>
+<div class="seg" id="xSeg" role="tablist"><button role="tab" data-k="card">前沿</button><button role="tab" data-k="battles">战例</button><button role="tab" data-k="lives">人物</button></div>
 <div id="xBody"></div>
-<div id="xFeed"><div id="xCard"></div>
-<div class="chips" id="xCats"></div><div id="xList"></div></div>
+<div id="xFeed"><div class="chips" id="xCats"></div><div id="xList"></div></div>
 <p class="foot">内容依据公开史料和报道编写，有争议处会注明。点开来源可以核对。</p>
 </section>
 
@@ -921,26 +921,22 @@ function storyOne(x){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","s
     rest.append(H(bat?"胜负手":"他怎么做到的"),kList(x.keys||x.how));if(x.after)rest.append(H("后来"),mk("p","",x.after));rest.append(H(bat?"存疑之处":"另一面"),mk("p","",x.doubt||x.shadow),H("用在今天"),mk("p","",x.use),H("一句英文"));
     const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);rest.append(en,l,recall(id,"",old||P.les[id]?"更新复盘":"完成，安排复习"),srcs(x.src))};
   o.append(...x.opts.map((t,i)=>{const k=mk("button","",t);k.onclick=()=>{P.exp[id]={ok:i===x.a?1:0,p:i,d:day(),t:Date.now()};save();show()};return k}));
-  b.append(H(bat?"如果你是主将":"如果是你"),mk("p","",x.q),o,rest);if(old)show();e.append(h,b);return e}
+  const sk=mk("button","fxm","不选，直接看分析");sk.onclick=()=>{P.exp[id]={ok:0,p:-1,d:day(),t:Date.now()};save();show()};rest.append(sk);b.append(H(bat?"如果你是主将":"如果是你"),mk("p","",x.q),o,rest);if(old)show();e.append(h,b);return e}
 for(const b of $("xSeg").children)b.onclick=()=>{hush();xk=b.dataset.k;sOpen=null;expV()};
 
-/* 探索·见闻：每天 3 张，先猜再揭晓。不计入打卡，纯为好玩 */
-let X=null,xId=null,xCat="全部",xAgain=false;
-const xDone=()=>X.filter(c=>P.exp[c.id]&&P.exp[c.id].d===day()).length;
-function xNext(){const last=X.find(c=>c.id===xId)?.cat,U=X.filter(c=>!P.exp[c.id]);return(U.find(c=>c.cat!==last)||U[0]||null)?.id||null}
-async function xLoad(){const J=await getJ("explore");if(J)X=J.cards;return X}
-async function expMini(){if(!await xLoad())return;const n=xDone(),u=X.filter(c=>!P.exp[c.id]).length;$("expMini").textContent=n>=3?"今天看了 "+n+" 张"+(u?"，还有 "+u+" 张没看":""):u?"今天 "+n+" / 3 张，先猜再揭晓":"全部看完了，等新的"}
-$("toExp").onclick=()=>tab("exp");
-async function expV(){for(const b of $("xSeg").children)b.setAttribute("aria-selected",b.dataset.k===xk);const cd=xk==="card";$("xFeed").hidden=!cd;$("xBody").hidden=cd;$("xScore").hidden=!cd;if(!cd)return storyV();if(!X)$("xCard").replaceChildren(mk("p","","正在加载…"));if(!await xLoad()){$("xCard").replaceChildren(mk("p","","没加载出来，检查网络后再点一次“探索”"));return}if(S.tab!=="exp")return;if(!xId||!X.some(c=>c.id===xId)){xId=null;xId=xNext()}xDraw()}
-function xDraw(){const c=X.find(x=>x.id===xId),V=Object.entries(P.exp).filter(([k])=>X.some(x=>x.id===k)).map(x=>x[1]);$("xScore").textContent=V.length?"猜对 "+V.filter(v=>v.ok).length+" / "+V.length:"";
-  if(!c){const e=mk("div","card");e.append(mk("h2","","都看完了"),mk("p","sub","新卡片会陆续加进来。下面可以翻看看过的和收藏的。"));$("xCard").replaceChildren(e)}
-  else{const seen=P.exp[c.id],e=mk("div","xc"),h=mk("div","xh"),b=mk("div","xb"),top=mk("div","row sb"),n=xDone();top.append(mk("b","t",c.cat),mk("span","",c.date+(seen?"":"　今天第 "+(n+1)+" 张")));h.append(top,mk("h3","",c.title));b.append(mk("p","ask",c.q));
-    if(!seen||xAgain){const o=mk("div","opts");o.append(...c.opts.map((t,i)=>{const k=mk("button","",t);k.onclick=()=>{if(!P.exp[c.id])P.exp[c.id]={ok:i===c.a?1:0,p:i,d:day(),t:Date.now()};save();xAgain=false;xDraw();$("xCard").scrollIntoView({block:"start",behavior:"smooth"})};return k}));b.append(o)}
-    else{b.append(mk("p","res "+(seen.ok?"y":"n"),seen.ok?"猜对了："+c.opts[c.a]:"答案是："+c.opts[c.a]),mk("p","",c.story));const w=mk("div");w.append(mk("h4","","学到什么"),mk("p","",c.why));const t=mk("div","tell"),l=mk("button","main","听英文");l.onclick=()=>speak(c.en,true);l.style.marginTop="10px";const en=mk("div","",c.en);en.lang="en";t.append(mk("h4","","讲给别人听"),mk("p","",c.tell),en,l);b.append(w,t,srcs(c.src));
-      const r=mk("div","row"),nx=mk("button","main",n<3?"下一张":"再来一张"),f=mk("button","",seen.fav?"已收藏":"收藏"),id=xNext();nx.disabled=!id;if(!id)nx.textContent="没有新的了";nx.onclick=()=>{hush();xId=xNext();xDraw();scrollTo({top:0})};f.setAttribute("aria-pressed",!!seen.fav);f.onclick=()=>{P.exp[c.id]={...seen,fav:seen.fav?0:1,t:Date.now()};save();xDraw()};r.append(nx,f);b.append(r)}
-    e.append(h,b);$("xCard").replaceChildren(e)}
-  const S1=X.filter(x=>P.exp[x.id]),K=["全部","收藏",...new Set(X.map(x=>x.cat))];$("xCats").replaceChildren(...K.map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xCat);b.onclick=()=>{xCat=k;xDraw()};return b}));
-  const L=S1.filter(x=>xCat==="全部"||(xCat==="收藏"?P.exp[x.id].fav:x.cat===xCat)).sort((a,b)=>P.exp[b.id].t-P.exp[a.id].t);$("xList").replaceChildren(...(L.length?L.map(x=>{const b=mk("button","",x.title);b.append(mk("span","sub",(P.exp[x.id].fav?"已收藏　":"")+x.cat));b.onclick=()=>{xId=x.id;xDraw();scrollTo({top:0})};return b}):[mk("p","",xCat==="收藏"?"还没有收藏。看到喜欢的点“收藏”。":"看过的卡片会出现在这里，方便回看。")]))}
+/* 探索·前沿：重磅、研究、推文，直接读 */
+let X=null,xCat="全部";const xOpen=new Set();
+async function xLoad(){const J=await getJ("explore");if(J)X=J.items||[];return X}
+const md=d=>{const[,m,x]=d.split("-");return+m+" 月 "+ +x+" 日"};
+async function expMini(){if(await xLoad()&&X.length)$("expMini").textContent="最新："+X[0].title}
+async function expV(){for(const b of $("xSeg").children)b.setAttribute("aria-selected",b.dataset.k===xk);const cd=xk==="card";$("xFeed").hidden=!cd;$("xBody").hidden=cd;if(!cd)return storyV();if(!await xLoad()){$("xList").replaceChildren(mk("p","sub","没加载出来，检查网络后再点一次“探索”"));return}xDraw()}
+function xDraw(){$("xCats").replaceChildren(...["全部","重磅","研究","推文","收藏"].map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xCat);b.onclick=()=>{xCat=k;xDraw()};return b}));
+  const L=X.filter(x=>xCat==="全部"||(xCat==="收藏"?P.exp[x.id]?.fav:x.kind===xCat));$("xList").replaceChildren(...(L.length?L.map(xItem):[mk("p","sub",xCat==="收藏"?"还没有收藏。展开一条，点“收藏”就会留在这里。":"这一类暂时没有内容。")]))}
+function xItem(x){const e=mk("article","fx"),t=mk("div","mt"),m=mk("div"),b=mk("button","fxm"),on=xOpen.has(x.id);t.append(mk("b","",x.kind==="推文"?"推文，转述":x.kind),mk("span","",md(x.date)));e.append(t);
+  if(x.who){const w=mk("p","wh");w.append(mk("b","",x.who),mk("span","",x.role));e.append(w)}
+  e.append(mk("h3","",x.title),mk("p","",x.sum));m.append(...bit("为什么重要",x.why),...bit("要留心",x.doubt),srcs(x.src));m.hidden=!on;
+  const f=mk("button","",P.exp[x.id]?.fav?"已收藏":"收藏");f.setAttribute("aria-pressed",!!P.exp[x.id]?.fav);f.onclick=()=>{const v=P.exp[x.id]?.fav?0:1;P.exp[x.id]={...P.exp[x.id],fav:v,d:day(),t:Date.now()};save();f.textContent=v?"已收藏":"收藏";f.setAttribute("aria-pressed",!!v)};m.append(f);
+  const lab=()=>{b.textContent=m.hidden?"展开分析和来源":"收起";b.setAttribute("aria-expanded",!m.hidden)};lab();b.onclick=()=>{m.hidden=!m.hidden;m.hidden?xOpen.delete(x.id):xOpen.add(x.id);lab()};e.append(m,b);return e}
 
 /* 认知：书籍、案例、大牛 */
 const bit=(t,x)=>[mk("h3","",t),mk("p","",x)];

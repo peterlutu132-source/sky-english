@@ -1,152 +1,167 @@
 {
- "cards": [
+ "cards": [],
+ "items": [
   {
-   "id": "rats",
-   "cat": "历史",
-   "date": "1902",
-   "title": "河内的“无尾老鼠”",
-   "q": "1902 年，法国殖民政府在河内灭鼠：交一条老鼠尾巴，奖一分钱。结果发生了什么？",
-   "opts": [
-    "老鼠很快绝迹",
-    "街上出现很多没尾巴的老鼠",
-    "市民嫌钱少，没人参加"
-   ],
-   "a": 1,
-   "story": "捕鼠人剪下尾巴领钱，再把老鼠放回下水道继续繁殖。官员后来还发现，城外有人专门养老鼠来领奖。计划只好取消。这段往事被人忘了近百年，直到历史学家迈克尔·范恩在法国档案里翻到一份写着“灭鼠”的卷宗。",
-   "why": "你奖励什么，就会得到什么。奖“尾巴”得到尾巴，奖“注册数”就得到注册数，不一定得到客户。",
-   "tell": "法国人在河内花钱买老鼠尾巴，结果有人开始养老鼠。",
-   "en": "They paid for rat tails, so people started breeding rats.",
+   "id": "coinbase-80m",
+   "kind": "重磅",
+   "date": "2026-12-25",
+   "title": "Coinbase 充值系统漏洞，公司资金被盗约 8000 万美元",
+   "sum": "攻击者利用充值处理环节的一个漏洞，转走公司自有资金，多数是 USDC，还有少量 cbBTC，随后换成 ETH 和 DAI。Coinbase 说漏洞已经修好，客户资金没有受影响。",
+   "why": "出问题的是充值入账，不是冷钱包。这类环节各家交易所都有。客户很可能来问“你们安不安全”，客服最好先备好统一口径，只说平台公开承诺过的内容。",
+   "doubt": "8000 万是链上分析师的估算，另一家机构估 8600 万，Coinbase 没有公布数字。事件仍在进展。",
    "src": [
     [
-     "Atlas Obscura",
-     "https://www.atlasobscura.com/articles/hanoi-rat-massacre-1902"
-    ],
-    [
-     "维基百科",
-     "https://en.wikipedia.org/wiki/Great_Hanoi_Rat_Massacre"
+     "CoinDesk",
+     "https://coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
     ]
    ]
   },
   {
-   "id": "aimath",
-   "cat": "科技前沿",
-   "date": "2026-12-17",
-   "title": "今年最大的科学突破，不在实验室里",
-   "q": "《科学》杂志评选的 2026 年度突破是什么？",
-   "opts": [
-    "AI 改变了数学研究",
-    "人类登上火星",
-    "治愈癌症的药"
+   "id": "altman-agency",
+   "kind": "推文",
+   "date": "2026-12-23",
+   "title": "呼吁美国设立联邦机构，专管最强的 AI",
+   "sum": "他说模型在一些重要方面已经比人聪明，这是性质上的变化，需要联邦政府来管。他提议的机构只管少数最前沿的公司，给能力设上限，要继续提升就得先证明安全。",
+   "why": "行业领头人主动要求被监管，说明准入门槛可能抬高。大公司受影响小，后来者受影响大。用 AI 做业务的团队，要避免只依赖一家模型。",
+   "doubt": "OpenAI 本身就是规则的受益者之一，提议要结合这层利益来看。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/sama/status/2135841878721589325"
+    ],
+    [
+     "TechCrunch",
+     "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+    ]
    ],
-   "a": 0,
-   "story": "今年 AI 参与完成了一连串重要的数学证明，九月起更是接连不断，最受关注的是一份关于黎曼猜想的证明，这个难题悬了 167 年。《科学》同时提醒：数学家接下来要做的苦活，是把这些证明整理成人能看懂的样子。",
-   "why": "当机器能给出答案，人的价值就转向提出好问题、判断答案是否重要、讲给别人听懂。",
-   "tell": "今年的年度科学突破是 AI 做数学，连悬了 167 年的难题都有了证明。",
-   "en": "This year's top breakthrough is AI doing mathematics.",
+   "who": "Sam Altman",
+   "role": "OpenAI CEO"
+  },
+  {
+   "id": "karpathy-x",
+   "kind": "推文",
+   "date": "2026-12-23",
+   "title": "X 变了：满屏都是骗互动、表演式嘲讽和机器人",
+   "sum": "他 2009 年开始用 X，那时回复里多是有意思的讨论。现在好内容还有，但刷完常常后悔花了这些注意力。",
+   "why": "一个头部创作者都有这种感受，说明公域注意力在贬值。能留住人的，是私域里真正有用的内容和真人互动。",
+   "doubt": "有同行公开反驳，说变的不是平台，而是他加入 Anthropic 之后的处境。原帖日期报道没有写明，这里按报道日期标注。",
+   "src": [
+    [
+     "OfficeChai",
+     "https://officechai.com/ai/nous-researchs-teknium-tells-andrej-karpathy-that-working-at-anthropic-is-beyond-hypocritical-to-what-he-stood-for-in-the-past"
+    ]
+   ],
+   "who": "Andrej Karpathy",
+   "role": "AI 研究者，现在 Anthropic"
+  },
+  {
+   "id": "four-pillars",
+   "kind": "研究",
+   "date": "2026-12-23",
+   "title": "12 家机构去年的 94 个加密预测，命中了多少",
+   "sum": "Four Pillars 逐条打分：总命中率 47%。给出具体数字或期限的，只中 30%；只判断方向的，中了 75%。四家机构都预测比特币会创新高，没有发生；稳定币规模也没有一家估准。",
+   "why": "方向可以参考，点位不要当真。团队做预测类内容时，应该少给具体价位，多讲方向、依据和失效条件，这样也更经得起回看。",
+   "doubt": "打分由一家研究机构完成，“部分命中”记半分，有主观成分。方向性判断本来就更容易算对。",
+   "src": [
+    [
+     "TechFlow",
+     "https://www.techflowpost.com/en-US/article/36367/four-pillars-four-pillars-12-2026"
+    ]
+   ]
+  },
+  {
+   "id": "armstrong-tokens",
+   "kind": "推文",
+   "date": "2026-12-20",
+   "title": "大多数代币只是噪音和投机，那个阶段结束了",
+   "sum": "他点名真正跑通的五样：比特币、数字美元、全天候的代币化股票、即时的 DeFi 借贷，以及替人管钱的 AI。",
+   "why": "最大的合规交易所在公开改口：增长不再靠上新币，而是靠传统资产和稳定币。可以对照你们的产品线，看缺哪一块。",
+   "doubt": "这五样正好都是 Coinbase 在做的业务，既是判断，也是宣传。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/brian_armstrong/status/2134800986153886047"
+    ],
+    [
+     "COINOTAG",
+     "https://en.coinotag.com/brian-armstrong-5-crypto-building-blocks"
+    ]
+   ],
+   "who": "Brian Armstrong",
+   "role": "Coinbase CEO"
+  },
+  {
+   "id": "anthropic-block",
+   "kind": "重磅",
+   "date": "2026-12-18",
+   "title": "Anthropic 限制用户拿新模型做预训练研究，引发抵制",
+   "sum": "公司宣布，下一代 Opus 起会拦截大语言模型预训练方面的研究，理由是算法进步太快，危险能力可能扩散。开源社区反应强烈，出现抵制标签，还有人发布了排斥 Claude 的开源许可证。",
+   "why": "AI 工具的能力边界由供应商说了算，而且随时会变。关键流程要保留第二家供应商，并把提示词和数据留在自己手里。",
+   "doubt": "批评者指出，公司内部的研究模型不受同样限制。说明：本页由 Claude 整理，Claude 就是 Anthropic 的产品，请结合原文判断。",
+   "src": [
+    [
+     "OfficeChai",
+     "https://officechai.com/ai/nous-researchs-teknium-tells-andrej-karpathy-that-working-at-anthropic-is-beyond-hypocritical-to-what-he-stood-for-in-the-past"
+    ]
+   ]
+  },
+  {
+   "id": "stock-perps",
+   "kind": "重磅",
+   "date": "2026-12-18",
+   "title": "永续合约搬进美股：传统资产已占币安合约量约 35%",
+   "sum": "币安新增黄金、白银、闪迪股票和半导体 ETF 四个永续合约，用 USDC 结算，全天交易。CEO 邓伟政说，传统资产已占永续交易量约 35%。三天前，Coinbase 也在受监管的平台上线了 57 个美股和 ETF 永续。",
+   "why": "这是今年交易所最清楚的增量方向。用户不必离开平台就能交易美股和黄金，KOL 的选题也随之从币圈扩大到财报和宏观。",
+   "doubt": "每月 7000 亿到 8000 亿美元是 The Block 按占比推算的，不是币安公布的。部分合约杠杆高达百倍，风险很大，各地是否允许要看当地规定。",
+   "src": [
+    [
+     "The Block",
+     "https://theblock.co/news/markets/2026-12-18-binance-adding-usdc-settled-perpetuals-chip-stocks-precious-metals-456186"
+    ],
+    [
+     "CryptoNews",
+     "https://cryptonews.net/news/market/33906386/"
+    ]
+   ]
+  },
+  {
+   "id": "agent-arena",
+   "kind": "研究",
+   "date": "2026-12-18",
+   "title": "150 万人的随机对照实验：AI 智能体到底好不好用",
+   "sum": "用户拿真实任务来用，系统随机分配不同模型。半年里，最好的模型任务完成率从 85% 升到 91%。达到同样水平的花费，半年降到原来的十分之一以下。选什么模型，比套什么外壳重要得多。",
+   "why": "三条能直接用：先把模型选对，再谈工具；别签太长的 AI 合同，价格掉得很快；一成左右的任务仍会失败，关键环节必须有人复核。",
+   "doubt": "样本是这个平台自己的用户，不代表所有人。满意度虽然从 26% 升到 42% 以上，但仍不到一半。",
+   "src": [
+    [
+     "arXiv 2612.27331",
+     "https://arxiv.org/abs/2612.27331"
+    ]
+   ]
+  },
+  {
+   "id": "science-math",
+   "kind": "研究",
+   "date": "2026-12-17",
+   "title": "《科学》年度突破：AI 开始攻克数学难题",
+   "sum": "今年 AI 参与完成了一连串重要证明，九月以后尤其密集。《科学》把“AI 改变数学”评为 2026 年度突破。",
+   "why": "数学是能严格验证对错的领域，AI 在这里先突破，接下来最先被改变的，也会是结果容易检验的工作，比如代码、对账、数据核查。",
+   "doubt": "很多证明又长又难读，数学家还在检查和整理，部分结论要等同行确认。",
    "src": [
     [
      "Science",
      "https://www.science.org/content/article/breakthrough-2026"
-    ],
-    [
-     "中国日报",
-     "https://www.chinadaily.com.cn/a/202612/18/WS6b244ff5e4b03ebf851a2f54.html"
     ]
    ]
   },
   {
-   "id": "newton",
-   "cat": "历史",
-   "date": "1720",
-   "title": "牛顿也炒股，结果怎样？",
-   "q": "1720 年南海泡沫，牛顿先卖出大部分股票，赚了约两万英镑。然后呢？",
-   "opts": [
-    "见好就收，安享晚年",
-    "又以更高的价格买回去，亏掉大半",
-    "转去做空，赚得更多"
-   ],
-   "a": 1,
-   "story": "他在四五月卖出约八成持股，大赚一笔。可是股价继续疯涨，他忍不住用约两倍的价格重新买入。泡沫破裂后，按研究者奥德里兹科的估计，他损失了约 77%。那句著名的“我能算出天体运行，却算不出人的疯狂”，是后人转述的，未必是原话。",
-   "why": "聪明不能免疫从众。最危险的往往不是第一次买，而是卖出后看着别人赚钱。",
-   "tell": "牛顿先赚了两万英镑，忍不住又追回去，亏掉大半。",
-   "en": "Newton sold early, then bought back at the top.",
-   "src": [
-    [
-     "Physics Today",
-     "https://physicstoday.aip.org/features/isaac-newton-and-the-perils-of-the-financial-south-sea"
-    ],
-    [
-     "Jason Zweig 专栏摘录",
-     "https://climateerinvest.blogspot.com/2018/01/sir-isaac-newton-scientific-genius.html?m=0"
-    ]
-   ]
-  },
-  {
-   "id": "neuron",
-   "cat": "科技前沿",
-   "date": "2026-11-13",
-   "title": "用人脑细胞帮忙思考的机器人",
-   "q": "硅谷公司 OpenMind 的人形机器人 Iris，决策时用到了什么？",
-   "opts": [
-    "几十万个培养出来的人脑神经元",
-    "一台量子计算机",
-    "一群远程操作员"
-   ],
-   "a": 0,
-   "story": "演示中，Iris 远程连接到两个实验平台，上面各有几十万个由干细胞培养出来的人类皮层神经元，用来帮它理解环境和社交信号。神经元不是代替电脑，而是和常规的感知、语言模型一起工作。目前还只是演示阶段。",
-   "why": "新技术常常不是取代旧的，而是混搭。也提醒我们，技术跑得比伦理讨论快。",
-   "tell": "有个机器人的决策，用到了实验室里养的人脑细胞。",
-   "en": "This robot uses real human brain cells to help it decide.",
-   "src": [
-    [
-     "TechTarget",
-     "https://www.techtarget.com/news/silicon-valley-startup-showcases-humanoid-robot-with-human-neurons/874770/"
-    ]
-   ]
-  },
-  {
-   "id": "pearl",
-   "cat": "人文地理",
-   "date": "1930 年代",
-   "title": "石油之前，迪拜靠什么吃饭？",
-   "q": "一个日本人的发明，差点毁掉海湾地区的经济。是什么？",
-   "opts": [
-    "机器织布",
-    "人工养殖珍珠",
-    "合成橡胶"
-   ],
-   "a": 1,
-   "story": "发现石油之前，海湾沿岸主要靠下海采珍珠。19 世纪时，它一度占当地收入的 95% 左右。后来日本发展出养殖珍珠，又快又便宜，再加上 1929 年的经济大萧条，这个行业从此没有恢复。",
-   "why": "一个地方只靠一样东西，就很怕别人找到更便宜的做法。迪拜后来拼命发展贸易、航空和旅游，背后就有这段记忆。",
-   "tell": "迪拜人以前靠采珍珠为生，被日本的养殖珍珠抢了饭碗。",
-   "en": "Before oil, the Gulf lived on pearls.",
-   "src": [
-    [
-     "The National",
-     "https://www.thenationalnews.com/uae/the-perils-of-the-pearl-divers-1.559014"
-    ],
-    [
-     "卡塔尔数字图书馆",
-     "https://qdl.qa/en/finding-aid-sources-gulf’s-pearl-industry-and-trade"
-    ]
-   ]
-  },
-  {
-   "id": "clock",
-   "cat": "科技前沿",
+   "id": "nuclear-clock",
+   "kind": "研究",
    "date": "2026-12-17",
-   "title": "不靠电子，靠原子核走时的钟",
-   "q": "2026 年，两个团队各自做出了世界上最早能工作的“核钟”。他们在哪两座城市？",
-   "opts": [
-    "东京和波士顿",
-    "伦敦和首尔",
-    "北京和维也纳"
-   ],
-   "a": 2,
-   "story": "现在最准的原子钟，靠电子跳动来计时。核钟改用原子核内部的变化，用的是钍-229。原子核藏得深，不容易受外界干扰，理论上可以更稳定。清华大学丁世谦团队和维也纳的团队分别做成，入选《科学》年度十大突破。",
-   "why": "想做得更准，有时不是把旧方法磨得更细，而是换一个更不受干扰的基准。",
-   "tell": "北京和维也纳的科学家，造出了靠原子核走时的钟。",
-   "en": "A nuclear clock keeps time with the atom's core.",
+   "title": "北京和维也纳分别做出能工作的“核钟”",
+   "sum": "现有原子钟靠电子的变化计时，核钟改用原子核，用的是钍-229。原子核更不容易受外界干扰，理论上可以更准。清华大学丁世谦团队和维也纳团队各自做成，入选《科学》年度十大突破。",
+   "why": "更准的时间是导航、通信和金融交易时间戳的底层。离商用还远，但方向已经被证明走得通。",
+   "doubt": "目前是实验室成果，“更准”还是潜力，不是已经超过最好的原子钟。",
    "src": [
     [
      "中国日报",
@@ -155,179 +170,78 @@
    ]
   },
   {
-   "id": "box",
-   "cat": "商业史",
-   "date": "1956",
-   "title": "一个铁箱子改变世界",
-   "q": "1956 年，人工装一吨散货上船约要 5.83 美元。改用集装箱后是多少？",
-   "opts": [
-    "约 3 美元",
-    "约 1 美元",
-    "约 0.16 美元"
-   ],
-   "a": 2,
-   "story": "卡车公司老板麦克莱恩把 58 个铁箱子装上改装的油轮“理想 X 号”，从纽瓦克开到休斯敦。每吨装货成本从 5.83 美元降到约 16 美分。码头工会的负责人被问到怎么看这艘船，回答是恨不得把它弄沉。",
-   "why": "他没有发明更快的船，只是重新设计了交接环节。最大的成本，往往藏在两个环节之间。",
-   "tell": "集装箱让每吨装货成本从五块八降到一毛六。",
-   "en": "A simple metal box made world trade cheap.",
+   "id": "a16z-2027",
+   "kind": "研究",
+   "date": "2026-12-16",
+   "title": "a16z 的 2027 趋势清单：稳定币不见了，全押 AI 智能体",
+   "sum": "25 篇短文几乎都在讲智能体如何协作、互相雇用和付款。去年排第一的稳定币，今年一次都没提。这家基金的加密部门十月刚改名为 a16z Frontier，把范围扩大到 AI 和机器人。",
+   "why": "风投的注意力已经转向。值得留意的是其中一个判断：单个强智能体常常胜过一群弱的，团队搭 AI 流程时不必追求复杂。",
+   "doubt": "投资机构的趋势清单，通常也是它持仓的宣传。上面那项打分研究说明，这类预测的命中率并不高。",
    "src": [
     [
-     "澳大利亚国家海事博物馆",
-     "https://www.anmm.gov.au/2017/11/01/container"
+     "BigGo Finance",
+     "https://finance.biggo.com/news/26919a7d-cc89-4293-90b8-391a2b06b770"
+    ]
+   ]
+  },
+  {
+   "id": "vitalik-hold",
+   "kind": "推文",
+   "date": "2026-12-13",
+   "title": "以太坊要是被 AI 攻破，我的身家会少九成，但我不卖",
+   "sum": "他重申自己大部分身家在 ETH 上，并认为以太坊能扛过 AI 带来的网络攻击。此前他在 12 月 4 日说过，钱包一侧升级到抗量子签名并不复杂，主要工作在各家钱包。",
+   "why": "创始人用自己的仓位表态，稳的是信心。真正该盯的是升级进度：钱包和交易所什么时候换签名方式。",
+   "doubt": "他是最大的利益相关者之一，表态不等于技术保证，也不构成买卖依据。",
+   "src": [
+    [
+     "Crypto Briefing",
+     "https://cryptobriefing.com/vitalik-buterin-wont-sell-eth-ai-cyberattacks/"
     ],
     [
-     "维基百科",
-     "https://en.wikipedia.org/wiki/Malcom_McLean"
+     "12 月 4 日那条的解读",
+     "https://digialps.com/post-quantum-ethereum-vitalik-upgrade-explained/"
     ]
-   ]
+   ],
+   "who": "Vitalik Buterin",
+   "role": "以太坊联合创始人"
   },
   {
-   "id": "truce",
-   "cat": "历史",
-   "date": "1914",
-   "title": "一百多年前的圣诞节，敌人握了手",
-   "q": "1914 年圣诞节，西线的英德士兵自发停火，唱歌、交换礼物。那场著名的足球赛是真的吗？",
-   "opts": [
-    "确有正式比赛，德国 3 比 2 赢",
-    "停火是真的，但正式比赛缺乏可靠证据",
-    "整件事都是编的"
-   ],
-   "a": 1,
-   "story": "停火有大量书信、日记和照片为证，没有人下命令，是士兵自己走出战壕的。至于足球，可靠的记录很少，研究者找到的多半是有人踢了几脚球，而不是一场正式比赛。",
-   "why": "感人的故事会越传越完整。“大体是真的，细节被美化”，是读历史和看新闻都要留意的情况。",
-   "tell": "1914 年圣诞停火是真的，但那场足球赛多半没有传说中那么正式。",
-   "en": "The truce was real, but the football match is doubtful.",
+   "id": "cz-dca",
+   "kind": "推文",
+   "date": "2026-12-07",
+   "title": "过去一个月几乎每天定投比特币，没卖过，不加杠杆",
+   "sum": "他说买入由脚本自动执行，只买现货，现在手里的稳定币已经用完，结果如何走着看。那 30 天里比特币跌了约 37%。",
+   "why": "可以拿来讲纪律：规则先定好、自动执行、不加杠杆。这比讲他买了什么更有价值。",
+   "doubt": "全部是他自己说的，没有公布金额、价格和钱包，无法核实。他能承受的亏损和普通用户完全不同，不能当成跟买的理由。",
    "src": [
     [
-     "牛津大学出版社博客",
-     "https://blog.oup.com/2014/12/first-world-war-christmas-truce/"
+     "CryptoNews（引 BSCN）",
+     "https://cryptonews.net/news/bitcoin/33864018/"
+    ]
+   ],
+   "who": "CZ 赵长鹏",
+   "role": "币安创始人"
+  },
+  {
+   "id": "ai-ecc",
+   "kind": "重磅",
+   "date": "2026-12-05",
+   "title": "AI 发现了现有加密算法的弱点，比特币几天跌去四分之一以上",
+   "sum": "12 月 2 日，美国三家政府机构说，AI 公司的发现影响到部分正在使用的加密技术，但不构成眼前的大范围威胁。5 日，Anthropic 和 OpenAI 确认，两家未发布的模型各自找到了弱点。《纽约时报》称涉及椭圆曲线加密。比特币从约 5.9 万美元一度跌到约 4.3 万美元。",
+   "why": "这是全行业今年最重要的一件事：各条链和钱包都要换成抗量子签名。用户最常问的会是“比特币会不会被破解”，团队应该有一份准确、不夸大的标准回答。",
+   "doubt": "官方没有点名哪种算法，也没有说比特币已被破解。说明：Anthropic 是当事方，也是开发 Claude 的公司，请直接看原始报道。",
+   "src": [
+    [
+     "The Block",
+     "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
     ],
     [
-     "体育画报",
-     "https://www.si.com/soccer/2018/12/25/christmas-truce-did-british-german-soldiers-really-play-football-no-mans-land"
-    ]
-   ]
-  },
-  {
-   "id": "wood",
-   "cat": "科技前沿",
-   "date": "2026-12-23",
-   "title": "透明的木头",
-   "q": "瑞典科学家把轻木变成透明、能弯曲的新材料。按重量算，它的强度接近什么？",
-   "opts": [
-    "纸板",
-    "普通塑料",
-    "铝"
-   ],
-   "a": 2,
-   "story": "瑞典林雪平大学的研究者用化学方法处理轻木，做出一层又透明又柔韧的纤维素薄膜。按重量算，它的强度接近铝，也超过尼龙等常见塑料。能不能便宜地大量生产，还要看后续研究。",
-   "why": "老材料换个处理方法，可能变成新东西。看到实验室成果，记得多问一句：量产了吗？",
-   "tell": "科学家把木头做成了透明的，按重量算差不多和铝一样结实。",
-   "en": "Scientists made wood that is clear and strong.",
-   "src": [
-    [
-     "ScienceDaily",
-     "https://www.sciencedaily.com/releases/2026/12/261219011211.htm"
-    ]
-   ]
-  },
-  {
-   "id": "argentina",
-   "cat": "人文地理",
-   "date": "1913",
-   "title": "阿根廷曾经比法国还富",
-   "q": "1913 年，阿根廷的人均收入跟法国、德国相比怎样？",
-   "opts": [
-    "更高",
-    "差不多只有一半",
-    "低得多"
-   ],
-   "a": 0,
-   "story": "当时按人均收入，阿根廷排在世界前十，高于法国和德国，靠的是向世界出口粮食和牛肉。之后一百年，它与富国的差距越拉越大。原因至今有争论，常见解释包括出口市场变化、制度不稳和长期财政赤字。",
-   "why": "起点高不保证结局好。布宜诺斯艾利斯那些气派的老建筑，就是那个年代留下来的。",
-   "tell": "一百多年前，阿根廷人比法国人和德国人还有钱。",
-   "en": "A century ago, Argentina was richer than France.",
-   "src": [
-    [
-     "世界经济论坛",
-     "https://www.weforum.org/stories/2014/12/lessons-from-argentina-on-economic-decline/"
+     "卡巴斯基时间线",
+     "https://www.kaspersky.com/blog/ai-cryptanalysis-p256-2026/58863/"
     ],
     [
-     "Springer 论文",
-     "https://link.springer.com/article/10.1007/s40503-017-0055-4"
-    ]
-   ]
-  },
-  {
-   "id": "mercury",
-   "cat": "科技前沿",
-   "date": "2026-12-09",
-   "title": "飞了八年，终于到了水星",
-   "q": "探测器“贝皮科伦坡号”到水星后，做了件什么事？",
-   "opts": [
-    "放出两个独立的探测器入轨",
-    "带着岩石返回地球",
-    "撞向水星表面"
-   ],
-   "a": 0,
-   "story": "水星离太阳太近，引力会让飞船越飞越快，要进入轨道，反而得不断减速，所以路上花了八年。抵达后，它成功把两个独立的探测器送入环绕水星的轨道。",
-   "why": "有些目标不是冲得越快越好，难的是到了之后停得下来。",
-   "tell": "有艘飞船飞了八年才到水星，难的不是快，是刹车。",
-   "en": "It took eight years to reach Mercury.",
-   "src": [
-    [
-     "欧洲航天局",
-     "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
-    ]
-   ]
-  },
-  {
-   "id": "emu",
-   "cat": "历史",
-   "date": "1932",
-   "title": "军队和鸟打仗，输了",
-   "q": "1932 年，澳大利亚派士兵带机枪对付两万只鸸鹋。结果？",
-   "opts": [
-    "一周内全部消灭",
-    "鸸鹋被赶进动物园",
-    "行动失败，鸟赢了"
-   ],
-   "a": 2,
-   "story": "约两万只鸸鹋闯进农田，政府派出三名军人，带着两挺机枪和一万发子弹。没想到鸟群一开枪就散开，机枪还卡壳，把枪架在卡车上又颠得打不准。行动以失败收场，被戏称为“鸸鹋战争”。",
-   "why": "工具再强，用错对象也没用。分散、灵活的对手，不能用集中火力去打。",
-   "tell": "澳大利亚军队用机枪打鸸鹋，结果输给了鸟。",
-   "en": "Australia fought emus with machine guns, and lost.",
-   "src": [
-    [
-     "国家地理",
-     "https://www.nationalgeographic.com/history/article/australian-emu-war-history"
-    ],
-    [
-     "Popular Science",
-     "https://www.popsci.com/environment/emu-wars-australia/"
-    ]
-   ]
-  },
-  {
-   "id": "bacteria",
-   "cat": "科技前沿",
-   "date": "2026-12-21",
-   "title": "会自己长大的电脑",
-   "q": "科学家做出一种“活电脑”，它越用越强，因为它的部件是什么？",
-   "opts": [
-    "会变形的金属",
-    "快速繁殖的细菌",
-    "光纤"
-   ],
-   "a": 1,
-   "story": "加拿大麦吉尔大学牵头的团队，把一道数学题做成微小通道组成的迷宫，每条路代表一种可能的答案，再让细菌游进去。细菌边游边繁殖，同时探的路就越来越多，消耗的资源却比传统电脑少得多。它适合特定类型的难题，不会取代你的手机。",
-   "why": "遇到路太多的问题，与其一条条试，不如让很多便宜的小尝试同时进行。",
-   "tell": "有科学家用细菌做电脑，细菌越长越多，算力就越强。",
-   "en": "This computer grows, because it is alive.",
-   "src": [
-    [
-     "ScienceDaily",
-     "https://www.sciencedaily.com/releases/2026/12/261218221246.htm"
+     "CryptoSlate",
+     "https://cryptoslate.com/openai-and-anthropic-report-cryptographic-weaknesses-did-the-nsa-know-first/"
     ]
    ]
   }
