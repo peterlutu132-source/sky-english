@@ -25,7 +25,7 @@ open('../site/index.html','w').write(s)
 import shutil;
 for n in ('news','books','cases','masters','explore','stories'):json.load(open(n+'.json'));shutil.copy(n+'.json',f'../site/{n}.json')
 json.dump({"name":"SKY Power","short_name":"SKY Power","start_url":"./","display":"standalone","background_color":"#ffc91a","theme_color":"#ffc91a","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(180,512)]},open('../site/manifest.json','w'),ensure_ascii=False)
-open('../site/sw.js','w').write('''const C="sky-v8";
+open('../site/sw.js','w').write('''const C="sky-v9";
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","manifest.json","icon-180.png"])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("message",e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const i of e.data){const u="a/"+i+".mp3";if(!await c.match(u))try{await c.add(u)}catch(x){}}})()));

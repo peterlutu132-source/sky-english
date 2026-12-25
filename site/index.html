@@ -141,6 +141,8 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 .M text{font:500 12.5px "Be Vietnam Pro","PingFang SC","Noto Sans SC",sans-serif;fill:var(--ink)}.M .halo{paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round}.M .w{fill:#4d6d75}.M .on{fill:#fff;font-weight:600}
 @media(max-width:400px){.tabs svg.i{width:44px}}
 
+#xCats{flex-wrap:nowrap;gap:6px}#xCats button{flex:1 1 auto;padding-inline:0;min-width:0}#xFields{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:8px!important;margin-inline:-16px;padding-inline:16px}#xFields::-webkit-scrollbar{display:none}#xFields button{flex:none;background:none;padding:0 4px;margin-right:12px;border-radius:0;font-weight:500;color:var(--onsun)}#xFields button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--ink)}
+
 /* 资讯 */
 #newsTop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-inline:4px}#newsTop h2{font-size:28px;font-weight:800}#newsTop select{background-color:rgba(255,255,255,.75)}#nMeta{color:var(--onsun);padding-inline:4px;margin-top:2px}
 .key{background:var(--ink);color:#fff;border-radius:var(--r);padding:20px}.key b{color:var(--sun)}.key ul{margin:8px 0 0;padding-left:18px}.key li{margin-block:8px;font-weight:600;line-height:1.5}.key li::marker{color:var(--sun)}
@@ -253,7 +255,7 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 <div class="row sb hd"><h2 class="xt">探索</h2></div>
 <div class="seg" id="xSeg" role="tablist"><button role="tab" data-k="card">前沿</button><button role="tab" data-k="battles">战例</button><button role="tab" data-k="lives">人物</button></div>
 <div id="xBody"></div>
-<div id="xFeed"><div class="chips" id="xCats"></div><div id="xList"></div></div>
+<div id="xFeed"><div class="chips" id="xCats"></div><div class="chips" id="xFields"></div><div id="xList"></div></div>
 <p class="foot">内容依据公开史料和报道编写，有争议处会注明。点开来源可以核对。</p>
 </section>
 
@@ -291,7 +293,7 @@ const dic=SR&&!wx?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="80c5876055";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="fdec14a781";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -970,14 +972,15 @@ function storyOne(x){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","s
 for(const b of $("xSeg").children)b.onclick=()=>{hush();xk=b.dataset.k;sOpen=null;expV()};
 
 /* 探索·前沿：重磅、研究、推文，直接读 */
-let X=null,xCat="全部";const xOpen=new Set();
+let X=null,xCat="全部",xF="全部领域";const xOpen=new Set();
 async function xLoad(){const J=await getJ("explore");if(J)X=J.items||[];return X}
 const md=d=>{const[,m,x]=d.split("-");return+m+" 月 "+ +x+" 日"};
 async function expMini(){if(await xLoad()&&X.length)$("expMini").textContent="最新："+X[0].title}
 async function expV(){for(const b of $("xSeg").children)b.setAttribute("aria-selected",b.dataset.k===xk);const cd=xk==="card";$("xFeed").hidden=!cd;$("xBody").hidden=cd;if(!cd)return storyV();if(!await xLoad()){$("xList").replaceChildren(mk("p","sub","没加载出来，检查网络后再点一次“探索”"));return}xDraw()}
-function xDraw(){$("xCats").replaceChildren(...["全部","重磅","研究","推文","收藏"].map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xCat);b.onclick=()=>{xCat=k;xDraw()};return b}));
-  const L=X.filter(x=>xCat==="全部"||(xCat==="收藏"?P.exp[x.id]?.fav:x.kind===xCat));$("xList").replaceChildren(...(L.length?L.map(xItem):[mk("p","sub",xCat==="收藏"?"还没有收藏。展开一条，点“收藏”就会留在这里。":"这一类暂时没有内容。")]))}
-function xItem(x){const e=mk("article","fx"),t=mk("div","mt"),m=mk("div"),b=mk("button","fxm"),on=xOpen.has(x.id);t.append(mk("b","",x.kind==="推文"?"推文，转述":x.kind),mk("span","",md(x.date)));e.append(t);
+function xDraw(){$("xCats").replaceChildren(...["全部","推文","重磅","研究","项目","收藏"].map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xCat);b.onclick=()=>{xCat=k;xDraw()};return b}));
+  const O=["AI","具身智能","医疗","能源","通信","科学","加密"].filter(f=>X.some(x=>x.field===f));$("xFields").replaceChildren(...["全部领域",...O].map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xF);b.onclick=()=>{xF=k;xDraw()};return b}));
+  const L=X.filter(x=>(xF==="全部领域"||x.field===xF)&&(xCat==="全部"||(xCat==="收藏"?P.exp[x.id]?.fav:x.kind===xCat)));$("xList").replaceChildren(...(L.length?L.map(xItem):[mk("p","sub",xCat==="收藏"?"还没有收藏。展开一条，点“收藏”就会留在这里。":"这一类暂时没有内容。")]))}
+function xItem(x){const e=mk("article","fx"),t=mk("div","mt"),m=mk("div"),b=mk("button","fxm"),on=xOpen.has(x.id);const hd=mk("span");hd.append(mk("b","",x.field||""),mk("span","","　"+(x.kind==="推文"?"推文转述":x.kind)));t.append(hd,mk("span","",md(x.date)));e.append(t);
   if(x.who){const w=mk("p","wh");w.append(mk("b","",x.who),mk("span","",x.role));e.append(w)}
   e.append(mk("h3","",x.title),mk("p","",x.sum));m.append(...bit("为什么重要",x.why),...bit("要留心",x.doubt),srcs(x.src));m.hidden=!on;
   const f=mk("button","",P.exp[x.id]?.fav?"已收藏":"收藏");f.setAttribute("aria-pressed",!!P.exp[x.id]?.fav);f.onclick=()=>{const v=P.exp[x.id]?.fav?0:1;P.exp[x.id]={...P.exp[x.id],fav:v,d:day(),t:Date.now()};save();f.textContent=v?"已收藏":"收藏";f.setAttribute("aria-pressed",!!v)};m.append(f);

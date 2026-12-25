@@ -14,7 +14,8 @@
      "CoinDesk",
      "https://coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
     ]
-   ]
+   ],
+   "field": "加密"
   },
   {
    "id": "altman-agency",
@@ -35,7 +36,8 @@
     ]
    ],
    "who": "Sam Altman",
-   "role": "OpenAI CEO"
+   "role": "OpenAI CEO",
+   "field": "AI"
   },
   {
    "id": "karpathy-x",
@@ -52,7 +54,8 @@
     ]
    ],
    "who": "Andrej Karpathy",
-   "role": "AI 研究者，现在 Anthropic"
+   "role": "AI 研究者，现在 Anthropic",
+   "field": "AI"
   },
   {
    "id": "four-pillars",
@@ -66,6 +69,117 @@
     [
      "TechFlow",
      "https://www.techflowpost.com/en-US/article/36367/four-pillars-four-pillars-12-2026"
+    ]
+   ],
+   "field": "加密"
+  },
+  {
+   "id": "neuralink-pivotal",
+   "kind": "重磅",
+   "field": "医疗",
+   "date": "2026-12-23",
+   "title": "脑机接口进入决定性试验：渐冻症患者完成首例植入",
+   "sum": "Neuralink 在迈阿密大学完成关键性临床试验的第一例手术。试验最多纳入 20 名渐冻症患者，看植入是否安全，以及能不能靠意念操作设备，主要结果在术后 90 天评估。",
+   "why": "关键性试验是上市前的最后一道大考。过了这一关，脑机接口就从演示变成可以申请上市的医疗器械。",
+   "doubt": "目前只有第一例手术的消息，没有疗效数据，主要信息来自公司自己。",
+   "src": [
+    [
+     "The Intelligent",
+     "https://theintelligent.us/health/2026/neuralink-advances-brain-interface-trial-first-implant-als-patients"
+    ],
+    [
+     "Basenor",
+     "https://www.basenor.com/blogs/news/neuralink-implants-first-patient-in-link-pivotal-als-trial"
+    ]
+   ]
+  },
+  {
+   "id": "p-last30",
+   "kind": "项目",
+   "field": "AI",
+   "date": "2026-12-23",
+   "title": "last30days：一句话查清某个话题最近 30 天大家在聊什么",
+   "sum": "一个给 AI 助手用的 skill。输入话题，它会去 Reddit、X、YouTube、TikTok、Hacker News 等约 25 个来源搜索，按真实互动量排序，再写成一份带出处的简报。GitHub 约 8.7 万星，MIT 许可。",
+   "why": "适合开播前找选题、摸竞品口碑、看某个币或话题的热度。Reddit 等几个来源不用密钥就能用。",
+   "doubt": "X、TikTok 等来源要另配密钥，部分收费。热度高不等于真实，结论要自己核对。",
+   "src": [
+    [
+     "GitHub",
+     "https://github.com/mvanhorn/last30days-skill"
+    ]
+   ]
+  },
+  {
+   "id": "p-hook",
+   "kind": "项目",
+   "field": "AI",
+   "date": "2026-12-23",
+   "title": "viral-hook-launch：给一个网址，生成 7 秒快剪短片",
+   "sum": "标志固定在画面正中，周围 30 个场景快速切换，就是最近常见的那种发布短片。把网址交给 AI 助手，它会自动剪出来。",
+   "why": "可以拿来做活动预热或直播间开场的素材，成本几乎只有时间。",
+   "doubt": "12 月 23 日才建的新项目，星数只有一百多，稳定性没有经过验证。先用不重要的素材试。",
+   "src": [
+    [
+     "Agent Skills 目录",
+     "https://agent-skills.md/skills/new"
+    ]
+   ]
+  },
+  {
+   "id": "musk-blindsight",
+   "kind": "推文",
+   "field": "医疗",
+   "date": "2026-12-22",
+   "title": "让盲人重见光明的植入体已经准备好，只等监管批准",
+   "sum": "他说 Blindsight 可以做第一例人体植入了，在猴子身上已经用了五年。原理是用摄像头取景，把信号无线传给大脑里的植入体，绕过受损的眼睛和视神经。",
+   "why": "如果成立，机器第一次能直接“写入”视觉，而不只是读取大脑信号。这会打开一整类感官修复的医疗市场。",
+   "doubt": "没有公布人体数据。监管给的“突破性器械”资格只是加快审查，不代表有效。他自己也说过，初期只能看到很粗的画面。",
+   "src": [
+    [
+     "Benzinga",
+     "https://www.benzinga.com/markets/tech/26/12/64397270/elon-musk-says-neuralinks-blindsight-for-restoring-vision-is-ready-for-the-first-human-implant-after-5-years-of-testing-in-monkeys-awaits-fda-approval"
+    ]
+   ],
+   "who": "Elon Musk",
+   "role": "Neuralink 创始人"
+  },
+  {
+   "id": "humanoid-2026",
+   "kind": "研究",
+   "field": "具身智能",
+   "date": "2026-12-22",
+   "title": "人形机器人 2026 年盘点：上了产线，也进了家门",
+   "sum": "行业媒体回顾全年：特斯拉十月在弗里蒙特开始生产 Optimus，但第三代迟迟没有亮相，对外交付目标是 2027 年底。1X 展示了 NEO 后空翻。进入家庭的机器人，多数还只是测试版。",
+   "why": "硬件和动作进步很快，真正的瓶颈是可靠性和交付。看这个行业，先看交付了多少台，再看视频。",
+   "doubt": "是媒体盘点，不是统计报告。各公司的产量和交付时间，经常推迟。",
+   "src": [
+    [
+     "Humanoids Daily",
+     "https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review"
+    ]
+   ]
+  },
+  {
+   "id": "ast-jv",
+   "kind": "重磅",
+   "field": "通信",
+   "date": "2026-12-21",
+   "title": "美国三大运营商联手选定卫星伙伴，对抗星链手机服务",
+   "sum": "AT&T、T-Mobile、Verizon 的合资公司原则上选定 AST SpaceMobile，让普通手机在没有基站的地方直连卫星，预计 2027 年商用。几天后，日本软银则签下了星链的下一代手机服务。",
+   "why": "手机直连卫星从“应急发短信”走向日常上网，运营商分成两个阵营。偏远地区一旦联网，出海业务的可触达人群会变大。",
+   "doubt": "只是原则性协议，正式合同还在谈，进度取决于卫星发射和审批。",
+   "src": [
+    [
+     "Yahoo Tech",
+     "https://tech.yahoo.com/transportation/articles/wireless-carriers-joint-venture-picks-175941810.html"
+    ],
+    [
+     "Drive Tesla",
+     "https://driveteslacanada.ca/news/att-t-mobile-verizon-jv-ast-spacemobile/"
+    ],
+    [
+     "Tesla North：软银",
+     "https://teslanorth.com/2026/12/24/starlink-next-gen-mobile-softbank-japan"
     ]
    ]
   },
@@ -88,7 +202,28 @@
     ]
    ],
    "who": "Brian Armstrong",
-   "role": "Coinbase CEO"
+   "role": "Coinbase CEO",
+   "field": "加密"
+  },
+  {
+   "id": "p-anarlog",
+   "kind": "项目",
+   "field": "AI",
+   "date": "2026-12-20",
+   "title": "Anarlog：不进会议室的会议记录工具",
+   "sum": "它直接录电脑里的声音，不会有机器人加入会议。尽量在本机转成文字，笔记存在自己电脑上，可以导出。约 1.1 万星。",
+   "why": "跨国会议多、内容敏感的团队可以试试：记录留在自己手里，不用交给第三方平台。",
+   "doubt": "录音前要征得参会人同意，很多地方有法律要求。可选的云端处理在美国。以上来自第三方评测，装之前看一眼官方说明。",
+   "src": [
+    [
+     "GitHub",
+     "https://github.com/fastrepl/anarlog"
+    ],
+    [
+     "评测",
+     "https://www.museaicodes.com/guides/trending-github-repos-december-2026"
+    ]
+   ]
   },
   {
    "id": "anthropic-block",
@@ -103,7 +238,8 @@
      "OfficeChai",
      "https://officechai.com/ai/nous-researchs-teknium-tells-andrej-karpathy-that-working-at-anthropic-is-beyond-hypocritical-to-what-he-stood-for-in-the-past"
     ]
-   ]
+   ],
+   "field": "AI"
   },
   {
    "id": "stock-perps",
@@ -122,7 +258,8 @@
      "CryptoNews",
      "https://cryptonews.net/news/market/33906386/"
     ]
-   ]
+   ],
+   "field": "加密"
   },
   {
    "id": "agent-arena",
@@ -137,7 +274,8 @@
      "arXiv 2612.27331",
      "https://arxiv.org/abs/2612.27331"
     ]
-   ]
+   ],
+   "field": "AI"
   },
   {
    "id": "science-math",
@@ -152,7 +290,8 @@
      "Science",
      "https://www.science.org/content/article/breakthrough-2026"
     ]
-   ]
+   ],
+   "field": "科学"
   },
   {
    "id": "nuclear-clock",
@@ -166,6 +305,41 @@
     [
      "中国日报",
      "https://global.chinadaily.com.cn/a/202612/18/WS6b24a383e4b03ebf851a3183.html"
+    ]
+   ],
+   "field": "科学"
+  },
+  {
+   "id": "topol-vaccine",
+   "kind": "推文",
+   "field": "医疗",
+   "date": "2026-12-17",
+   "title": "为每个病人定制的癌症疫苗，又多了一种适用的癌",
+   "sum": "他说个性化疫苗在黑色素瘤的关键试验中已经成功，在脑瘤、肾癌、胰腺癌等难治癌种上也有积极信号。随后又补上膀胱癌：默沙东和 Moderna 公布了初步有效的结果。",
+   "why": "思路变了：先读出每个人肿瘤的特征，再做只给他用的疫苗。医疗从“一药治多人”走向“一人一药”。",
+   "doubt": "黑色素瘤之外多数还是早期结果，不等于已经能用。这是科研动态，不是治疗建议。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/EricTopol/status/2133550516332564611"
+    ]
+   ],
+   "who": "Eric Topol",
+   "role": "心脏病学家，Scripps 研究所"
+  },
+  {
+   "id": "p-popost",
+   "kind": "项目",
+   "field": "AI",
+   "date": "2026-12-17",
+   "title": "Popost：把一条爆款短视频拆成模板，换成你的内容",
+   "sum": "贴上 TikTok、YouTube、Instagram 或抖音链接，它会分析结构，再生成一个可编辑的版本，画面和文案都能改。可以装进 Claude Code、Codex 这类工具。",
+   "why": "对短视频团队很实用：学的是节奏和结构，再换成自己的选题，比从零开始快。",
+   "doubt": "自己用和公司内部用可以，对外做成服务要授权。照搬别人的画面有侵权和被平台限流的风险。",
+   "src": [
+    [
+     "GitHub",
+     "https://github.com/PopostAI/popost"
     ]
    ]
   },
@@ -182,45 +356,52 @@
      "BigGo Finance",
      "https://finance.biggo.com/news/26919a7d-cc89-4293-90b8-391a2b06b770"
     ]
-   ]
+   ],
+   "field": "AI"
   },
   {
-   "id": "vitalik-hold",
+   "id": "musk-china-solar",
    "kind": "推文",
-   "date": "2026-12-13",
-   "title": "以太坊要是被 AI 攻破，我的身家会少九成，但我不卖",
-   "sum": "他重申自己大部分身家在 ETH 上，并认为以太坊能扛过 AI 带来的网络攻击。此前他在 12 月 4 日说过，钱包一侧升级到抗量子签名并不复杂，主要工作在各家钱包。",
-   "why": "创始人用自己的仓位表态，稳的是信心。真正该盯的是升级进度：钱包和交易所什么时候换签名方式。",
-   "doubt": "他是最大的利益相关者之一，表态不等于技术保证，也不构成买卖依据。",
+   "field": "能源",
+   "date": "2026-12-15",
+   "title": "很多人以为中国新增电力靠煤，其实绝大部分是太阳能",
+   "sum": "他回应了一张能源智库 Ember 的图：截至 10 月的一年里，中国新增发电量最多的是太阳能，其次是风电，煤电反而下降。截至 7 月底，中国太阳能装机约 1286 吉瓦，刚超过煤电的 1285 吉瓦。",
+   "why": "算力的尽头是电力。谁的电便宜又增长快，谁就更容易建数据中心，这会影响下一轮 AI 产业落在哪里。",
+   "doubt": "装机超过不等于发电超过，太阳能只在白天发电。马斯克的公司本身就卖光伏和储能。",
    "src": [
     [
-     "Crypto Briefing",
-     "https://cryptobriefing.com/vitalik-buterin-wont-sell-eth-ai-cyberattacks/"
+     "中新社英文网",
+     "https://www.ecns.cn/cns-wire/2026-12-16/detail-ihfnzsym3212363.shtml"
     ],
     [
-     "12 月 4 日那条的解读",
-     "https://digialps.com/post-quantum-ethereum-vitalik-upgrade-explained/"
+     "IBTimes",
+     "https://www.ibtimes.co.uk/china-solar-capacity-overtakes-coal-1839136"
     ]
    ],
-   "who": "Vitalik Buterin",
-   "role": "以太坊联合创始人"
+   "who": "Elon Musk",
+   "role": "特斯拉 CEO"
   },
   {
-   "id": "cz-dca",
+   "id": "feifei-atlas",
    "kind": "推文",
-   "date": "2026-12-07",
-   "title": "过去一个月几乎每天定投比特币，没卖过，不加杠杆",
-   "sum": "他说买入由脚本自动执行，只买现货，现在手里的稳定币已经用完，结果如何走着看。那 30 天里比特币跌了约 37%。",
-   "why": "可以拿来讲纪律：规则先定好、自动执行、不加杠杆。这比讲他买了什么更有价值。",
-   "doubt": "全部是他自己说的，没有公布金额、价格和钱包，无法核实。他能承受的亏损和普通用户完全不同，不能当成跟买的理由。",
+   "field": "具身智能",
+   "date": "2026-12-08",
+   "title": "能生成和重建三维世界的模型 Atlas，明年初开源",
+   "sum": "她公布了 Atlas 的完整技术报告，并宣布 2027 年初开放模型权重，谁都能用。它能从图片或文字生成新视角，拼出一个三维场景。她的公司 World Labs 现在属于 AMD。",
+   "why": "机器人要干活，先得理解空间。这类世界模型可以当机器人的训练场，也会让游戏、影视、看房的三维内容变得便宜。",
+   "doubt": "开源还没有发生，也没公布许可条款，能不能商用未知。它生成的是场景画面，不是能随意走动的游戏世界。",
    "src": [
     [
-     "CryptoNews（引 BSCN）",
-     "https://cryptonews.net/news/bitcoin/33864018/"
+     "原帖",
+     "https://x.com/drfeifei/status/2130364010222797031"
+    ],
+    [
+     "Crypto Briefing",
+     "https://cryptobriefing.com/world-labs-atlas-technical-report-open-source/"
     ]
    ],
-   "who": "CZ 赵长鹏",
-   "role": "币安创始人"
+   "who": "李飞飞",
+   "role": "World Labs 创始人，AMD 首席科学家"
   },
   {
    "id": "ai-ecc",
@@ -243,7 +424,92 @@
      "CryptoSlate",
      "https://cryptoslate.com/openai-and-anthropic-report-cryptographic-weaknesses-did-the-nsa-know-first/"
     ]
-   ]
+   ],
+   "field": "加密"
+  },
+  {
+   "id": "peltan-texas",
+   "kind": "推文",
+   "field": "能源",
+   "date": "2026-12-02",
+   "title": "太阳能加电池，修好了得州的电网",
+   "sum": "他引用行业协会的数据：2021 年以来，得州太阳能发电增长 421%，储能容量增长到 26 倍，今年夏天平均批发电价降了 42%。",
+   "why": "电池解决了太阳能“晚上没电”的老问题。储能一便宜，新能源就从补充变成了主力。",
+   "doubt": "数据来自太阳能行业协会，有立场。电价下降还有天然气价格、天气等原因，不能全算在新能源头上。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/JessePeltan/status/2128176430819197170"
+    ]
+   ],
+   "who": "Jesse Peltan",
+   "role": "能源创业者"
+  },
+  {
+   "id": "fan-groot",
+   "kind": "推文",
+   "field": "具身智能",
+   "date": "2026-11-19",
+   "title": "不剪辑、不加速：机器人用灵巧手独立完成实验",
+   "sum": "他发布 GR00T 2 实时操控灵巧手的视频，并承诺以后都放原速视频，不再标“4 倍速”“8 倍速”。模型此前已经开源，连同训练数据和仿真工具一起放出，可以直接在机器人本机上运行。",
+   "why": "英伟达想当机器人行业的“安卓”：底座免费，靠芯片赚钱。小团队做专用机器人的门槛会明显降低。",
+   "doubt": "演示是公司自己挑选的。能完成一次，不等于能稳定干一整天。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/DrJimFan/status/2123470587259732200"
+    ],
+    [
+     "GR00T 2 发布帖",
+     "https://x.com/DrJimFan/status/2120186651741655428"
+    ]
+   ],
+   "who": "Jim Fan",
+   "role": "英伟达机器人研究负责人"
+  },
+  {
+   "id": "musk-d2c",
+   "kind": "推文",
+   "field": "通信",
+   "date": "2026-10-07",
+   "title": "下一代手机直连卫星，带宽是现在的一百多倍",
+   "sum": "美国通信委员会批准 1.5 万颗新卫星后，他说第二代星链手机卫星的带宽会超过现有系统 100 倍。官方目标是单用户最高 150 Mbps。",
+   "why": "如果做到，手机在没有基站的地方也能看视频。通信行业的竞争，会从地面铺站转到天上发星。",
+   "doubt": "他在 11 月的公开活动上改口说是 40 倍，两个数字差很多。首批发射要等到 2027 年。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/elonmusk/status/2107853835528274320"
+    ],
+    [
+     "TIKR：改口为 40 倍",
+     "https://www.tikr.com/blog/musk-says-att-and-verizon-may-lose-some-revenue-as-starlinks-phone-service-gets-40x-the-bandwidth"
+    ]
+   ],
+   "who": "Elon Musk",
+   "role": "SpaceX CEO"
+  },
+  {
+   "id": "adcock-homes",
+   "kind": "推文",
+   "field": "具身智能",
+   "date": "2026-09-17",
+   "title": "租了 30 套陌生房子，让机器人进门就干活",
+   "sum": "Figure 让人形机器人进入 30 套从没见过的出租屋，收玩具、叠毛巾、铺床，事先没有针对这些房子训练，并公开了四小时录像。他说，难点一直是到了陌生环境还能不能干活。",
+   "why": "以前的机器人换个房间就不会了。能适应陌生环境，才谈得上卖进家庭。",
+   "doubt": "只测了三种家务。有媒体指出，它离真正能独立料理家务的产品还有距离。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/adcock_brett/status/2100657393923445017"
+    ],
+    [
+     "TAO Media",
+     "https://www.tao.media/figure-tests-helix-2-5-humanoid-model-across-30-unseen-homes/"
+    ]
+   ],
+   "who": "Brett Adcock",
+   "role": "Figure CEO"
   }
  ]
 }
