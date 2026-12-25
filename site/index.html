@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SKY终身学习</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffcf1a" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#3a2f08" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SKY终身学习">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16130b);--ink:light-dark(#1b1708,#f6efd9);--sub:light-dark(#625a40,#b9ae8c);--sun:light-dark(#ffcf1a,#3a2f08);--line:light-dark(#e4dcc0,#3b3420);--red:light-dark(#c81e14,#ff7a66);--btn:light-dark(#c81e14,#d2382a);--soft:light-dark(#fff6d2,#221d10);--ok:light-dark(#14713d,#6fd397)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:8px;background:transparent;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 12px;border:1.5px solid var(--sub);border-radius:8px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sub{color:var(--sub);font-size:14px}[hidden]{display:none!important}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--sun);padding-block:18px 0}
+.top h1{font-size:clamp(26px,4vw,36px);font-weight:800;line-height:1.05;margin:0}
+.top .row{justify-content:space-between}
+.stat b{font-size:22px;font-weight:800}
+.tabs{display:flex;gap:4px;margin-top:14px}
+.tabs button{border:0;border-radius:8px 8px 0 0;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.rail{display:flex;gap:8px;overflow-x:auto;padding-block:14px;scrollbar-width:thin}
+.groups{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:12px}
+.groups button{border:0;border-radius:0;padding:8px 2px;border-bottom:3px solid transparent;color:var(--sub);font-weight:600}
+.groups button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:var(--red)}
+.rail button{flex:none;font-size:15px}
+</style>
+<header class="top"><div class="w">
+<div class="row"><h1>SKY终身学习</h1><div class="stat">今天 <b id="sToday">0</b> 次　连续 <b id="sStreak">0</b> 天</div></div>
+<div class="tabs" role="tablist"><button role="tab" id="t-talk" aria-selected="true">对话跟读</button><button role="tab" id="t-words" aria-selected="false">词汇</button><button role="tab" id="t-free" aria-selected="false">自由对练</button></div>
+</div></header>
+<nav class="w groups" id="groups" aria-label="分组"></nav>
+<nav class="w rail" id="rail" aria-label="场景"></nav>
+
+<style>
+.stage{background:var(--sun);border-radius:14px;padding:clamp(18px,3.5vw,38px);min-height:330px;display:flex;flex-direction:column;gap:14px}
+.stage .who{font-weight:600}
+.big{font-size:clamp(26px,4.6vw,44px);line-height:1.25;font-weight:800;margin:0;flex:1}
+.big span{cursor:pointer;border-radius:5px;text-decoration-thickness:4px;text-underline-offset:7px}
+.big span:hover{background:var(--bg)}
+.big .hit{color:var(--ok)}.big .miss{color:var(--red);text-decoration:underline wavy;text-decoration-thickness:2px}
+.zh{font-size:18px;margin:0}
+.stage button:not(.main):not([aria-pressed=true]){background:var(--bg)}
+.live{outline:4px solid var(--btn)}
+.msg{min-height:26px;margin:0}
+.bar{padding-block:14px;justify-content:space-between}
+.lines{list-style:none;margin:0 0 56px;padding:0;border-top:1.5px solid var(--ink)}
+.lines button{display:grid;grid-template-columns:56px minmax(0,1fr) 52px;gap:10px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 8px}
+.lines button[aria-current=true]{background:var(--soft)}
+.lines .me{color:var(--red);font-weight:600}.lines i{font-style:normal;text-align:end;font-weight:600}
+.lines small{display:block;color:var(--sub);font-size:14px}
+</style>
+<main>
+<section class="w" id="p-talk">
+<div class="stage" id="stage">
+<div class="row" style="justify-content:space-between"><span class="who" id="who"></span><span id="pos"></span></div>
+<p class="big" id="en" lang="en"></p>
+<p class="zh" id="zh"></p>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="row"><button class="main" id="play">听原音</button><button id="slow">慢速听</button><button class="main" id="mic" hidden>跟读打分</button><button id="rec" hidden>录音对比</button><button id="good">读顺了</button><button id="prev">上一句</button><button id="next">下一句</button></div>
+</div>
+<div class="row bar"><div class="row"><button id="auto" aria-pressed="false">连续跟读</button><button id="role" aria-pressed="false">角色扮演</button><button id="hideZh" aria-pressed="false">隐藏中文</button></div>
+<label class="sub">语速 <select id="rate"><option value="0.75">慢</option><option value="0.9">稍慢</option><option value="1">正常</option><option value="1.2">快</option></select></label></div>
+<p class="sub" id="modeTip" style="margin-top:0"></p>
+<div class="row" style="justify-content:space-between"><h2 id="scTitle"></h2><button id="delScene" hidden>删除这个场景</button></div>
+<ol class="lines" id="lines"></ol>
+</section>
+
+<style>
+.card{text-align:center;align-items:center;justify-content:center}
+.card .big{flex:none;font-size:clamp(32px,6vw,56px)}
+.card .row{justify-content:center}
+.ipa{font-size:20px;margin:0}
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 28px;margin-bottom:56px}
+.vl>div{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.vl b{font-size:18px}.vl p{margin:2px 0;font-size:14px}
+</style>
+<section class="w" id="p-words" hidden>
+<div class="stage card"><div id="wLeft"></div><p class="big" id="wEn" lang="en"></p><p class="ipa" id="wIpa"></p><p class="zh" id="wZh"></p><p class="msg" id="wMsg" aria-live="polite"></p>
+<div class="row"><button class="main" id="wPlay">听发音</button><button id="wMic" class="main" hidden>跟读</button><button id="wShow">看释义</button><button id="wNo">不熟</button><button id="wYes">记住了</button></div></div>
+<div class="row bar"><div class="row"><button id="scopeOne" aria-pressed="true">本场景</button><button id="scopeAll" aria-pressed="false">全部场景</button></div><input id="q" type="search" placeholder="搜单词或中文" aria-label="搜索词汇"></div>
+<div class="vl" id="vl"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;padding-bottom:56px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.chat{background:var(--soft);border-radius:14px;padding:18px;min-height:300px;max-height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.chat>div{max-width:88%;padding:10px 14px;border-radius:12px;background:var(--bg);align-self:start}
+.chat>.u{align-self:end;background:var(--sun)}
+.chat .fix{font-size:14px;color:var(--red);margin:6px 0 0}
+.chat button{min-height:44px;padding:4px 12px;font-size:14px;margin-top:6px}
+.two textarea{width:100%;display:block;margin-block:10px}
+</style>
+<section class="w two" id="p-free" hidden>
+<div><h2>围绕当前场景，跟 Claude 聊</h2><div class="chat" id="chat" aria-live="polite"></div>
+<textarea id="say" rows="2" placeholder="用英语说或输入；不会的词直接写中文" aria-label="你的回答"></textarea>
+<div class="row"><button class="main" id="send">发送</button><button id="sayMic" hidden>用语音说</button><button id="restart">重新开始</button></div></div>
+<div><h2>加一个自己的场景</h2><p class="sub">写清楚跟谁、为了什么事，Claude 会生成对话和词汇，之后同样能跟读、复习。</p>
+<textarea id="idea" rows="4" placeholder="例：跟阿根廷的 MCN 谈主播分成" aria-label="场景描述"></textarea>
+<button class="main" id="make">生成场景</button><p class="msg" id="mkMsg" aria-live="polite"></p></div>
+</section>
+</main>
+
+<style>
+.top{padding-top:max(18px,env(safe-area-inset-top))}main{padding-bottom:env(safe-area-inset-bottom)}
+#t-free{display:none}button{touch-action:manipulation}
+#tip{background:var(--ink);color:var(--bg);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}#tip button{border-color:var(--bg);flex:none}
+</style>
+<script>
+{
+const MAP={"Let's go over your numbers from last week.": "474e7e44c6", "Sure. My live views went up, but sign-ups were flat.": "1fd8816f86", "Where do you think we're losing people?": "815a6f2818", "Probably at the end. I rush the call to action.": "4876a76232", "Try mentioning it earlier, right after your first chart.": "1d5785db4c", "Okay. Should I stream longer as well?": "8c44a94270", "No, keep the length. Focus on the first three minutes.": "eea708dd5a", "And please don't promise any profits on stream.": "439bffb3f0", "sign-up": "de7e083956", "Sign-ups doubled this month.": "c5f567a69c", "flat": "92d81193ff", "Sales stayed flat last week.": "b2f07c85aa", "call to action": "bcb3e191d0", "End with a clear call to action.": "728a7830e5", "stream": "3378fd2765", "She streams every evening.": "869500fe10", "viewer": "cecd45e048", "Most viewers leave early.": "b29d790524", "engagement": "260432d1f6", "Engagement is higher at night.": "5abf6adad1", "clip": "55c8161ab2", "Cut the stream into short clips.": "8154f5f650", "promise": "621459c19f", "We never promise returns.": "3f0ba81e27", "We're changing how we measure performance.": "202882ccbb", "What's going to be different?": "dc39172147", "We'll focus on first deposits and trading volume.": "763622019b", "Why not live views anymore?": "777d1b1c52", "Each platform counts views differently, so it isn't fair.": "7285032276", "What about people who just joined?": "199903945a", "New hires get a ramp-up period, based on content quality.": "870444a464", "This is still a test, so tell me what isn't working.": "f3050216dc", "measure": "b4499260ea", "How do we measure success?": "883075f90d", "performance": "bcf95233c7", "Her performance improved.": "d5e2bc4300", "first deposit": "d5ad5eead8", "First deposits are up.": "3fbdbfdf6b", "trading volume": "118ed04555", "Trading volume fell on Sunday.": "7e9e16a7bb", "fair": "c987c66d0e", "We need a fair system.": "25f8fbefde", "new hire": "5e9181e946", "We have two new hires.": "9f6718685e", "ramp-up": "b5becdc22a", "The ramp-up takes two months.": "cfb597e5cb", "feedback": "6db8f4b5ee", "Thanks for the honest feedback.": "a03c6fc552", "Thanks for joining. How is the Vietnam market doing?": "0b6a087926", "It's growing. Our model there is working well.": "c982952f1a", "What do you need from our side?": "0ea5a2f8f8", "We need faster support when users fail verification.": "fc7acbd916", "I can set up a direct channel for that.": "b54990c4d1", "Great. Could we also review the commission structure?": "a243b8b4b6", "It depends on the volume you can bring.": "e34d78fd04", "Let me send you a forecast by Friday.": "682d11933d", "commission": "0ad23fa6eb", "The commission is paid daily.": "48f7066083", "structure": "549c6db127", "The fee structure is simple.": "074af4b8b0", "verification": "6044364216", "Verification takes five minutes.": "12b1e2e08e", "forecast": "a6b26d3f2a", "Our forecast was too high.": "2284c0dc9c", "partnership": "4a40028e8a", "We value this partnership.": "9251edfe09", "set up": "dd14c65e0f", "Let's set up a call.": "a934819a73", "review": "4ca2def975", "We review the terms every quarter.": "2d3897e029", "depend on": "ec7536dd61", "It depends on the market.": "00eb7f5931", "Hi, I'm stuck. The page won't load.": "90c36ced26", "No worries. Are you on Wi-Fi or mobile data?": "345f4a23c4", "Wi-Fi. I've tried three times.": "82c3e917a3", "Please switch to mobile data and refresh the page.": "df5bccfdec", "It works now. What's next?": "10935a6ebf", "Upload a clear photo of your ID to verify your account.": "2c8d57786b", "Is it safe to share my ID?": "74eca02a69", "Only upload it in the official app, never in a chat.": "a3d0ae9694", "stuck": "7c2f0266a8", "I'm stuck on this step.": "0638dc0afe", "load": "3b93360708", "The page is loading slowly.": "5ffbd6f9d4", "mobile data": "533d7364c1", "Turn on mobile data.": "418745a0f3", "refresh": "558d721a39", "Refresh the page and try again.": "48702e05ae", "upload": "ab2ad8c765", "Upload both sides of the card.": "38760b15a7", "account": "f8d6fbb680", "Your account is ready.": "b73d09df55", "official": "7a2f464da5", "Use the official app only.": "c4fa65f54c", "step": "d8fe1922d7", "Let's go step by step.": "d0f636bdb9", "I heard about the new rules. I want to withdraw everything.": "d2061776ac", "I understand your concern. It's your money and your choice.": "1dab3344bc", "Can you guarantee nothing will happen?": "16e9351b09", "I can't guarantee that, but I can share the official notice.": "304ccc1b74", "How long does a withdrawal take?": "635079f9c8", "It varies. You can track the status in the app.": "e48781a3a8", "Okay. That makes me feel better.": "71762e84c0", "Message me anytime if something is unclear.": "ff3e955d9e", "withdraw": "7de986822f", "You can withdraw at any time.": "42125d4c7a", "withdrawal": "b6be0df6b8", "My withdrawal is pending.": "4d83ad583b", "concern": "405a016fdb", "That's a fair concern.": "dac184f8b9", "guarantee": "42bb995903", "No one can guarantee profits.": "4ab9f1befc", "regulation": "c49fe87376", "New regulations came out.": "07a163d4a7", "notice": "e92507b056", "Read the official notice.": "1fd340a386", "track": "a2b55312cc", "Track your order here.": "ba2522c08c", "risk": "28a1dbf878", "Every trade carries risk.": "9693f45c4e", "Welcome to the team. How is the new office?": "34cb741ca6", "It looks great, but we're still short of people.": "e6111c9e7e", "Which role should we fill first?": "c4e00d40f9", "An Arabic-speaking host, I think.": "c07809c310", "Agreed. Let's start small and test two accounts.": "3ab9db35ce", "Can we copy the Vietnam playbook?": "eb5f238992", "Use it as a base, but adapt it to the local market.": "ac1896c7b9", "Send me a short update every Monday.": "7669b31e70", "short of": "f23324bb7d", "We're short of editors.": "d939fb2257", "role": "0d63b7591c", "This role is still open.": "007379de1b", "host": "0a441d9694", "The host speaks Arabic.": "e0c7e3041e", "playbook": "75a4be5018", "Follow the same playbook.": "c751f0e22b", "adapt": "e109e57d46", "We adapt to each market.": "da33a15365", "local": "e06043609e", "Hire a local manager.": "6ec851abc9", "launch": "01a31ac643", "We launch next month.": "00542120a5", "update": "6b292d16bc", "Any update on hiring?": "da7db0cc92", "We usually charge a fixed fee plus ad spend.": "97086604bc", "What's your average cost per lead?": "63c6227245", "Around seven dollars, depending on the audience.": "608dedcc59", "I care more about cost per first deposit.": "81c43b3962", "That's harder for us to control.": "4cd3cbecce", "Then let's run a two-week trial with a small budget.": "58bbc6ab09", "What if the results are good?": "bcce6bc118", "We'll scale up, but poor leads must be replaced.": "040779d5fe", "lead": "dae1894fc7", "We got fifty leads today.": "e61e12d7d8", "ad spend": "7a7dd04281", "Ad spend went over budget.": "cde7277ada", "audience": "44df4cfa3a", "The audience is too broad.": "c190d34cdf", "budget": "1f450b69e7", "Start with a small budget.": "498cfc3500", "trial": "0b497fa330", "The trial ends on Friday.": "08090a19ca", "scale up": "eee285ca0d", "It's too early to scale up.": "4a58bface3", "conversion rate": "dddd07851e", "The conversion rate dropped.": "42e43f2335", "charge": "8668f98462", "How much do you charge?": "782f19143d", "Hi, I don't think we've met. What do you do?": "d64d016f7e", "I run growth for crypto exchanges in Vietnam.": "36d8a5f7d8", "Interesting. How do you get users?": "7f9cc15fb7", "Mostly through live streams and short videos.": "3de2f06fa5", "Are you planning to expand?": "ddb02e1601", "Yes. We're opening in Dubai, and Argentina is next.": "b54102e523", "We should talk more. I know some people there.": "dc536a4cab", "I'd love that. Can I add you on Telegram?": "0debe64956", "growth": "1507936ff6", "He leads user growth.": "bfecbf4fbf", "expand": "9e09c45629", "We plan to expand abroad.": "c2b093ef7c", "overseas": "2a10c72937", "Our overseas team is small.": "988c26f288", "industry": "dde0076cbb", "The industry changes fast.": "de7d3d9bf7", "connection": "331e04dce1", "She has good connections.": "9d1fc00ffd", "mostly": "33f84b6084", "Our users are mostly young.": "ff18268e6d", "based in": "4aa7ede502", "I'm based in Vietnam.": "5756afc510", "keep in touch": "4f6a8058c3", "Let's keep in touch.": "9222ddbe58", "Hello. What would you like?": "a29bc047c6", "One beef noodle soup, please. Less noodles, more beef.": "3e7e09c668", "Do you want fresh herbs with that?": "1332007005", "Yes, please, but not too spicy.": "d77710997c", "Anything to drink?": "9b6baa8235", "Iced tea with no sugar, please.": "b5302444c5", "For here or to go?": "f5108f2a5b", "To go. Can I pay by QR code?": "93acccc23a", "noodle soup": "cc991d38c8", "This noodle soup is light.": "379c1aace8", "beef": "975ee360b7", "I'd like the grilled beef.": "d078fa95af", "herbs": "3a28a717b6", "Fresh herbs on the side.": "490b57b411", "spicy": "d35b291c88", "Is this dish spicy?": "af51c36189", "portion": "d0149ba2fc", "A smaller portion, please.": "46533921e7", "to go": "6c84f2aa3c", "Two coffees to go.": "2325be0e44", "bill": "8b6330ccc1", "Can I have the bill?": "be90a221cb", "sugar": "f6fbdb92a9", "No sugar, please.": "3a00117e65", "What is the purpose of your visit?": "16ec22ffff", "Business. I'm visiting our office for five days.": "61e32cea9e", "Where will you be staying?": "a40e9986db", "At a hotel downtown. Here is my booking.": "a214993d37", "Welcome. May I have your passport, please?": "ac7debe359", "Here you go. Is early check-in possible?": "cfbe1794bd", "Your room will be ready in one hour.": "5ef17bc8c1", "Could I leave my bags here and get the Wi-Fi password?": "343f6aca71", "purpose": "0e5245e790", "What's the purpose of this call?": "e696e62000", "booking": "769cc39288", "I have a booking under my name.": "3e6dfb9b25", "passport": "c541d32a4e", "Keep your passport with you.": "be1ea7033e", "check-in": "aff4620595", "Check-in starts at two.": "00212021bf", "luggage": "e542e5bbd7", "My luggage is missing.": "788a5c95d4", "boarding pass": "547dc0128d", "Show your boarding pass.": "7f411dd03f", "delayed": "7b28e075da", "My flight is delayed.": "f135a54612", "receipt": "fd822b25d3", "Can I get a receipt?": "91d33b61df", "I'm looking for a one-bedroom near the metro.": "8cf41de3ab", "Furnished or unfurnished?": "88f1bc4b3f", "Furnished, please. How many cheques does the owner accept?": "c52b4eb1ff", "Four cheques, plus a security deposit.": "928d6cbd00", "Does the rent include cooling and water?": "c4efae7418", "Cooling is separate. Water is on your utility bill.": "6745903630", "Who registers the contract, you or the owner?": "a5c0cb3b46", "We can do it. You'll get the certificate by email.": "e39ad16546", "furnished": "be6dff0c38", "Is the flat furnished?": "01b80e2cf9", "cheque": "71217d90b8", "Rent is often paid by cheque.": "cb6775acfa", "security deposit": "ba89635cbb", "When do I get my security deposit back?": "9efd8bc0e3", "landlord": "2e0ef6a2a5", "The landlord fixed the door.": "c13cd2e0ab", "tenancy contract": "cfaa2877f2", "Read the tenancy contract first.": "e6e162eb08", "Ejari": "77ab141b1c", "You need Ejari for many services.": "dbf74f558c", "utility bill": "34e8e25160", "Bring a recent utility bill.": "cf84085032", "maintenance": "1cef6f55ef", "Who pays for maintenance?": "44d073ba31", "Good morning. How can I help you?": "0226496018", "I'm here to apply for my Emirates ID.": "31578eb211", "Do you have your passport and entry permit?": "767fba8189", "Yes, here they are. Do I need a medical test?": "1d5b6fb543", "Yes. Please take a number and wait over there.": "eb31183f03", "How long will the whole process take?": "7bba4de5cd", "It depends. You'll get a text message.": "1078a26647", "Can I open a bank account while I'm waiting?": "c69e59cd0a", "apply for": "1376ef28c9", "I'd like to apply for a visa.": "77969bb751", "residence visa": "a4e1cb2223", "My residence visa is ready.": "283fd9e388", "entry permit": "efb80348cd", "Print your entry permit.": "202b9dcb2d", "fingerprint": "f4dbf885e2", "They will take your fingerprints.": "7f3bf2d547", "appointment": "47c3471f9f", "Do I need an appointment?": "d889fa6543", "sponsor": "5c96bd46be", "My company is my sponsor.": "97a02d7e1f", "bank statement": "3fef5bee79", "Please bring a bank statement.": "7bfdff983f", "renew": "188a1cb682", "I need to renew my ID.": "ba2e191c35", "Could you take me to Business Bay, please?": "5704603bd1", "Sure. Which building?": "8db8c2f797", "I'll show you the pin on my map.": "8c1ef32de4", "There's heavy traffic on the main road.": "0c01987cc9", "Is there a faster way, or should I take the metro?": "d5bc0d5f7c", "The metro is faster at this hour.": "954f018147", "Okay, please drop me at the nearest station.": "9aa896ba39", "Where can I top up my Nol card?": "9430450c1e", "heavy traffic": "c760689dfc", "Sorry, I'm in heavy traffic.": "64a1cc685e", "drop off": "aaffb912c9", "Drop me off at the gate.": "393a906008", "pick up": "8335d152b7", "Can you pick me up at six?": "730ae47971", "top up": "baeeef8558", "I need to top up my card.": "cb45a8592b", "platform": "e72b27e352", "Which platform is it?": "647a8ad50b", "entrance": "c55e98a3b5", "Meet me at the main entrance.": "a1d85f80d9", "toll": "41efa71a9b", "Is the toll included?": "b6223d2652", "change lines": "0194afe688", "Where do I change lines?": "bd02fe3d97", "Welcome. Would you like some Arabic coffee?": "e6d624ccf1", "Yes, thank you. That's very kind of you.": "3e703d5666", "Is this your first time in Dubai?": "9fa46cc77b", "Yes. Everyone has been so welcoming.": "e9a27e8d2f", "Let's meet again on Friday morning.": "391a19a9fc", "Will that work with Friday prayers?": "d327903df7", "Good point. Monday is better.": "a7a39c9cc3", "Monday it is. Is there a dress code?": "63ec6cfe17", "prayer time": "3453ee1331", "Let's avoid prayer time.": "70756f9db6", "dress code": "c2c1093a3f", "The dress code is smart casual.": "b26ecf08ae", "modest": "d180e4e2b0", "Wear modest clothes there.": "2311a55786", "Thank the host before you leave.": "7f79f63165", "halal": "b356f13bbe", "Is this meat halal?": "4382451f4b", "Ramadan": "4e8c086a90", "Working hours change in Ramadan.": "35ef98c3b8", "As-salamu alaykum": "66acd00546", "As-salamu alaykum. Nice to meet you.": "234f9068bb", "Shukran": "0a47c90a1f", "Shukran for your help.": "08562de917", "Hi, is the apartment in Palermo still available?": "a8f6921e0a", "Yes. How long do you want to stay?": "0fd7027fe1", "Six months. Is it a temporary rental contract?": "4f60cd8920", "Yes. You need a deposit and your passport.": "b429573cd3", "Are the building fees included in the price?": "21f53b0dee", "Yes, but electricity and gas are extra.": "579c23607e", "Is the rent in pesos or dollars?": "2cebb44942", "I'd like to see it in person before I pay.": "e5455b5d67", "available": "8f1c85bd44", "Is it available in January?": "b426e1068c", "temporary": "84c45fa68c", "I need a temporary rental.": "825aae0134", "building fees": "812499c0e6", "Building fees go up often.": "292e887b49", "guarantor": "a1a104a4bf", "Do I need a guarantor?": "f35cbc7b41", "neighborhood": "b30565b34c", "Is this neighborhood safe?": "4363e9078a", "exchange rate": "e2f786cb0a", "What's the exchange rate today?": "47a5c5efa5", "in person": "df0436a6a3", "Let's meet in person.": "b8ad59b066", "key": "d794fcde8b", "When can I get the keys?": "2424ad9912", "Good evening. Do you have a reservation?": "8de9c5db54", "No, just two people. Is there a wait?": "9c2dc04010", "About ten minutes. Here is the menu.": "313f7673b2", "Which cut of beef do you recommend?": "2ce19bcedc", "The rib eye. How would you like it cooked?": "fbb7995934", "Medium, please, with a green salad instead of fries.": "0762f98799", "Would you like some wine?": "7ad3038b44", "Just sparkling water. Is there a discount for cash?": "11d1a4e535", "reservation": "745dd2b2cb", "I have a reservation for two.": "1c4249fb7b", "cut": "eb494b9a14", "This cut is very tender.": "b88bc13e0c", "rare": "0bffffce6d", "I don't like it rare.": "ab5d95cd34", "medium": "f69d19335a", "Medium, please.": "1dd1f6c472", "well done": "79e1a24d88", "My wife wants it well done.": "3972fd5659", "recommend": "bdce0bfa91", "What do you recommend?": "d4541e0b3d", "tip": "cb939be412", "Is the tip included?": "dddd24809e", "sparkling water": "dbed0696ee", "Sparkling water, please.": "e912e5fdd5", "What's the best way to get around the city?": "765071b195", "Get a SUBE card for the bus and subway.": "07b7951ca2", "Is it safe to walk here at night?": "7da1334731", "The main streets are fine, but watch your phone.": "08a1e6006d", "Thanks. Which areas should I avoid?": "fc7e919875", "Ask me before you go anywhere new.": "019be4e6d4", "Should I order a car through the app?": "586079e41a", "Yes, and always check the plate number.": "b496714fb7", "get around": "d1b25eb4a0", "It's easy to get around.": "d2baac1d4b", "subway": "bbf42cf436", "The subway closes early.": "0eba0a2729", "avoid": "9547fcc04b", "Avoid that street at night.": "ddf408690c", "pickpocket": "cc1e6feb7f", "Watch out for pickpockets.": "38055fe41b", "plate number": "22c1a3850b", "Check the plate number.": "5c1031ad8c", "cash": "9b229c11f1", "Don't carry too much cash.": "75eb33656f", "corner": "6dad9a6585", "Stop at the next corner.": "7558e5de4b", "on strike": "d8dbf5f052", "Bus drivers are on strike.": "1b1991c76e", "Hola, ¿hablás inglés?": "b1d97b2115", "Un poco. ¿Qué necesitás?": "11d611853f", "No hablo español. Más despacio, por favor.": "88e039aea8", "¿Cuánto cuesta?": "06275270fe", "Cinco mil pesos.": "f7c2c2eee8", "¿Puedo pagar con tarjeta?": "05a47deff7", "¿Dónde está el baño?": "df7c4d01f3", "Necesito ayuda, por favor.": "129c9f456b", "gracias": "709a71dc86", "Muchas gracias.": "1c36f9134d", "por favor": "cabe85f345", "Un café, por favor.": "2422070198", "la cuenta": "6717b33bc2", "La cuenta, por favor.": "3d04ba7a5e", "agua sin gas": "9792faba9f", "Un agua sin gas, por favor.": "29831af967", "efectivo": "030998a7b9", "¿Hay descuento en efectivo?": "00a03e3faa", "alquiler": "9c9bf14749", "¿Cuánto es el alquiler?": "b16730e8fd", "farmacia": "7a8998e5b8", "¿Dónde hay una farmacia?": "fe95307028", "ayuda": "766386340a", "Necesito ayuda.": "db78f8fe5f", "Excuse me, where can I find laundry detergent?": "0c1c8ed0ed", "Aisle five, next to the paper towels.": "a7e6b70621", "Is this one on sale?": "ec51c79db4", "Yes, buy one, get one free.": "611957c08d", "I'd like to return this. It doesn't work.": "558f9bae28", "Do you have the receipt?": "69f08e8de5", "Yes. Can I get a refund instead of an exchange?": "ef724daec7", "Sure. It takes a few days to reach your card.": "15f463e390", "aisle": "ca6b2910df", "It's in aisle three.": "b310cff42c", "detergent": "45336e9e58", "We're out of detergent.": "73ecf4794b", "on sale": "d4810e1190", "Shoes are on sale.": "179c2d7df0", "refund": "ec93f53f26", "I'd like a refund.": "4c018825c7", "exchange": "7ab0bcbce3", "Can I exchange this shirt?": "6ce6980c7c", "fitting room": "5b566390a0", "Where's the fitting room?": "76bd4dfa6a", "cashier": "6015ddcbb6", "Pay at the cashier.": "ee758f081a", "expire": "07e030d6af", "This milk expires tomorrow.": "86c038fee5", "Hello. What seems to be the problem?": "4c3450ae47", "I have a sore throat and a slight fever.": "7f005ae273", "How long have you had it?": "d59c1ea874", "Since yesterday morning.": "1311eb03db", "Are you allergic to any medicine?": "0b41c995dd", "Let me show you my medical notes.": "dc91d9e1b2", "Take this after meals, and rest well.": "e24a60de04", "Could you write down how often I should take it?": "67a7309e70", "sore throat": "b5c7308fb8", "I have a sore throat.": "19940ba2cd", "fever": "7bc1fc3255", "The fever is gone.": "296758ac8d", "prescription": "9d9f613bb2", "Do I need a prescription?": "49d64c04c7", "allergic": "b08a2dd111", "She's allergic to nuts.": "cd22ecd311", "pharmacy": "e4f5f60def", "Is there a pharmacy nearby?": "fa977e1f71", "insurance": "e03c0cc260", "Do you accept my insurance?": "1469cdb6d4", "stomachache": "d5191027a4", "I have a stomachache.": "961e0122aa", "emergency": "a90fc1e7bc", "This is an emergency.": "56242fb4e3", "Hi, I need a local SIM card with data.": "b60ed03403", "Prepaid or a monthly plan?": "48d28835a2", "Prepaid, please. How much data do I get?": "e19a066edb", "Twenty gigabytes for thirty days.": "8c257e4e97", "Can I keep my number if I change plans?": "aca2027d3d", "Yes. May I see your passport?": "9466344cbf", "I also need home internet. How soon can you install it?": "f1b26b0bb5", "A technician can come this Thursday.": "2f149b136d", "SIM card": "79212c2a72", "Where can I buy a SIM card?": "f206c53333", "prepaid": "0a82babc3c", "I want a prepaid plan.": "d2dbf71fb0", "plan": "4703dc8062", "Which plan is cheaper?": "c0f96a71a6", "signal": "3cd9cb03b2", "There's no signal here.": "1779422183", "install": "30a5e9cd47", "They will install it today.": "c0e9cf82f8", "technician": "0d69f30dc7", "The technician is late.": "b1f6dba289", "contract": "6dc7c946dc", "Is there a contract?": "fe11d222f8", "cancel": "52c9d811a5", "How do I cancel the plan?": "3b10d45e6e", "Excuse me, I need help. My bag was stolen.": "3173a52f00", "Stay calm. Where did it happen?": "315d20f7ec", "Outside the station, about ten minutes ago.": "8b16bab314", "What was in the bag?": "7cacc1a55d", "My passport, my phone and two bank cards.": "d1392b6015", "Please fill in this report.": "be9464e2d6", "Can I have a copy for my embassy and insurance?": "91cb721643", "Is there someone here who speaks Chinese?": "fc79fb19bf", "stolen": "bb84661448", "My wallet was stolen.": "c20a91c8b4", "police report": "6ea281d942", "I need a police report.": "ba5808b7b0", "embassy": "d4f7c253ed", "Call the embassy first.": "b90c2410a3", "fill in": "018053c613", "Please fill in this form.": "9524cd3fd1", "lost and found": "5353043afa", "Try the lost and found.": "1ac87e6f48", "block a card": "8ef64b05b5", "I need to block a card.": "4d8d7caeaa", "witness": "e7973131ea", "Did any witness see it?": "8b08fdfdec", "interpreter": "f643bee519", "I need an interpreter.": "06d566ead2", "Let's": "fdfa6b0c7f", "go": "daca42e4dc", "over": "bb75e4e973", "your": "baadbbab03", "numbers": "83a4a1c376", "from": "31482c259d", "last": "247e3af39e", "week": "4a1f016c71", "Sure": "1b6d442e22", "My": "ace0a3f4c1", "live": "dd9a5e1069", "views": "6237a512ca", "went": "d76d34ec0a", "up": "8c774aab84", "but": "67c08484e4", "sign-ups": "2898582cc1", "were": "30fe6a06e1", "Where": "d2fd5793ea", "do": "66056fd3d3", "you": "851b6103c1", "think": "e2e5e6f373", "we're": "ff90571559", "losing": "16138fa238", "people": "6d2ed8ea6d", "Probably": "8e6e28b633", "at": "e4ea0f0b62", "the": "aefb6db668", "end": "d97c7628cb", "I": "9a969f4b33", "rush": "8d930dd911", "call": "2a59f06bfa", "to": "dbf89158d1", "action": "ce0e308891", "Try": "73bbd9da5a", "mentioning": "3f74e5ed66", "it": "0cd88bf108", "earlier": "0ee168a0b0", "right": "e5962b5c5c", "after": "7c11743038", "first": "8c0e3534c8", "chart": "31eaa91212", "Okay": "b87ec9dc56", "Should": "cd4f8ba25d", "longer": "8402c3d990", "as": "dc2a0f38df", "well": "b80c69bc52", "No": "109cca423b", "keep": "b06bef3a0f", "length": "316cca4405", "Focus": "4816dbfe1d", "on": "056786ba63", "three": "7e65a55b36", "minutes": "0293cad9a0", "And": "83bc2df5eb", "please": "5566c52f54", "don't": "898f222467", "any": "8140c590a5", "profits": "c8576ea7da", "We're": "590473c592", "changing": "dc7494c657", "how": "e81cd39f52", "we": "56e5df1825", "What's": "a84c2b70af", "going": "f896fbc58c", "be": "03f59c7a00", "different": "b277a3d359", "We'll": "57fcadfbce", "focus": "f0846019e6", "deposits": "767f860dac", "and": "ad7643cfac", "trading": "6161ddcf92", "volume": "f8a7571b98", "Why": "bb4b3b24de", "not": "15233ca44e", "anymore": "5c7cc313c0", "Each": "8072d71473", "counts": "8176d53f91", "differently": "2ba1ed14ba", "so": "035c758b6d", "isn't": "30dd9f93bb", "What": "565fdd774e", "about": "8cc9ba7283", "who": "233e7c1a43", "just": "3cc030dd5c", "joined": "a7a689179a", "New": "6180692c3c", "hires": "26dccb8e32", "get": "5d0fdc4dd7", "a": "7efd248f30", "period": "bc9950690d", "based": "5a9ad941c3", "content": "dddeb212c8", "quality": "486a39f6e0", "This": "3948e25a8e", "is": "769d23575a", "still": "6a189af400", "test": "59d73457cd", "tell": "fb39f36f32", "me": "bcd9372d5a", "what": "be83bf7d7c", "working": "e3aa1993cd", "Thanks": "365df130af", "for": "f6fa56babe", "joining": "2c4e37cd7d", "How": "68b6eeeb4a", "Vietnam": "4a404ac8ac", "market": "79e0e8750d", "doing": "6250721fed", "It's": "756c4f7ad1", "growing": "1c2eecdc59", "Our": "acbb82244e", "model": "a230ccb61a", "there": "afdd762dfd", "need": "054d411cdd", "our": "7f917766ae", "side": "24e4b780e6", "We": "164f3a0caa", "faster": "f182cf9d12", "support": "4c9061a1c9", "when": "6f895adb6d", "users": "5ca4fd752e", "fail": "514d3209be", "can": "09fdd36461", "set": "a211d4eb64", "direct": "9cedaedd44", "channel": "dfeaa341e2", "that": "de71c6051a", "Great": "26ff4a1ae3", "Could": "1b0f7cb6ee", "also": "d18adc3c36", "It": "ae8608cdcb", "depends": "38ecbc59d1", "bring": "4d6bfde0ce", "Let": "b7c92e56f9", "send": "83fdf7b727", "by": "94fd8dfcb2", "Friday": "9748a17bf4", "Hi": "be9ba1995b", "I'm": "103f126939", "The": "9f9477207a", "page": "b674ae25ce", "won't": "d1067cb734", "worries": "5358d357e9", "Are": "aa3bb82b27", "Wi-Fi": "2c6e190d4c", "or": "7d8335cc7f", "mobile": "8460988c2a", "data": "47f790f6f9", "I've": "cec6bc00b2", "tried": "beba48b81b", "times": "fbe3ef741f", "Please": "dad2fd9005", "switch": "00c4271c78", "works": "9b488bd37d", "now": "41f7b978e7", "next": "8648bd484c", "Upload": "fe78a9c8b8", "clear": "20da8bc8b1", "photo": "d3f6a3fe68", "of": "d02b055518", "ID": "a3c4c89468", "verify": "407f5ddf2f", "Is": "a0493ca3aa", "safe": "012b8c1fda", "share": "d5a39bf240", "my": "478e3c45c6", "Only": "c7f71c9219", "in": "3983c8658c", "app": "0eb74d45a0", "never": "5a8adb6d5f", "chat": "fe1d1d1a37", "heard": "62d87e76f0", "new": "6a9cd823f5", "rules": "730f3eaa87", "want": "b143d0659d", "everything": "80d16c6bfd", "understand": "e97ca21304", "money": "9ca2e180fa", "choice": "fc9c5cbef7", "Can": "a36f6dddc1", "nothing": "c73fbdd9dc", "will": "ed62264907", "happen": "29ef8e5541", "can't": "fd4bb11196", "long": "7dc7dfc9b8", "does": "c695a17c8a", "take": "9b9e4ea3c2", "varies": "84d001d9a8", "You": "37b1273229", "status": "8eabb9bf6e", "That": "b0f8cee2ff", "makes": "bd1ee688d5", "feel": "5dad25784c", "better": "94a2136865", "Message": "de80f6e26d", "anytime": "39c7a8441a", "if": "2efcd5c404", "something": "4bace91f4f", "unclear": "b03fe3dcea", "Welcome": "a8f60c7b38", "team": "91ea905b47", "office": "8cb8b9378e", "looks": "3a4ba8cf16", "great": "e9609945b9", "short": "e83fdcfc36", "Which": "3111a788a9", "should": "930f054219", "fill": "1d3a2dfb6d", "An": "a473f3528e", "Arabic-speaking": "0c3f1979c5", "Agreed": "deb026bfae", "start": "87d1c0876c", "small": "9a8216c455", "two": "c7bd9cc383", "accounts": "e2e311d49c", "copy": "591d124559", "Use": "6b0bf2af02", "base": "89945be428", "Send": "ffd1dd18ed", "every": "6d95fc4837", "Monday": "7ab3fd1737", "usually": "3707355a4c", "fixed": "afe9881633", "fee": "465f73bed1", "plus": "fa91519c19", "ad": "b76b462657", "spend": "a96cbe2cd1", "average": "eb15720c11", "cost": "3e13e6e9fe", "per": "512dd7493d", "Around": "097acd01b6", "seven": "348db690b3", "dollars": "c20c8aca15", "depending": "4773ae5498", "care": "89bdcd7865", "more": "da431f1518", "deposit": "5f344b9847", "That's": "67bfa4d4ea", "harder": "89f6aea338", "us": "fc0b46f8f0", "control": "38c1056de3", "Then": "6703cadf29", "let's": "407d868cff", "run": "011312b001", "two-week": "e71229961c", "with": "491014d64d", "results": "2e94bda90e", "are": "d9224bcf24", "good": "82a79dfc7a", "scale": "f6f67e6dcc", "poor": "6262f12a50", "leads": "dc4600c93a", "must": "44905dead0", "replaced": "52929edc2a", "we've": "0848c20e94", "met": "3f587fb227", "crypto": "d9057dd0ef", "exchanges": "e78b987b51", "Interesting": "0d46a1760d", "Mostly": "debf0c47af", "through": "5e9e412cd6", "streams": "f3d926a0eb", "videos": "9b0e38fb69", "planning": "eb8914e7e4", "Yes": "a1563a72e1", "opening": "d4f1cd3caa", "Dubai": "7228c61920", "Argentina": "8a73a2da90", "talk": "eee85f3c59", "know": "b824e465b1", "some": "4e0cef9b94", "I'd": "48490238f3", "love": "c8a488e747", "add": "ae2747df19", "Telegram": "8247efad75", "Hello": "6cd0885a0e", "would": "cf895e700a", "like": "ad22b1424d", "One": "da4cb60f84", "noodle": "83d08b37b9", "soup": "86a126cef8", "Less": "6656f4cbbd", "noodles": "3e0899362b", "Do": "ae678626bf", "fresh": "f7599e3e10", "too": "50fac9692d", "Anything": "d7b7a4a81a", "drink": "3a6623f8da", "Iced": "cf987fa747", "tea": "462a7ca8f4", "no": "0e0aa41a28", "For": "5da25eee4c", "here": "37bd8af1bf", "To": "3d50b4e2c7", "pay": "973392f0ad", "QR": "59b5076c8f", "code": "ed32159fbd", "visit": "bd67e16570", "Business": "013a81fc17", "visiting": "b66c4ca3c0", "five": "6d0bd8bcee", "days": "0c6300b9d7", "staying": "dbbf050ca8", "At": "8d1ec8a6c2", "hotel": "9c0d8641a8", "downtown": "6bc2fc6733", "Here": "41e7f770d4", "May": "6829f6d925", "have": "8f79396595", "early": "7edfc2e8be", "possible": "be2e6c2d1d", "Your": "5f7e4ba1f6", "room": "ec2b58ae35", "ready": "b3dfdd05cb", "one": "9074d39130", "hour": "522090a73a", "leave": "ae8dff74af", "bags": "2f42690e7e", "password": "143bab6d7b", "looking": "aa599bbfae", "one-bedroom": "ee5e985a9b", "near": "2e205a1f4e", "metro": "c0de1509af", "Furnished": "5d60575cb6", "unfurnished": "7796dd3e12", "many": "b33c2a1cd1", "cheques": "74faa2f60b", "owner": "29fcbc5ad2", "accept": "46751ce562", "Four": "8243a574ef", "security": "f2559c0cd4", "Does": "db3918773b", "rent": "145f3e8839", "include": "041c03e5af", "cooling": "b0955768f2", "water": "ac2a454818", "Cooling": "cbf27ec9a8", "separate": "6e9b87e184", "Water": "738da16d6a", "utility": "716edfe48e", "Who": "bb5958ef07", "registers": "d786cebbbd", "You'll": "31501a912c", "certificate": "02ac556b63", "email": "cbc3faa930", "Good": "567da6d9a3", "morning": "488bd33aee", "help": "ed09f84c79", "apply": "85f126d599", "Emirates": "087b7db53c", "entry": "dc090052dc", "permit": "6bb45be83d", "they": "9eb6f49c41", "medical": "623113f75b", "number": "0c1ca91376", "wait": "6753913582", "whole": "f6ce4419cd", "process": "7fe9d78f75", "text": "a9d1ea8d96", "message": "da0e6862eb", "open": "b355713e20", "bank": "4c4e8e6c61", "while": "2dbf18adbc", "waiting": "cd2b58969e", "Bay": "40a691ac32", "building": "038f2e74ba", "I'll": "16148594ce", "show": "c80bc15f90", "pin": "4f6d5c85f5", "map": "fda0915f97", "There's": "60eca0ef0f", "heavy": "4920752261", "traffic": "840078edd4", "main": "5699c804b2", "road": "a08edd147a", "way": "df1c801c2a", "this": "e22b4f5453", "drop": "082e70259e", "nearest": "4fc4e610ab", "station": "c05b5aa565", "top": "d9787f00f3", "Nol": "fb0e9ffe4e", "card": "b08a15a700", "Would": "d443d07292", "Arabic": "a9ac395120", "coffee": "0b88ab9e1c", "thank": "ba4ce6a30a", "very": "0e4951ca28", "kind": "2f9dc01166", "time": "6c6bb03354", "Everyone": "bf16989441", "has": "cc9d9356b1", "been": "5f2b96c053", "welcoming": "9cb055c30e", "meet": "21ccb58be9", "again": "a07733f792", "Will": "a32510614c", "work": "247d7c6292", "prayers": "bdb491972f", "point": "4ee5467b2f", "dress": "53214ea3d8", "apartment": "e97df9c258", "Palermo": "0e54aba896", "stay": "b0763e5587", "Six": "362bd34a1a", "months": "c5e46377bc", "rental": "84c694716a", "fees": "619758e78a", "included": "79d22cff2c", "price": "1cbe038178", "electricity": "f55c4efa29", "gas": "a2a38fac86", "extra": "b7ed4b0898", "pesos": "2daa0a65ad", "see": "eb78370f9a", "person": "df8e1d83af", "before": "f7dc6b8f70", "evening": "498ddca4b1", "About": "a58a1b7617", "ten": "9311d6efea", "menu": "173f017185", "rib": "dd2376264e", "eye": "ecbfdd4440", "cooked": "f5b727d1d9", "Medium": "9cb2a60749", "green": "985e63cc58", "salad": "ac6b28f2c1", "instead": "2a6b9dbaf5", "fries": "3f200c8f6c", "wine": "2b16197a8a", "Just": "39dc742b4b", "sparkling": "7e21ab33f8", "discount": "72d4b68131", "best": "dc5c4b3f08", "around": "ef8e33ccde", "city": "6722bd4d00", "Get": "9000d2af8e", "SUBE": "2864409894", "bus": "0c0b93e757", "walk": "cafa3ebe95", "night": "f263683fc4", "streets": "d1e2bd73e1", "fine": "a94bc3cd76", "watch": "1187a86621", "phone": "6346fb2258", "areas": "7de1b92827", "Ask": "10ee4333bb", "anywhere": "f856d98ad4", "order": "4ed05a6e4d", "car": "49452ab5eb", "always": "8456dec478", "check": "e2ea5e068b", "plate": "54c7dae2d3", "Hola": "9b777a874b", "hablás": "b8b0af8717", "inglés": "507811fc60", "Un": "4616a6586a", "poco": "d470bb387a", "Qué": "48e20a8ee9", "necesitás": "56236b9914", "hablo": "89785a5b09", "español": "8138a65795", "Más": "077ca26a7c", "despacio": "5d9226c7c9", "por": "efd602e34d", "favor": "1418497797", "Cuánto": "a8a83fe05f", "cuesta": "91783903d6", "Cinco": "22f2642de6", "mil": "2f0da85d76", "Puedo": "27587af538", "pagar": "8a1a8e7c4e", "con": "67a6d07819", "tarjeta": "b20c350453", "Dónde": "08f1764845", "está": "ee7355fd43", "el": "cea530cfa1", "baño": "0467ba91a5", "Necesito": "fab689da5f", "Excuse": "ff5f1783ef", "where": "20692fdec4", "find": "bb9ffbaf16", "laundry": "4cbb7b9dc0", "Aisle": "1ea5ea9b00", "paper": "bdd9f59a9a", "towels": "e8f3b9d182", "sale": "af468a0641", "buy": "e4318b6354", "free": "b3e6c55d7f", "return": "f2f89490cf", "doesn't": "53869611aa", "an": "b9eaf3aef3", "takes": "8a67110ccb", "few": "f9db073896", "reach": "5686cb93c5", "seems": "1f45472d64", "problem": "011b8ff864", "sore": "08bd8d1e37", "throat": "b710dd6153", "slight": "5f28294f75", "had": "c19b83b522", "Since": "df4ea8d1f2", "yesterday": "57a77ba8f6", "medicine": "c9160db7b7", "notes": "9d41735314", "Take": "a3ad10f1dd", "meals": "755be698fa", "rest": "f0eca9189c", "write": "567e992637", "down": "679402ce1e", "often": "c9b28a314a", "SIM": "b9cb4ff362", "Prepaid": "8375f72173", "monthly": "1c2a6dbb10", "much": "6cdf04424e", "Twenty": "337b59c81e", "gigabytes": "47103ad721", "thirty": "636f15abf5", "change": "7c37fb94aa", "plans": "0352a9797f", "home": "22e5e2568f", "internet": "478b2ef175", "soon": "2650b97ff1", "A": "fb8627aa97", "come": "99e99bc262", "Thursday": "1122f23750", "bag": "c40567edd4", "was": "a672f6583d", "Stay": "f2e7bc4c03", "calm": "c1c12d88ed", "did": "f0d1dea18e", "Outside": "ac6b4d117c", "ago": "fbbb340a70", "cards": "4b872751fb", "report": "71624129f3", "someone": "212abc7020", "speaks": "5b8bca2325", "Chinese": "ec606c96ce"},A=new Audio(),mem=new Map();let cur=null,open=false;
+addEventListener("click",()=>{if(!open){open=true;if(!A.src){A.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";A.play().catch(()=>{})}}},true);
+const load=i=>{if(!mem.has(i))mem.set(i,fetch("a/"+i+".mp3").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{mem.delete(i);throw e}));return mem.get(i)};
+const end=ok=>{const c=cur;cur=null;if(c){clearTimeout(c.t);c.r(ok)}};
+A.onended=()=>end(true);A.onerror=()=>cur?.on&&end(false);
+window.playUrl=(u,rate=1)=>new Promise(r=>{end(false);const c=cur={r,on:true};c.t=setTimeout(()=>{if(cur===c)end(false)},30000);A.src=u;A.preservesPitch=true;A.defaultPlaybackRate=rate;A.playbackRate=rate;A.play().catch(()=>{if(cur===c)end(false)})});
+let token=0;
+const tts={stop(){token++;A.pause();end(false);try{speechSynthesis.cancel()}catch(e){}},
+ async speak(t,{rate=1}={}){tts.stop();const me=token,i=MAP[t];
+  if(i!=null)try{const u=await load(i);if(me!==token)throw{code:"replaced"};if(await playUrl(u,rate))return;throw{code:"replaced"}}catch(e){if(e?.code)throw e}
+  if(me!==token)throw{code:"replaced"};
+  if(!("speechSynthesis" in window))throw{code:"error"};
+  await new Promise((ok,no)=>{const s=new SpeechSynthesisUtterance(t),l=/[áéíóúñ¿¡]/i.test(t)?"es":"en";s.lang=l==="es"?"es-ES":"en-US";s.rate=rate;const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith(l==="es"?"es":"en-US"));if(v)s.voice=v;const x=setTimeout(()=>no({code:"error"}),15000);s.onend=()=>{clearTimeout(x);ok()};s.onerror=()=>{clearTimeout(x);no({code:"error"})};speechSynthesis.speak(s)})}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,wx=/MicroMessenger/i.test(navigator.userAgent);
+let part=()=>{},state=()=>{},rec=null,over=null;
+const dic=SR&&!wx?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
+ start(){return new Promise((ok,no)=>{rec=new SR;rec.lang="en-US";rec.continuous=true;rec.interimResults=true;over=new Promise(r=>rec.onend=()=>{r();state({state:"idle"})});rec.onstart=()=>ok();rec.onerror=e=>no({code:/not-allowed|service/.test(e.error)?"not_granted":"error"});rec.onresult=e=>part({text:[...e.results].map(r=>r[0].transcript).join(" ")});rec.start()})},
+ async stop(){rec?.stop();await over}}:null;
+window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
+window.addEventListener("load",()=>{
+ const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
+ if(!alone&&!seen&&(wx||/iPhone|iPad/.test(navigator.userAgent))){const d=document.createElement("div");d.id="tip";d.innerHTML="<span></span><button>知道了</button>";d.firstChild.textContent=wx?"想当 App 用：点右上角 ···，选“在 Safari 中打开”，再添加到主屏幕。":"想当 App 用：点分享按钮，选“添加到主屏幕”。";d.lastChild.onclick=()=>{d.remove();try{localStorage.setItem("en.tip",1)}catch(e){}};document.body.prepend(d)}
+ /* 录音对比 */
+ const b=document.getElementById("rec");if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return;b.hidden=false;let m=null,url;
+ const say=t=>document.getElementById("msg").textContent=t;
+ b.onclick=async()=>{if(m){m.stop();return}tts.stop();b.disabled=true;let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){say("没有麦克风权限。微信里不行就用 Safari 打开");b.disabled=false;return}
+  const text=document.getElementById("en").innerText.trim(),bits=[];m=new MediaRecorder(s);m.ondataavailable=e=>bits.push(e.data);
+  const lim=setTimeout(()=>m?.stop(),20000);
+  m.onstop=async()=>{clearTimeout(lim);s.getTracks().forEach(t=>t.stop());const type=m.mimeType;m=null;b.textContent="录音对比";if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(bits,{type}));say("先放原音…");try{await tts.speak(text)}catch(e){}say("这是你的录音");say(await playUrl(url)?"对比一下重音和停顿，不满意再录一次":"录音没播出来，再录一次")};
+  m.start();b.textContent="停止并对比";b.disabled=false;say("正在录音，请读出来…")}
+});
+}
+</script>
+<script>
+/* 场景数据。lines: [0 对方 | 1 你, 英文, 中文]；words: [词, 音标, 中文, 例句] */
+const SCENES=[
+{id:"kol",name:"KOL 周会",other:"KOL",lines:[
+[1,"Let's go over your numbers from last week.","我们过一下你上周的数据。"],
+[0,"Sure. My live views went up, but sign-ups were flat.","好。直播观看涨了，但注册没动。"],
+[1,"Where do you think we're losing people?","你觉得人是在哪一步流失的？"],
+[0,"Probably at the end. I rush the call to action.","可能是结尾，我引导说得太赶。"],
+[1,"Try mentioning it earlier, right after your first chart.","试着早点提，讲完第一张图就说。"],
+[0,"Okay. Should I stream longer as well?","好的。那我要不要播久一点？"],
+[1,"No, keep the length. Focus on the first three minutes.","不用，时长不变，把前三分钟做好。"],
+[1,"And please don't promise any profits on stream.","另外，直播里不要承诺任何收益。"]],
+words:[["sign-up","ˈsaɪn ʌp","注册","Sign-ups doubled this month."],["flat","flæt","持平的","Sales stayed flat last week."],["call to action","ˌkɔːl tu ˈækʃən","行动引导","End with a clear call to action."],["stream","striːm","直播","She streams every evening."],["viewer","ˈvjuːər","观众","Most viewers leave early."],["engagement","ɪnˈɡeɪdʒmənt","互动","Engagement is higher at night."],["clip","klɪp","切片","Cut the stream into short clips."],["promise","ˈprɑːmɪs","承诺","We never promise returns."]]},
+{id:"kpi",name:"讲清新 KPI",other:"团队成员",lines:[
+[1,"We're changing how we measure performance.","我们要调整绩效的衡量方式。"],
+[0,"What's going to be different?","会有什么不同？"],
+[1,"We'll focus on first deposits and trading volume.","重点看首充和成交量。"],
+[0,"Why not live views anymore?","为什么不看直播观看了？"],
+[1,"Each platform counts views differently, so it isn't fair.","每个平台统计观看的口径不同，不公平。"],
+[0,"What about people who just joined?","那刚入职的人怎么办？"],
+[1,"New hires get a ramp-up period, based on content quality.","新人有成长期，主要看内容质量。"],
+[1,"This is still a test, so tell me what isn't working.","目前还在测试，哪里不合理直接告诉我。"]],
+words:[["measure","ˈmeʒər","衡量","How do we measure success?"],["performance","pərˈfɔːrməns","绩效，表现","Her performance improved."],["first deposit","ˌfɜːrst dɪˈpɑːzɪt","首充","First deposits are up."],["trading volume","ˈtreɪdɪŋ ˌvɑːljuːm","成交量","Trading volume fell on Sunday."],["fair","fer","公平的","We need a fair system."],["new hire","ˌnuː ˈhaɪər","新员工","We have two new hires."],["ramp-up","ˈræmp ʌp","爬坡，成长期","The ramp-up takes two months."],["feedback","ˈfiːdbæk","反馈","Thanks for the honest feedback."]]},
+{id:"exch",name:"交易所合作会",other:"交易所经理",lines:[
+[0,"Thanks for joining. How is the Vietnam market doing?","感谢参会。越南市场怎么样？"],
+[1,"It's growing. Our model there is working well.","在增长，我们在那边的模式已经跑通。"],
+[0,"What do you need from our side?","需要我们这边支持什么？"],
+[1,"We need faster support when users fail verification.","用户验证失败时，我们需要更快的支持。"],
+[0,"I can set up a direct channel for that.","我可以为此建一个直接对接的渠道。"],
+[1,"Great. Could we also review the commission structure?","太好了。佣金结构能不能也重新看一下？"],
+[0,"It depends on the volume you can bring.","这取决于你们能带来多少成交量。"],
+[1,"Let me send you a forecast by Friday.","我周五前发一份预测给你。"]],
+words:[["commission","kəˈmɪʃən","佣金","The commission is paid daily."],["structure","ˈstrʌktʃər","结构","The fee structure is simple."],["verification","ˌverɪfɪˈkeɪʃən","验证","Verification takes five minutes."],["forecast","ˈfɔːrkæst","预测","Our forecast was too high."],["partnership","ˈpɑːrtnərʃɪp","合作关系","We value this partnership."],["set up","ˌset ˈʌp","建立，设置","Let's set up a call."],["review","rɪˈvjuː","审查，复盘","We review the terms every quarter."],["depend on","dɪˈpend ɑːn","取决于","It depends on the market."]]},
+{id:"onb",name:"带客户注册",other:"客户",lines:[
+[0,"Hi, I'm stuck. The page won't load.","你好，我卡住了，页面打不开。"],
+[1,"No worries. Are you on Wi-Fi or mobile data?","没关系。你用的是无线网还是手机流量？"],
+[0,"Wi-Fi. I've tried three times.","无线网，我试了三次了。"],
+[1,"Please switch to mobile data and refresh the page.","请切换到手机流量，再刷新页面。"],
+[0,"It works now. What's next?","可以了。下一步呢？"],
+[1,"Upload a clear photo of your ID to verify your account.","上传一张清晰的证件照来验证账户。"],
+[0,"Is it safe to share my ID?","上传证件安全吗？"],
+[1,"Only upload it in the official app, never in a chat.","只在官方应用里上传，不要发在聊天里。"]],
+words:[["stuck","stʌk","卡住的","I'm stuck on this step."],["load","loʊd","加载","The page is loading slowly."],["mobile data","ˌmoʊbəl ˈdeɪtə","手机流量","Turn on mobile data."],["refresh","rɪˈfreʃ","刷新","Refresh the page and try again."],["upload","ˈʌploʊd","上传","Upload both sides of the card."],["account","əˈkaʊnt","账户","Your account is ready."],["official","əˈfɪʃəl","官方的","Use the official app only."],["step","step","步骤","Let's go step by step."]]},
+{id:"worry",name:"安抚担心的客户",other:"客户",lines:[
+[0,"I heard about the new rules. I want to withdraw everything.","我听说有新规，我想全部提现。"],
+[1,"I understand your concern. It's your money and your choice.","我理解你的担心。钱是你的，由你决定。"],
+[0,"Can you guarantee nothing will happen?","你能保证不会出事吗？"],
+[1,"I can't guarantee that, but I can share the official notice.","我不能保证，但可以把官方公告发给你。"],
+[0,"How long does a withdrawal take?","提现要多久？"],
+[1,"It varies. You can track the status in the app.","时间不固定，你可以在应用里查进度。"],
+[0,"Okay. That makes me feel better.","好的，这样我放心些了。"],
+[1,"Message me anytime if something is unclear.","有不清楚的随时给我发消息。"]],
+words:[["withdraw","wɪðˈdrɔː","提现","You can withdraw at any time."],["withdrawal","wɪðˈdrɔːəl","提现（名词）","My withdrawal is pending."],["concern","kənˈsɜːrn","担心","That's a fair concern."],["guarantee","ˌɡerənˈtiː","保证","No one can guarantee profits."],["regulation","ˌreɡjəˈleɪʃən","法规","New regulations came out."],["notice","ˈnoʊtɪs","公告","Read the official notice."],["track","træk","跟踪","Track your order here."],["risk","rɪsk","风险","Every trade carries risk."]]},
+{id:"dubai",name:"迪拜团队启动",other:"迪拜负责人",lines:[
+[1,"Welcome to the team. How is the new office?","欢迎加入。新办公室怎么样？"],
+[0,"It looks great, but we're still short of people.","很不错，但人手还不够。"],
+[1,"Which role should we fill first?","应该先招哪个岗位？"],
+[0,"An Arabic-speaking host, I think.","我觉得是会说阿语的主播。"],
+[1,"Agreed. Let's start small and test two accounts.","同意。先小规模起步，测两个账号。"],
+[0,"Can we copy the Vietnam playbook?","可以照搬越南的打法吗？"],
+[1,"Use it as a base, but adapt it to the local market.","拿来打底，但要按当地市场调整。"],
+[1,"Send me a short update every Monday.","每周一给我发一份简短的进展。"]],
+words:[["short of","ˈʃɔːrt əv","缺少","We're short of editors."],["role","roʊl","岗位，角色","This role is still open."],["host","hoʊst","主播，主持人","The host speaks Arabic."],["playbook","ˈpleɪbʊk","打法手册","Follow the same playbook."],["adapt","əˈdæpt","调整适应","We adapt to each market."],["local","ˈloʊkəl","当地的","Hire a local manager."],["launch","lɔːntʃ","启动，上线","We launch next month."],["update","ˈʌpdeɪt","进展更新","Any update on hiring?"]]},
+{id:"ads",name:"跟投流团队谈价",other:"投流负责人",lines:[
+[0,"We usually charge a fixed fee plus ad spend.","我们一般收固定服务费，另加广告消耗。"],
+[1,"What's your average cost per lead?","你们平均每条线索成本多少？"],
+[0,"Around seven dollars, depending on the audience.","七美元左右，看受众。"],
+[1,"I care more about cost per first deposit.","我更看重每个首充的成本。"],
+[0,"That's harder for us to control.","这个我们比较难控制。"],
+[1,"Then let's run a two-week trial with a small budget.","那就先用小预算试跑两周。"],
+[0,"What if the results are good?","如果效果好呢？"],
+[1,"We'll scale up, but poor leads must be replaced.","我们就加量，但低质线索必须补。"]],
+words:[["lead","liːd","线索，潜在客户","We got fifty leads today."],["ad spend","ˈæd spend","广告消耗","Ad spend went over budget."],["audience","ˈɔːdiəns","受众","The audience is too broad."],["budget","ˈbʌdʒɪt","预算","Start with a small budget."],["trial","ˈtraɪəl","试运行","The trial ends on Friday."],["scale up","ˌskeɪl ˈʌp","扩大规模","It's too early to scale up."],["conversion rate","kənˈvɜːrʒən reɪt","转化率","The conversion rate dropped."],["charge","tʃɑːrdʒ","收费","How much do you charge?"]]},
+{id:"net",name:"行业活动自我介绍",other:"新认识的人",lines:[
+[0,"Hi, I don't think we've met. What do you do?","你好，我们好像没见过。你是做什么的？"],
+[1,"I run growth for crypto exchanges in Vietnam.","我在越南负责加密交易所的增长。"],
+[0,"Interesting. How do you get users?","有意思。你们怎么获客？"],
+[1,"Mostly through live streams and short videos.","主要靠直播和短视频。"],
+[0,"Are you planning to expand?","有扩张计划吗？"],
+[1,"Yes. We're opening in Dubai, and Argentina is next.","有，正在开迪拜，下一站是阿根廷。"],
+[0,"We should talk more. I know some people there.","我们该多聊聊，我在那边有些人脉。"],
+[1,"I'd love that. Can I add you on Telegram?","太好了。能加你的电报吗？"]],
+words:[["growth","ɡroʊθ","增长","He leads user growth."],["expand","ɪkˈspænd","扩张","We plan to expand abroad."],["overseas","ˌoʊvərˈsiːz","海外的","Our overseas team is small."],["industry","ˈɪndəstri","行业","The industry changes fast."],["connection","kəˈnekʃən","人脉，联系","She has good connections."],["mostly","ˈmoʊstli","主要地","Our users are mostly young."],["based in","ˈbeɪst ɪn","常驻于","I'm based in Vietnam."],["keep in touch","ˌkiːp ɪn ˈtʌtʃ","保持联系","Let's keep in touch."]]},
+{id:"food",name:"胡志明点餐",other:"店员",lines:[
+[0,"Hello. What would you like?","你好，想吃点什么？"],
+[1,"One beef noodle soup, please. Less noodles, more beef.","来一碗牛肉粉，粉少一点，肉多一点。"],
+[0,"Do you want fresh herbs with that?","要配香草吗？"],
+[1,"Yes, please, but not too spicy.","要，但别太辣。"],
+[0,"Anything to drink?","喝点什么？"],
+[1,"Iced tea with no sugar, please.","冰茶，不加糖。"],
+[0,"For here or to go?","在这吃还是带走？"],
+[1,"To go. Can I pay by QR code?","带走。可以扫码付款吗？"]],
+words:[["noodle soup","ˈnuːdəl suːp","汤粉，汤面","This noodle soup is light."],["beef","biːf","牛肉","I'd like the grilled beef."],["herbs","ɜːrbz","香草（h 不发音）","Fresh herbs on the side."],["spicy","ˈspaɪsi","辣的","Is this dish spicy?"],["portion","ˈpɔːrʃən","份量","A smaller portion, please."],["to go","tə ˈɡoʊ","打包带走","Two coffees to go."],["bill","bɪl","账单","Can I have the bill?"],["sugar","ˈʃʊɡər","糖","No sugar, please."]]},
+{id:"trip",name:"出差：机场与酒店",other:"工作人员",lines:[
+[0,"What is the purpose of your visit?","你此行的目的是什么？"],
+[1,"Business. I'm visiting our office for five days.","出差，来看我们的办公室，待五天。"],
+[0,"Where will you be staying?","你住在哪里？"],
+[1,"At a hotel downtown. Here is my booking.","住市中心的酒店，这是我的预订单。"],
+[0,"Welcome. May I have your passport, please?","欢迎入住，请出示护照。"],
+[1,"Here you go. Is early check-in possible?","给你。可以提前入住吗？"],
+[0,"Your room will be ready in one hour.","房间一小时后准备好。"],
+[1,"Could I leave my bags here and get the Wi-Fi password?","行李可以先放这里吗？再麻烦给我无线网密码。"]],
+words:[["purpose","ˈpɜːrpəs","目的","What's the purpose of this call?"],["booking","ˈbʊkɪŋ","预订","I have a booking under my name."],["passport","ˈpæspɔːrt","护照","Keep your passport with you."],["check-in","ˈtʃek ɪn","入住，值机","Check-in starts at two."],["luggage","ˈlʌɡɪdʒ","行李","My luggage is missing."],["boarding pass","ˈbɔːrdɪŋ pæs","登机牌","Show your boarding pass."],["delayed","dɪˈleɪd","延误的","My flight is delayed."],["receipt","rɪˈsiːt","收据（p 不发音）","Can I get a receipt?"]]}
+];
+SCENES.push(
+{id:"dxb-rent",g:"迪拜",name:"迪拜租房",other:"中介",lines:[
+[1,"I'm looking for a one-bedroom near the metro.","我想找一套靠近地铁的一居室。"],
+[0,"Furnished or unfurnished?","要带家具的还是不带的？"],
+[1,"Furnished, please. How many cheques does the owner accept?","带家具的。房东接受分几张支票付？"],
+[0,"Four cheques, plus a security deposit.","四张，另外要付押金。"],
+[1,"Does the rent include cooling and water?","租金包含冷气费和水费吗？"],
+[0,"Cooling is separate. Water is on your utility bill.","冷气单独算，水费在你的水电账单里。"],
+[1,"Who registers the contract, you or the owner?","合同由谁登记，你还是房东？"],
+[0,"We can do it. You'll get the certificate by email.","我们可以代办，证书会发到你邮箱。"]],
+words:[["furnished","ˈfɜːrnɪʃt","带家具的","Is the flat furnished?"],["cheque","tʃek","支票（美式拼 check）","Rent is often paid by cheque."],["security deposit","sɪˈkjʊrəti dɪˌpɑːzɪt","押金","When do I get my security deposit back?"],["landlord","ˈlændlɔːrd","房东","The landlord fixed the door."],["tenancy contract","ˈtenənsi ˌkɑːntrækt","租约","Read the tenancy contract first."],["Ejari","iːˈdʒɑːri","迪拜租约登记","You need Ejari for many services."],["utility bill","juːˈtɪləti bɪl","水电账单","Bring a recent utility bill."],["maintenance","ˈmeɪntənəns","维修","Who pays for maintenance?"]]},
+{id:"dxb-id",g:"迪拜",name:"迪拜办证开户",other:"办事人员",lines:[
+[0,"Good morning. How can I help you?","早上好，需要办什么？"],
+[1,"I'm here to apply for my Emirates ID.","我来申请阿联酋身份证。"],
+[0,"Do you have your passport and entry permit?","护照和入境许可带了吗？"],
+[1,"Yes, here they are. Do I need a medical test?","带了，在这里。我需要体检吗？"],
+[0,"Yes. Please take a number and wait over there.","需要。请取号，在那边等。"],
+[1,"How long will the whole process take?","整个流程要多久？"],
+[0,"It depends. You'll get a text message.","看情况，你会收到短信。"],
+[1,"Can I open a bank account while I'm waiting?","等的时候我可以先开银行账户吗？"]],
+words:[["apply for","əˈplaɪ fɔːr","申请","I'd like to apply for a visa."],["residence visa","ˈrezɪdəns ˌviːzə","居留签证","My residence visa is ready."],["entry permit","ˈentri ˌpɜːrmɪt","入境许可","Print your entry permit."],["fingerprint","ˈfɪŋɡərprɪnt","指纹","They will take your fingerprints."],["appointment","əˈpɔɪntmənt","预约","Do I need an appointment?"],["sponsor","ˈspɑːnsər","担保方","My company is my sponsor."],["bank statement","ˈbæŋk ˌsteɪtmənt","银行流水","Please bring a bank statement."],["renew","rɪˈnuː","续签，更新","I need to renew my ID."]]},
+{id:"dxb-go",g:"迪拜",name:"迪拜打车地铁",other:"司机/站员",lines:[
+[1,"Could you take me to Business Bay, please?","请送我去商业湾。"],
+[0,"Sure. Which building?","好的，哪栋楼？"],
+[1,"I'll show you the pin on my map.","我给你看地图上的定位。"],
+[0,"There's heavy traffic on the main road.","主路堵得厉害。"],
+[1,"Is there a faster way, or should I take the metro?","有更快的路吗，还是我坐地铁？"],
+[0,"The metro is faster at this hour.","这个时间地铁更快。"],
+[1,"Okay, please drop me at the nearest station.","好，请把我放在最近的地铁站。"],
+[1,"Where can I top up my Nol card?","哪里可以给交通卡充值？"]],
+words:[["heavy traffic","ˌhevi ˈtræfɪk","严重堵车","Sorry, I'm in heavy traffic."],["drop off","ˌdrɑːp ˈɔːf","放下（乘客）","Drop me off at the gate."],["pick up","ˌpɪk ˈʌp","接人","Can you pick me up at six?"],["top up","ˌtɑːp ˈʌp","充值","I need to top up my card."],["platform","ˈplætfɔːrm","站台","Which platform is it?"],["entrance","ˈentrəns","入口","Meet me at the main entrance."],["toll","toʊl","过路费","Is the toll included?"],["change lines","ˌtʃeɪndʒ ˈlaɪnz","换乘","Where do I change lines?"]]},
+{id:"dxb-man",g:"迪拜",name:"迪拜社交礼仪",other:"当地合作方",lines:[
+[0,"Welcome. Would you like some Arabic coffee?","欢迎，来点阿拉伯咖啡吗？"],
+[1,"Yes, thank you. That's very kind of you.","好的谢谢，您太客气了。"],
+[0,"Is this your first time in Dubai?","你第一次来迪拜吗？"],
+[1,"Yes. Everyone has been so welcoming.","是的，大家都很热情。"],
+[0,"Let's meet again on Friday morning.","我们周五上午再见一次吧。"],
+[1,"Will that work with Friday prayers?","这会不会和周五礼拜冲突？"],
+[0,"Good point. Monday is better.","你说得对，周一更好。"],
+[1,"Monday it is. Is there a dress code?","那就周一。有着装要求吗？"]],
+words:[["prayer time","ˈprer taɪm","礼拜时间","Let's avoid prayer time."],["dress code","ˈdres koʊd","着装要求","The dress code is smart casual."],["modest","ˈmɑːdɪst","（着装）得体保守的","Wear modest clothes there."],["host","hoʊst","主人","Thank the host before you leave."],["halal","həˈlɑːl","清真的","Is this meat halal?"],["Ramadan","ˈræmədɑːn","斋月","Working hours change in Ramadan."],["As-salamu alaykum","æs səˈlɑːmu əˈleɪkʊm","你好（阿语问候）","As-salamu alaykum. Nice to meet you."],["Shukran","ˈʃʊkrɑːn","谢谢（阿语）","Shukran for your help."]]},
+{id:"arg-rent",g:"阿根廷",name:"阿根廷租房",other:"房东",lines:[
+[1,"Hi, is the apartment in Palermo still available?","你好，巴勒莫那套公寓还在租吗？"],
+[0,"Yes. How long do you want to stay?","在的，你想住多久？"],
+[1,"Six months. Is it a temporary rental contract?","六个月。是短期租约吗？"],
+[0,"Yes. You need a deposit and your passport.","是的，需要押金和护照。"],
+[1,"Are the building fees included in the price?","价格包含物业费吗？"],
+[0,"Yes, but electricity and gas are extra.","包含，但电费和燃气另算。"],
+[1,"Is the rent in pesos or dollars?","租金按比索还是美元算？"],
+[1,"I'd like to see it in person before I pay.","付款之前我想先实地看房。"]],
+words:[["available","əˈveɪləbəl","可租的，有空的","Is it available in January?"],["temporary","ˈtempəreri","临时的","I need a temporary rental."],["building fees","ˈbɪldɪŋ fiːz","物业费（西语 expensas）","Building fees go up often."],["guarantor","ˌɡerənˈtɔːr","担保人","Do I need a guarantor?"],["neighborhood","ˈneɪbərhʊd","街区","Is this neighborhood safe?"],["exchange rate","ɪksˈtʃeɪndʒ reɪt","汇率","What's the exchange rate today?"],["in person","ɪn ˈpɜːrsən","亲自，当面","Let's meet in person."],["key","kiː","钥匙","When can I get the keys?"]]},
+{id:"arg-food",g:"阿根廷",name:"阿根廷吃烤肉",other:"服务员",lines:[
+[0,"Good evening. Do you have a reservation?","晚上好，有预订吗？"],
+[1,"No, just two people. Is there a wait?","没有，就两位。要等位吗？"],
+[0,"About ten minutes. Here is the menu.","大约十分钟，这是菜单。"],
+[1,"Which cut of beef do you recommend?","你推荐哪个部位的牛肉？"],
+[0,"The rib eye. How would you like it cooked?","肋眼。要几分熟？"],
+[1,"Medium, please, with a green salad instead of fries.","五分熟，薯条换成蔬菜沙拉。"],
+[0,"Would you like some wine?","要来点红酒吗？"],
+[1,"Just sparkling water. Is there a discount for cash?","气泡水就行。付现金有折扣吗？"]],
+words:[["reservation","ˌrezərˈveɪʃən","预订","I have a reservation for two."],["cut","kʌt","（肉的）部位","This cut is very tender."],["rare","rer","三分熟以下","I don't like it rare."],["medium","ˈmiːdiəm","五分熟","Medium, please."],["well done","ˌwel ˈdʌn","全熟","My wife wants it well done."],["recommend","ˌrekəˈmend","推荐","What do you recommend?"],["tip","tɪp","小费","Is the tip included?"],["sparkling water","ˌspɑːrklɪŋ ˈwɔːtər","气泡水","Sparkling water, please."]]},
+{id:"arg-go",g:"阿根廷",name:"阿根廷出行安全",other:"当地同事",lines:[
+[1,"What's the best way to get around the city?","在市里出行怎么走最方便？"],
+[0,"Get a SUBE card for the bus and subway.","办一张 SUBE 卡，坐公交和地铁。"],
+[1,"Is it safe to walk here at night?","晚上在这边走路安全吗？"],
+[0,"The main streets are fine, but watch your phone.","主街没问题，但看好手机。"],
+[1,"Thanks. Which areas should I avoid?","谢谢。哪些地方要避开？"],
+[0,"Ask me before you go anywhere new.","去没去过的地方之前先问我。"],
+[1,"Should I order a car through the app?","我是不是该用应用叫车？"],
+[0,"Yes, and always check the plate number.","对，上车前一定核对车牌号。"]],
+words:[["get around","ˌɡet əˈraʊnd","出行","It's easy to get around."],["subway","ˈsʌbweɪ","地铁","The subway closes early."],["avoid","əˈvɔɪd","避开","Avoid that street at night."],["pickpocket","ˈpɪkpɑːkɪt","扒手","Watch out for pickpockets."],["plate number","ˈpleɪt ˌnʌmbər","车牌号","Check the plate number."],["cash","kæʃ","现金","Don't carry too much cash."],["corner","ˈkɔːrnər","街角","Stop at the next corner."],["on strike","ɑːn ˈstraɪk","罢工中","Bus drivers are on strike."]]},
+{id:"arg-es",g:"阿根廷",lang:"es",name:"西语应急句",other:"当地人",lines:[
+[1,"Hola, ¿hablás inglés?","你好，你会说英语吗？"],
+[0,"Un poco. ¿Qué necesitás?","会一点。你需要什么？"],
+[1,"No hablo español. Más despacio, por favor.","我不会说西语，请说慢一点。"],
+[1,"¿Cuánto cuesta?","多少钱？"],
+[0,"Cinco mil pesos.","五千比索。"],
+[1,"¿Puedo pagar con tarjeta?","可以刷卡吗？"],
+[1,"¿Dónde está el baño?","洗手间在哪里？"],
+[1,"Necesito ayuda, por favor.","我需要帮助，拜托了。"]],
+words:[["gracias","ˈɡɾasjas","谢谢","Muchas gracias."],["por favor","poɾ faˈβoɾ","请","Un café, por favor."],["la cuenta","la ˈkwenta","账单","La cuenta, por favor."],["agua sin gas","ˈaɣwa sin ˈɡas","不带气的水","Un agua sin gas, por favor."],["efectivo","efekˈtiβo","现金","¿Hay descuento en efectivo?"],["alquiler","alkiˈleɾ","房租","¿Cuánto es el alquiler?"],["farmacia","faɾˈmasja","药店","¿Dónde hay una farmacia?"],["ayuda","aˈʃuða","帮助（阿根廷 y 读“sh”）","Necesito ayuda."]]},
+{id:"life-shop",g:"国外生活",name:"超市与退换货",other:"店员",lines:[
+[1,"Excuse me, where can I find laundry detergent?","打扰一下，洗衣液在哪里？"],
+[0,"Aisle five, next to the paper towels.","五号通道，厨房纸旁边。"],
+[1,"Is this one on sale?","这个在打折吗？"],
+[0,"Yes, buy one, get one free.","是的，买一送一。"],
+[1,"I'd like to return this. It doesn't work.","我想退这个，它坏了。"],
+[0,"Do you have the receipt?","有小票吗？"],
+[1,"Yes. Can I get a refund instead of an exchange?","有。可以退款，不换货吗？"],
+[0,"Sure. It takes a few days to reach your card.","可以，几天后退到你卡上。"]],
+words:[["aisle","aɪl","货架通道（s 不发音）","It's in aisle three."],["detergent","dɪˈtɜːrdʒənt","洗涤剂","We're out of detergent."],["on sale","ɑːn ˈseɪl","打折","Shoes are on sale."],["refund","ˈriːfʌnd","退款","I'd like a refund."],["exchange","ɪksˈtʃeɪndʒ","换货","Can I exchange this shirt?"],["fitting room","ˈfɪtɪŋ ruːm","试衣间","Where's the fitting room?"],["cashier","kæˈʃɪr","收银员","Pay at the cashier."],["expire","ɪkˈspaɪər","过期","This milk expires tomorrow."]]},
+{id:"life-med",g:"国外生活",name:"药店与看病",other:"药剂师/医生",lines:[
+[0,"Hello. What seems to be the problem?","你好，哪里不舒服？"],
+[1,"I have a sore throat and a slight fever.","我嗓子疼，有点低烧。"],
+[0,"How long have you had it?","持续多久了？"],
+[1,"Since yesterday morning.","从昨天早上开始。"],
+[0,"Are you allergic to any medicine?","对什么药过敏吗？"],
+[1,"Let me show you my medical notes.","我给你看一下我的病历。"],
+[0,"Take this after meals, and rest well.","这个饭后吃，好好休息。"],
+[1,"Could you write down how often I should take it?","能写一下多久吃一次吗？"]],
+words:[["sore throat","ˌsɔːr ˈθroʊt","嗓子疼","I have a sore throat."],["fever","ˈfiːvər","发烧","The fever is gone."],["prescription","prɪˈskrɪpʃən","处方","Do I need a prescription?"],["allergic","əˈlɜːrdʒɪk","过敏的","She's allergic to nuts."],["pharmacy","ˈfɑːrməsi","药店","Is there a pharmacy nearby?"],["insurance","ɪnˈʃʊrəns","保险","Do you accept my insurance?"],["stomachache","ˈstʌməkeɪk","肚子疼","I have a stomachache."],["emergency","ɪˈmɜːrdʒənsi","急诊，紧急情况","This is an emergency."]]},
+{id:"life-sim",g:"国外生活",name:"办手机卡和宽带",other:"营业员",lines:[
+[1,"Hi, I need a local SIM card with data.","你好，我要一张带流量的本地手机卡。"],
+[0,"Prepaid or a monthly plan?","预付费还是包月？"],
+[1,"Prepaid, please. How much data do I get?","预付费。有多少流量？"],
+[0,"Twenty gigabytes for thirty days.","三十天二十个G。"],
+[1,"Can I keep my number if I change plans?","换套餐能保留号码吗？"],
+[0,"Yes. May I see your passport?","可以。请出示护照。"],
+[1,"I also need home internet. How soon can you install it?","我还要装宽带，最快多久能装？"],
+[0,"A technician can come this Thursday.","技术员这周四可以上门。"]],
+words:[["SIM card","ˈsɪm kɑːrd","手机卡","Where can I buy a SIM card?"],["prepaid","ˌpriːˈpeɪd","预付费的","I want a prepaid plan."],["plan","plæn","套餐","Which plan is cheaper?"],["signal","ˈsɪɡnəl","信号","There's no signal here."],["install","ɪnˈstɔːl","安装","They will install it today."],["technician","tekˈnɪʃən","技术员","The technician is late."],["contract","ˈkɑːntrækt","合同","Is there a contract?"],["cancel","ˈkænsəl","取消","How do I cancel the plan?"]]},
+{id:"life-lost",g:"国外生活",name:"丢东西与求助",other:"警察",lines:[
+[1,"Excuse me, I need help. My bag was stolen.","打扰了，我需要帮助，我的包被偷了。"],
+[0,"Stay calm. Where did it happen?","别着急，在哪里发生的？"],
+[1,"Outside the station, about ten minutes ago.","车站外面，大概十分钟前。"],
+[0,"What was in the bag?","包里有什么？"],
+[1,"My passport, my phone and two bank cards.","护照、手机和两张银行卡。"],
+[0,"Please fill in this report.","请填一下这份报案表。"],
+[1,"Can I have a copy for my embassy and insurance?","能给我一份副本吗？交给使馆和保险用。"],
+[1,"Is there someone here who speaks Chinese?","这里有会说中文的人吗？"]],
+words:[["stolen","ˈstoʊlən","被偷的","My wallet was stolen."],["police report","pəˈliːs rɪˌpɔːrt","报案记录","I need a police report."],["embassy","ˈembəsi","大使馆","Call the embassy first."],["fill in","ˌfɪl ˈɪn","填写","Please fill in this form."],["lost and found","ˌlɔːst ən ˈfaʊnd","失物招领处","Try the lost and found."],["block a card","ˌblɑːk ə ˈkɑːrd","冻结卡片","I need to block a card."],["witness","ˈwɪtnəs","目击者","Did any witness see it?"],["interpreter","ɪnˈtɜːrprɪtər","口译员","I need an interpreter."]]});
+for(const s of SCENES)s.g=s.g||(["food","trip"].includes(s.id)?"国外生活":"工作");
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,0)+"-"+String(d.getDate()).padStart(2,0)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let P={lines:{},words:{},days:{}},custom=[],S={tab:"talk",scene:"kol",i:0,rate:"1",hideZh:false,scope:"one"},chat=[];
+try{P=Object.assign(P,JSON.parse(localStorage.getItem("en.p")||"{}"));Object.assign(S,JSON.parse(localStorage.getItem("en.s")||"{}"));custom=JSON.parse(localStorage.getItem("en.c")||"[]")}catch(e){}
+let tts=null,dic=null,ask=null,db=null,uid=null,synced=false,mode="",run=0,shown=true,listening=null,queue=[],timer,busy=false;
+
+/* 存储：本机 + 云端私有数据 */
+const local=()=>{try{localStorage.setItem("en.p",JSON.stringify(P));localStorage.setItem("en.s",JSON.stringify(S));localStorage.setItem("en.c",JSON.stringify(custom))}catch(e){}};
+let writing=false,again=false;
+async function push(){if(!synced)return;if(writing){again=true;return}writing=true;try{await db.doc("data/users/"+uid+"/progress").set(JSON.parse(JSON.stringify(P)))}catch(e){}writing=false;if(again){again=false;push()}}
+function save(){local();clearTimeout(timer);timer=setTimeout(push,1500)}
+function merge(r){for(const k in r.lines||{})P.lines[k]=Math.max(P.lines[k]||0,r.lines[k]);for(const k in r.days||{})P.days[k]=Math.max(P.days[k]||0,r.days[k]);for(const k in r.words||{})if(!P.words[k]||r.words[k].t>P.words[k].t)P.words[k]={...r.words[k]}}
+function did(){P.days[day()]=(P.days[day()]||0)+1;save();stats()}
+function stats(){$("sToday").textContent=P.days[day()]||0;let n=0,o=P.days[day()]?0:-1;while(P.days[day(o)]){n++;o--}$("sStreak").textContent=n}
+
+const all=()=>[...SCENES,...custom],scene=()=>all().find(s=>s.id===S.scene)||SCENES[0],line=()=>scene().lines[S.i];
+
+/* 发音：优先 Claude 语音，没有则用浏览器语音 */
+const ES=new Set(SCENES.filter(s=>s.lang==="es").flatMap(s=>[...s.lines.map(l=>l[1]),...s.words.flatMap(w=>[w[0],w[3]])]));
+const isEs=t=>ES.has(t)||scene().lang==="es"&&S.tab!=="words";
+function hush(){try{tts?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+async function speak(text,me,rate=+S.rate){
+  if(tts){try{await tts.speak(text,{voice:me?"rounded":"glassy",rate,...(isEs(text)?{}:{language:"en"})});return true}catch(e){if(!["not_granted","unavailable"].includes(e?.code))return e?.code==="rate_limited"?(note("播放太频繁，稍等几秒再试"),false):false;tts=null}}
+  if(!("speechSynthesis" in self)){note("这个环境不能播放声音，请用电脑浏览器打开");return false}
+  return new Promise(r=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const lg=isEs(text)?"es":"en";u.lang=lg==="es"?"es-AR":"en-US";u.rate=rate;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(lg==="es"?"es":"en-US"));if(v)u.voice=v;const to=setTimeout(()=>r(false),20000);u.onend=()=>{clearTimeout(to);r(true)};u.onerror=()=>{clearTimeout(to);r(false)};speechSynthesis.speak(u)})}
+const note=t=>{$(S.tab==="words"?"wMsg":S.tab==="free"?"mkMsg":"msg").textContent=t};
+
+/* 识别结果比对 */
+const ONE="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" "),TEN="  twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+const num=n=>n<20?ONE[n]:n<100?TEN[n/10|0]+(n%10?" "+ONE[n%10]:""):n<1000?ONE[n/100|0]+" hundred"+(n%100?" "+num(n%100):""):String(n);
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\$(\d+)/g,"$1 dollars").replace(/%/g," percent").replace(/\b(\d{1,3})\b/g,(_,n)=>num(+n)).replace(/won't/g,"will not").replace(/can't|cannot/g,"can not").replace(/n't\b/g," not").replace(/'re\b/g," are").replace(/'ll\b/g," will").replace(/'ve\b/g," have").replace(/'m\b/g," am").replace(/'d\b/g," would").replace(/\blet's\b/g,"let us").replace(/\b(it|that|what|where|here|there|he|she|how)'s\b/g,"$1 is").replace(/'/g,"").replace(/wi[- ]?fi/g,"wifi").replace(/\bok\b/g,"okay").replace(/\bsign[- ]?ups?\b/g,m=>/s$/.test(m)?"signups":"signup").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
+function near(a,b){if(a===b)return true;if(a.length<6||a.length!==b.length)return false;let i=0;while(a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)}
+function grade(text,heard){const shownW=text.split(/\s+/),A=[],own=[];shownW.forEach((w,k)=>norm(w).forEach(x=>{A.push(x);own.push(k)}));const B=norm(heard),n=A.length,m=B.length,D=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=near(A[i],B[j])?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+  const bad=new Set;let i=0,j=0;while(i<n){if(j<m&&near(A[i],B[j])&&D[i][j]===D[i+1][j+1]+1){i++;j++}else if(j<m&&D[i][j+1]>=D[i+1][j])j++;else{bad.add(own[i]);i++}}
+  return{score:n?Math.round(D[0][0]/n*100):0,bad}}
+
+/* 麦克风：一次只服务一个按钮 */
+function listen(btn,text,done){
+  if(listening){stopListen();return}
+  hush();const L=listening={btn,done,fin:"",part:"",label:btn.textContent,last:0,text};
+  let p;try{p=dic.start()}catch(e){p=Promise.reject(e)}
+  btn.textContent="说完了";$("stage").classList.add("live");note("正在听，请读出来…");
+  L.iv=setInterval(()=>{const t=L.fin+" "+L.part;if(L.last&&text&&Date.now()-L.last>(grade(text,t).score===100?500:2500))stopListen()},250);
+  Promise.resolve(p).catch(e=>{if(listening===L){L.err=true;endListen();note(e?.code==="not_granted"?"没有麦克风权限，可以跟着念，再点“读顺了”":"没能打开麦克风，再点一次试试");if(e?.code==="not_granted"){dic=null;mics()}}})}
+async function stopListen(){const L=listening;if(!L||L.stopping)return;L.stopping=true;try{await Promise.race([dic.stop(),wait(3000)])}catch(e){}if(listening===L)endListen()}
+function endListen(){const L=listening;if(!L)return;listening=null;clearInterval(L.iv);L.btn.textContent=L.label;$("stage").classList.remove("live");if(L.err)return;const t=(L.fin+" "+L.part).trim();if(!t){note("没听到声音，靠近麦克风再试一次");return}note("");L.done(t)}
+function mics(){const es=scene().lang==="es";$("mic").hidden=$("sayMic").hidden=!dic||es;$("wMic").hidden=!dic||!!queue[0]&&ES.has(queue[0].w[0])}
+
+/* 对话跟读 */
+const gOf=s=>s.g||"我的场景";
+function rail(){const r=$("rail"),G=gOf(scene());$("groups").replaceChildren(...[...new Set(all().map(gOf))].map(g=>{const b=mk("button","",g);b.setAttribute("aria-pressed",g===G);b.onclick=()=>pick(all().find(s=>gOf(s)===g).id);return b}));
+  r.replaceChildren(...all().filter(s=>gOf(s)===G).map(s=>{const b=mk("button","",s.name);b.setAttribute("aria-pressed",s.id===scene().id);b.onclick=()=>pick(s.id);return b}))}
+function pick(id){if(listening)stopListen();stopMode();S.scene=id;stopMode();S.i=0;chat=[];rail();drawAll();local()}
+function words(el,text,bad){el.replaceChildren();text.split(/\s+/).forEach((w,k)=>{const s=mk("span",bad?(bad.has(k)?"miss":"hit"):"",w);s.title="点击听这个词";s.onclick=()=>speak(w.replace(/[.,?!¿¡]/g,""),true,.85);el.append(s," ")})}
+function stage(res){const s=scene(),[me,en,zh]=line();$("who").textContent=me?"你说":s.other+"说";$("pos").textContent=S.i+1+" / "+s.lines.length;
+  shown=!(mode==="role"&&me)||!!res;
+  if(shown)words($("en"),en,res?.bad);else{const b=mk("button","","想不起来？点这里看英文");b.onclick=()=>{shown=true;words($("en"),en)};$("en").replaceChildren(b)}
+  $("zh").textContent=zh;$("zh").hidden=S.hideZh&&!(mode==="role"&&me);$("prev").disabled=S.i===0;$("next").disabled=S.i===s.lines.length-1;
+  [...$("lines").children].forEach((l,k)=>l.firstChild.setAttribute("aria-current",k===S.i))}
+const tag=b=>!b?"":b===1?"练过":b+"分";
+function list(){const s=scene();$("scTitle").textContent=s.name+"：整段对话";$("delScene").hidden=!custom.includes(s);
+  $("lines").replaceChildren(...s.lines.map(([me,en,zh],k)=>{const li=mk("li"),b=mk("button"),d=mk("span"),t=mk("span","",en),best=P.lines[s.id+"-"+k];t.lang="en";d.append(t);if(!S.hideZh)d.append(mk("small","",zh));b.append(mk("span",me?"me":"sub",me?"你":"对方"),d,mk("i","",tag(best)));b.onclick=()=>{stopMode();go(k);speak(en,me)};li.append(b);return li}))}
+function go(k){S.i=Math.max(0,Math.min(k,scene().lines.length-1));$("msg").textContent="";stage();local()}
+function mark(score){const k=scene().id+"-"+S.i;P.lines[k]=Math.max(P.lines[k]||0,score);did();const c=$("lines").children[S.i];if(c)c.firstChild.lastChild.textContent=tag(P.lines[k])}
+function stopMode(){run++;if(mode)hush();mode="";$("auto").setAttribute("aria-pressed",false);$("role").setAttribute("aria-pressed",false);$("modeTip").textContent=scene().lang==="es"?"这组是阿根廷常用说法的西班牙语，只听和跟读，不打分。点任意单词可单独听。":"点任意单词可单独听发音。分数是语音识别听出了多少词，不评判口音。"}
+async function auto(){if(mode==="auto"){stopMode();stage();return}stopMode();mode="auto";const id=run;$("auto").setAttribute("aria-pressed",true);$("modeTip").textContent="每句播完会留出时间给你跟读，然后自动下一句。再点一次停止。";if(S.i===scene().lines.length-1)S.i=0;
+  for(;;){go(S.i);const t0=Date.now();$("msg").textContent="先听";const ok=await speak(line()[1],line()[0]);if(id!==run)return;if(!ok){stopMode();$("msg").textContent="播放中断了，点“连续跟读”重来";return}
+    $("msg").textContent="该你跟读了";await wait(Math.max(1800,(Date.now()-t0)*1.3));if(id!==run)return;mark(1);if(S.i>=scene().lines.length-1)break;S.i++}
+  stopMode();$("msg").textContent="这段跟完了，试试“角色扮演”"}
+function role(){if(mode==="role"){stopMode();stage();return}stopMode();mode="role";$("role").setAttribute("aria-pressed",true);$("modeTip").textContent="对方的话自动播放；轮到你时只给中文，自己说出英文，再点“下一句”继续。";S.i=0;roleStep()}
+async function roleStep(){const id=run;go(S.i);while(!line()[0]){const ok=await speak(line()[1],0);if(id!==run||mode!=="role")return;if(!ok){$("msg").textContent="没播出来，点“听原音”再试";return}if(S.i>=scene().lines.length-1){stopMode();$("msg").textContent="这段对话完成了";return}go(S.i+1)}$("msg").textContent="轮到你说"}
+function step(d){const last=scene().lines.length-1;hush();if(mode==="auto")stopMode();if(mode==="role"){run++;if(d>0&&S.i>=last)return;S.i=Math.max(0,S.i+d);roleStep();return}go(S.i+d)}
+$("play").onclick=()=>{if(mode==="auto")stopMode();if(mode==="role"&&!line()[0]){run++;roleStep()}else speak(line()[1],line()[0])};
+$("slow").onclick=()=>{if(mode==="auto")stopMode();speak(line()[1],line()[0],.7)};
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("auto").onclick=auto;$("role").onclick=role;
+$("good").onclick=()=>{mark(1);if(S.i<scene().lines.length-1)step(1);else{stopMode();stage();$("msg").textContent="这段练完了"}};
+$("mic").onclick=()=>{if(mode==="auto")stopMode();const k=S.i,sc=S.scene,t=line()[1];listen($("mic"),t,h=>{if(k!==S.i||sc!==S.scene)return;const r=grade(t,h);stage(r);mark(Math.max(r.score,1));$("msg").textContent=r.score+" 分　"+(r.score===100?"全部听清了":r.score>=80?"很好，标红的词再练一下":"标红的词没听出来，慢速听一遍再读")})};
+$("hideZh").onclick=()=>{S.hideZh=!S.hideZh;$("hideZh").setAttribute("aria-pressed",S.hideZh);list();stage();local()};
+$("rate").onchange=e=>{S.rate=e.target.value;local()};
+$("delScene").onclick=async()=>{const s=scene(),b=$("delScene");if(b.dataset.s!==s.id){b.dataset.s=s.id;b.textContent="再点一次确认删除";return}b.dataset.s="";b.textContent="删除这个场景";custom=custom.filter(c=>c!==s);if(synced)try{await db.doc("data/users/"+uid+"/"+s.id).delete()}catch(e){}pick("kol")};
+
+/* 词汇：记住后按 1、3、7、15、30 天再出现 */
+const GAP=[0,1,3,7,15,30],pool=()=>(S.scope==="all"?all():[scene()]).flatMap(s=>s.words.map((w,k)=>({id:s.id+"-"+k,w})));
+const due=x=>{const r=P.words[x.id];return!r||r.d<=day()};
+function requeue(){queue=pool().filter(due);card()}
+function card(open){const x=queue[0];$("wMsg").textContent="";for(const i of["wPlay","wNo","wYes","wShow"])$(i).disabled=!x;$("wMic").disabled=!x;mics();
+  $("wLeft").textContent=x?"今天还有 "+queue.length+" 个词":"";$("wEn").textContent=x?x.w[0]:"今天的词都过完了";$("wIpa").textContent=x?"/"+x.w[1]+"/":"";$("wZh").textContent=x?(open?x.w[2]+"　"+x.w[3]:"先想想意思"):"换个场景，或明天再来复习"}
+function vocab(){const q=$("q").value.trim().toLowerCase();const xs=(q?all().flatMap(s=>s.words.map((w,k)=>({id:s.id+"-"+k,w}))):pool()).filter(x=>!q||(x.w[0]+x.w[2]).toLowerCase().includes(q));
+  $("vl").replaceChildren(...xs.map(({id,w})=>{const d=mk("div"),l=mk("div"),b=mk("button","","听"),r=P.words[id],e=mk("p","",w[3]);l.append(mk("b","",w[0]),mk("span","sub","  /"+w[1]+"/"),mk("p","",w[2]+(r?.b?"　"+(r.d<=day()?"待复习":r.d.slice(5)+" 复习"):"")),e);b.setAttribute("aria-label","听 "+w[0]);e.lang="en";b.onclick=async()=>{if(await speak(w[0],true,.9))speak(w[3],true)};d.append(l,b);return d}));if(!xs.length)$("vl").append(mk("p","sub","没找到这个词"))}
+function rateW(ok){const x=queue.shift();if(!x)return;const b=ok?Math.min((P.words[x.id]?.b||0)+1,5):0;P.words[x.id]={b,d:day(GAP[b]),t:Date.now()};if(!ok)queue.push(x);did();card();vocab()}
+$("wPlay").onclick=()=>speak(queue[0].w[0],true,.85);$("wShow").onclick=()=>{card(true);speak(queue[0].w[3],true)};$("wNo").onclick=()=>rateW(false);$("wYes").onclick=()=>rateW(true);
+$("wMic").onclick=()=>{const x=queue[0];listen($("wMic"),x.w[0],h=>{if(x!==queue[0])return;$("wMsg").textContent=grade(x.w[0],h).score===100?"听清了，读对了":"听成了 “"+h+"”，听一遍再试"})};
+$("q").oninput=vocab;function scope(v){S.scope=v;$("scopeOne").setAttribute("aria-pressed",v==="one");$("scopeAll").setAttribute("aria-pressed",v==="all");requeue();vocab();local()}
+$("scopeOne").onclick=()=>scope("one");$("scopeAll").onclick=()=>scope("all");
+
+/* 自由对练与自定义场景 */
+const opener=()=>{const s=scene(),k=s.lines.findIndex(l=>!l[0]);return s.lines[k]?.[1]||"Hi, how can I help?"};
+function drawChat(){const c=$("chat");if(!chat.length)chat=[{r:"a",reply:opener()}];c.replaceChildren(...chat.map(m=>{const d=mk("div",m.r==="u"?"u":"");const p=mk("span","",m.r==="u"?m.text:m.reply);d.append(p);if(m.r==="a"){if(m.zh)d.append(mk("p","sub",m.zh));if(m.fix)d.append(mk("p","fix","你上一句可以说："+m.fix));const b=mk("button","","听");b.onclick=()=>speak(m.reply,false);d.append(mk("br"),b);if(m.fix){const f=mk("button","","听改进句");f.style.marginLeft="8px";f.onclick=()=>speak(m.fix,true);d.append(f)}}return d}));c.scrollTop=c.scrollHeight}
+const fail=e=>e?.code==="not_granted"?"需要你允许这个页面使用 Claude 才能对练":e?.code==="rate_limited"?"用得有点快，稍等一会再试":"这次没成功，再试一次";
+async function send(){const t=$("say").value.trim();if(!t||busy)return;if(!ask){$("mkMsg").textContent="这里连不上 Claude，请在 Claude 里打开本页";return}
+  const s=scene(),id=s.id;busy=true;$("send").disabled=true;$("send").textContent="对方在想…";chat.push({r:"u",text:t});$("say").value="";drawChat();
+  const sys=`Role-play for spoken English practice. The learner is a Chinese operations lead based in Vietnam who runs overseas growth for crypto exchanges; intermediate-low English. Scene: "${s.name}". You play: ${s.other}. Stay in role. Reply in 1-2 short natural spoken sentences and usually end with a question. Never promise profits or give trading advice. If the learner's last message has an error, sounds unnatural or contains Chinese, give one corrected natural English version of it in "fix"; otherwise "fix" is "". ${s.lang==="es"?"IMPORTANT: speak very simple Argentine Spanish (voseo), not English; the learner is a total beginner in Spanish, and fix must be Spanish. ":""}Return only JSON: {"reply":"English","zh":"reply in Chinese","fix":""}`;
+  const msgs=[];chat.slice(-13).forEach(m=>{const role=m.r==="u"?"user":"assistant",content=m.r==="u"?m.text:JSON.stringify({reply:m.reply,zh:m.zh||"",fix:m.fix||""});if(!msgs.length&&role==="assistant"||!msgs.length)msgs.push({role:"user",content:sys+"\nBegin."});if(role!==msgs.at(-1).role)msgs.push({role,content});else msgs.at(-1).content+="\n"+content});
+  try{const v=await ask.json(msgs);if(id!==S.scene)return;chat.push({r:"a",reply:String(v.reply||"Sorry, could you say that again?"),zh:String(v.zh||""),fix:String(v.fix||"")});drawChat();did();if(S.tab==="free")speak(chat.at(-1).reply,false)}
+  catch(e){if(id===S.scene){chat.pop();$("say").value=t;drawChat();$("mkMsg").textContent=fail(e)}}
+  finally{busy=false;$("send").disabled=false;$("send").textContent="发送"}}
+$("send").onclick=send;$("say").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+$("sayMic").onclick=()=>listen($("sayMic"),"",h=>{$("say").value=($("say").value+" "+h).trim();$("say").focus()});
+$("restart").onclick=()=>{hush();chat=[];drawChat()};
+$("make").onclick=async()=>{const t=$("idea").value.trim(),m=$("mkMsg");if(!t){m.textContent="先写一句场景描述";return}if(!ask){m.textContent="这里连不上 Claude，请在 Claude 里打开本页";return}
+  $("make").disabled=true;m.textContent="正在写对话…";
+  try{const v=await ask.json(`Create a spoken-English practice scene for a Chinese operations lead based in Vietnam who runs overseas growth for crypto exchanges (intermediate-low English). Scene request: ${JSON.stringify(t)}. 8 alternating lines, natural, each under 14 words, numbers spelled out, no promises of profit. 8 useful words with American IPA (no slashes). Return only JSON: {"name":"short Chinese name, max 10 chars","other":"the other person's role in Chinese","lines":[[1 if learner speaks else 0,"English","Chinese"]],"words":[["word","ipa","Chinese","short English example"]]}`);
+    const lines=(v.lines||[]).filter(l=>Array.isArray(l)&&l[1]).map(l=>[+l[0]?1:0,String(l[1]),String(l[2]||"")]),ws=(v.words||[]).filter(w=>Array.isArray(w)&&w[0]).map(w=>[0,1,2,3].map(k=>String(w[k]||"")));if(!lines.length)throw{};
+    const s={id:"my"+Date.now(),name:String(v.name||"我的场景").slice(0,14),other:String(v.other||"对方"),lines,words:ws};custom.push(s);local();
+    if(synced)db.doc("data/users/"+uid+"/"+s.id).set({json:JSON.stringify(s)}).catch(()=>{});$("idea").value="";m.textContent="";tab("talk");pick(s.id)}
+  catch(e){m.textContent=fail(e)}finally{$("make").disabled=false}};
+
+function tab(t){if(listening)stopListen();stopMode();hush();S.tab=t;for(const x of["talk","words","free"]){$("p-"+x).hidden=x!==t;$("t-"+x).setAttribute("aria-selected",x===t)}stage();local()}
+for(const x of["talk","words","free"])$("t-"+x).onclick=()=>tab(x);
+function drawAll(){S.i=Math.min(S.i,scene().lines.length-1);list();stage();requeue();vocab();drawChat();stats()}
+addEventListener("keydown",e=>{if(S.tab!=="talk"||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const f={" ":"play",ArrowRight:"next",ArrowLeft:"prev",r:"mic"}[e.key];if(f&&!$(f).hidden){e.preventDefault();$(f).click()}});
+
+function start(d){if(d?.S){Object.assign(S,d.S);chat=d.chat||[]}$("rate").value=S.rate;$("hideZh").setAttribute("aria-pressed",S.hideZh);if(d?.say)$("say").value=d.say;if(d?.idea)$("idea").value=d.idea;$("scopeOne").setAttribute("aria-pressed",S.scope==="one");$("scopeAll").setAttribute("aria-pressed",S.scope==="all");rail();drawAll();tab(S.tab)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,chat,say:$("say").value,idea:$("idea").value}));
+start(hot?.data);hot?.ready?.(d=>{if(d?.S)start(d)});
+if(window.claude?.use){const use=n=>claude.use(n).catch(()=>null);
+  use("tts").then(t=>tts=t);use("sample").then(a=>ask=a);
+  use("dictation").then(d=>{dic=d;if(!d)return;mics();
+    d.onPartial(({text})=>{if(listening){listening.part=text;listening.last=Date.now()}});
+    d.onFinal(({text})=>{if(listening){listening.fin+=" "+text;listening.part="";listening.last=Date.now()}});
+    d.onState(({state})=>{if(state==="idle"&&listening&&!listening.stopping&&listening.last)setTimeout(endListen,300)})});
+  (async()=>{const[a,u]=await Promise.all([use("db"),use("user")]);if(!a||!u)return;try{db=a;uid=await u.id();if(!uid)return;const c=await db.collection("data/users/"+uid).get();if(c.metadata?.fromCache)return;
+    const cloud=[];c.docs.forEach(s=>{if(s.id==="progress")merge(s.data());else try{const v=JSON.parse(s.data().json);if(v.lines?.length)cloud.push(v)}catch(e){}});
+    custom=[...cloud,...custom.filter(x=>!cloud.some(y=>y.id===x.id))];synced=true;local();rail();list();stats();if(S.tab!=="talk"||!mode)stage();requeue();vocab()}catch(e){}})()}
+}
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+<style>
+.top{padding-top:max(18px,env(safe-area-inset-top))}main{padding-bottom:env(safe-area-inset-bottom)}
+#t-free{display:none}button{touch-action:manipulation}
+#tip{background:var(--ink);color:var(--bg);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}#tip button{border-color:var(--bg);flex:none}
+</style>
+<script>
+{
+const MAP=__MAP__,A=new Audio(),mem=new Map();let cur=null,open=false;
+addEventListener("click",()=>{if(!open){open=true;if(!A.src){A.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";A.play().catch(()=>{})}}},true);
+const load=i=>{if(!mem.has(i))mem.set(i,fetch("a/"+i+".mp3").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{mem.delete(i);throw e}));return mem.get(i)};
+const end=ok=>{const c=cur;cur=null;if(c){clearTimeout(c.t);c.r(ok)}};
+A.onended=()=>end(true);A.onerror=()=>cur?.on&&end(false);
+window.playUrl=(u,rate=1)=>new Promise(r=>{end(false);const c=cur={r,on:true};c.t=setTimeout(()=>{if(cur===c)end(false)},30000);A.src=u;A.preservesPitch=true;A.defaultPlaybackRate=rate;A.playbackRate=rate;A.play().catch(()=>{if(cur===c)end(false)})});
+let token=0;
+const tts={stop(){token++;A.pause();end(false);try{speechSynthesis.cancel()}catch(e){}},
+ async speak(t,{rate=1}={}){tts.stop();const me=token,i=MAP[t];
+  if(i!=null)try{const u=await load(i);if(me!==token)throw{code:"replaced"};if(await playUrl(u,rate))return;throw{code:"replaced"}}catch(e){if(e?.code)throw e}
+  if(me!==token)throw{code:"replaced"};
+  if(!("speechSynthesis" in window))throw{code:"error"};
+  await new Promise((ok,no)=>{const s=new SpeechSynthesisUtterance(t),l=/[áéíóúñ¿¡]/i.test(t)?"es":"en";s.lang=l==="es"?"es-ES":"en-US";s.rate=rate;const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith(l==="es"?"es":"en-US"));if(v)s.voice=v;const x=setTimeout(()=>no({code:"error"}),15000);s.onend=()=>{clearTimeout(x);ok()};s.onerror=()=>{clearTimeout(x);no({code:"error"})};speechSynthesis.speak(s)})}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,wx=/MicroMessenger/i.test(navigator.userAgent);
+let part=()=>{},state=()=>{},rec=null,over=null;
+const dic=SR&&!wx?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
+ start(){return new Promise((ok,no)=>{rec=new SR;rec.lang="en-US";rec.continuous=true;rec.interimResults=true;over=new Promise(r=>rec.onend=()=>{r();state({state:"idle"})});rec.onstart=()=>ok();rec.onerror=e=>no({code:/not-allowed|service/.test(e.error)?"not_granted":"error"});rec.onresult=e=>part({text:[...e.results].map(r=>r[0].transcript).join(" ")});rec.start()})},
+ async stop(){rec?.stop();await over}}:null;
+window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
+window.addEventListener("load",()=>{
+ const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
+ if(!alone&&!seen&&(wx||/iPhone|iPad/.test(navigator.userAgent))){const d=document.createElement("div");d.id="tip";d.innerHTML="<span></span><button>知道了</button>";d.firstChild.textContent=wx?"想当 App 用：点右上角 ···，选“在 Safari 中打开”，再添加到主屏幕。":"想当 App 用：点分享按钮，选“添加到主屏幕”。";d.lastChild.onclick=()=>{d.remove();try{localStorage.setItem("en.tip",1)}catch(e){}};document.body.prepend(d)}
+ /* 录音对比 */
+ const b=document.getElementById("rec");if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return;b.hidden=false;let m=null,url;
+ const say=t=>document.getElementById("msg").textContent=t;
+ b.onclick=async()=>{if(m){m.stop();return}tts.stop();b.disabled=true;let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){say("没有麦克风权限。微信里不行就用 Safari 打开");b.disabled=false;return}
+  const text=document.getElementById("en").innerText.trim(),bits=[];m=new MediaRecorder(s);m.ondataavailable=e=>bits.push(e.data);
+  const lim=setTimeout(()=>m?.stop(),20000);
+  m.onstop=async()=>{clearTimeout(lim);s.getTracks().forEach(t=>t.stop());const type=m.mimeType;m=null;b.textContent="录音对比";if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(bits,{type}));say("先放原音…");try{await tts.speak(text)}catch(e){}say("这是你的录音");say(await playUrl(url)?"对比一下重音和停顿，不满意再录一次":"录音没播出来，再录一次")};
+  m.start();b.textContent="停止并对比";b.disabled=false;say("正在录音，请读出来…")}
+});
+}
+</script>
