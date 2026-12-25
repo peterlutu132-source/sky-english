@@ -35,7 +35,7 @@
 - 资讯：最上方“主要行情”（币安和腾讯财经公开接口，页面实时取，不用维护），下面是“今日要闻”（news.json 每期的 `top`，手机语音播报），再下面是“资讯速递”（每期 items）和“精选”（deep.json 中 zone 为 news 的文章）。只放金融、宏观、加密和交易所行业。
 - 探索：AI、医疗、能源、具身智能、通信、科学。“深度”是 deep.json 中 zone 为 exp 的文章；“人物”是 stories.json 的 lives；“历史”见下。
 - 认知：书籍、案例、战例（stories.json 的 battles）、大牛、工具。
-- 探索·历史：世界地图 + 专题。专题在 history.json；地名和导读在 places.json（`p` 是地名，`g` 是导读：名称 → [一句话, 正文]）。底图 `site/map/` 和国界、地名来自 Natural Earth（公有领域）；其余章节由页面实时读取中文维基百科（CC BY-SA 4.0）。地图库 Leaflet 1.9.4（BSD-2）。
+- 探索·历史：世界地图 + 专题。专题在 history.json；地名和导读在 places.json（`p` 是地名，`g` 是导读：名称 → [一句话, 正文]）。3D 地球用 MapLibre GL（BSD-3）。底图 `site/map/` 由 NASA 蓝色大理石影像和 Natural Earth 地貌阴影合成（公有领域）；联网时叠加 NASA GIBS、EOxCloudless 哨兵二号影像（CC BY-NC-SA 4.0，仅限非商业，页面必须保留署名）和 AWS 全球高程；国界、河流、地名来自 Natural Earth；其余章节由页面实时读取中文维基百科（CC BY-SA 4.0）。
 - `top` 的写法：date（12 月 26 日）、min（分钟）、title、items（4 到 6 条 [标题, 播报稿]）。播报稿是给耳朵听的：短句，百分比和大数写成中文读法，不放网址、括号和符号。
 - 要闻音频：写好 `top` 后运行 `python3 src/brief.py <模型目录>`，生成 `site/b/*.mp3` 并把 audio、t、min 写回 news.json（依赖和模型下载地址见脚本开头）。改了 top 的文字必须重新生成。页面在没有 audio 时才用手机自带语音，iPhone 上可能没声音。
 - 加样式时先搜一遍类名，避免和已有的重名。
