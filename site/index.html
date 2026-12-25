@@ -228,14 +228,14 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 <div class="stat">今天 <b id="sToday">0</b>/4　连续 <b id="sStreak">0</b> 天</div>
 </div></header>
 <nav class="w subnav" id="langNav" aria-label="语言学习" hidden><div class="seg"><button id="t-hw">高频词汇</button><button id="t-hs">高频句子</button><button id="t-free">自由对练</button></div><select id="lang" aria-label="学习语言"><option value="en">英语</option><option value="es">西班牙语</option></select></nav>
-<nav class="w subnav" id="mindNav" aria-label="认知提升" hidden><div class="seg"><button id="k-book">书籍</button><button id="k-case">案例</button><button id="k-war">战例</button><button id="k-hist">历史</button><button id="k-master">大牛</button><button id="k-tool">工具</button></div></nav>
+<nav class="w subnav" id="mindNav" aria-label="认知提升" hidden><div class="seg"><button id="k-book">书籍</button><button id="k-case">案例</button><button id="k-war">战例</button><button id="k-master">大牛</button><button id="k-tool">工具</button></div></nav>
 
 <main>
 <section class="w" id="p-home">
 <figure class="motto"><blockquote>实践是检验真理的唯一标准</blockquote><figcaption>思想源自教员《实践论》（1937）<br>原句为《光明日报》1978 年文章标题</figcaption></figure>
 <div class="hero"><svg id="arc" viewBox="0 0 360 132" aria-hidden="true"></svg><div class="hm"><h2 id="hTitle"></h2><p id="hMsg"></p></div><div class="week" id="week"></div><button id="mini" aria-pressed="false">今天很忙，用 5 分钟版</button></div>
 <div id="tasks"></div>
-<button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：前沿、深度、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
+<button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：前沿、深度、历史、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
 <p class="rule"><b>习惯规则</b>一天完成任意 2 项就算达标。偶尔断一天不清零，连断两天才重新计。把每项绑在一个已有的习惯后面，忙的时候做 5 分钟版，保住节奏最重要。</p>
 </section>
 
@@ -304,7 +304,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 
 <section class="w" id="p-exp" hidden>
 <div class="row sb hd"><h2 class="xt">探索</h2></div>
-<div class="seg" id="xSeg" role="tablist"><button role="tab" data-k="card">前沿</button><button role="tab" data-k="deep">深度</button><button role="tab" data-k="lives">人物</button></div>
+<div class="seg" id="xSeg" role="tablist"><button role="tab" data-k="card">前沿</button><button role="tab" data-k="deep">深度</button><button role="tab" data-k="hist">历史</button><button role="tab" data-k="lives">人物</button></div>
 <div id="xBody"></div>
 <div id="xFeed"><div class="chips" id="xCats"></div><div class="chips" id="xFields"></div><div id="xList"></div></div>
 <p class="foot">内容依据公开史料和报道编写，有争议处会注明。点开来源可以核对。</p>
@@ -346,7 +346,7 @@ const dic=SR&&!wx?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="a428a00fc3";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="1a10045ce6";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -1088,7 +1088,7 @@ function storyOne(x){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","s
     const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);rest.append(en,l,recall(id,"",old||P.les[id]?"更新复盘":"完成，安排复习"),srcs(x.src))};
   o.append(...x.opts.map((t,i)=>{const k=mk("button","",t);k.onclick=()=>{P.exp[id]={ok:i===x.a?1:0,p:i,d:day(),t:Date.now()};save();show()};return k}));
   const sk=mk("button","fxm","不选，直接看分析");sk.onclick=()=>{P.exp[id]={ok:0,p:-1,d:day(),t:Date.now()};save();show()};rest.append(sk);b.append(H(bat?"如果你是主将":"如果是你"),mk("p","",x.q),o,rest);if(old)show();e.append(h,b);return e}
-/* 认知·历史：世界地图。底图为 Natural Earth 地貌瓦片（map/），地名在 places.json：[类型,中文,英文,纬度,经度,出现级别,维基数据编号,附注] */
+/* 探索·历史：世界地图。底图为 Natural Earth 地貌瓦片（map/），地名在 places.json：[类型,中文,英文,纬度,经度,出现级别,维基数据编号,附注] */
 let WM=null,WG=null,WP=null,wF="全部",wSel=null,wBd=null,wHi=null;const wOn=new Map(),WT={c:"国家和地区",t:"城市",r:"河流湖泊",s:"海洋",i:"岛屿",m:"山脉地貌"},WDEEP={"越南":"vietnam","河内":"vietnam","胡志明市":"vietnam","阿根廷":"argentina","布宜诺斯艾利斯":"argentina","土耳其":"ottoman","伊斯坦布尔":"ottoman","罗马":"rome","意大利":"rome","地中海":"rome","西安":"tang","中国":"qin"};
 const lazy=(t,a)=>new Promise((ok,no)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=no;document.head.append(e)});
 function wmBox(){if(WM)return WM;const M=WM=mk("div"),m=mk("div"),b=mk("div","wb"),q=mk("input"),fu=mk("button","","全屏"),l=mk("div","wl"),r=mk("div","wr");M.id="wm";m.id="wmap";r.hidden=true;q.type="search";q.placeholder="搜国家、城市、河流、海洋、岛屿";q.setAttribute("aria-label","搜索地名");b.append(q,fu);
@@ -1114,7 +1114,7 @@ async function place(p,fly){const my=++gTok,[t,n,en,la,lo,mz,q,x]=p,g=WP.g[n],s=
   const z=fly?Math.min(7,Math.max(2.5,mz+.8)):WG.getZoom(),rc=$("wmap").getBoundingClientRect(),vis=(Math.max(rc.top+60,60)+innerHeight*.38)/2,pt=WG.project([la,lo],z).add([0,Math.max(0,Math.min(rc.height/2-50,rc.top+rc.height/2-vis))]);WG[calm?"setView":"flyTo"](WG.unproject(pt,z),z,{duration:.7});wDraw();
   s.id="gs";s.setAttribute("role","dialog");s.setAttribute("aria-label",n);d.append(mk("h2","",n),mk("p","",[WT[t]==="山脉地貌"||t==="r"?x||WT[t]:WT[t],t==="r"||t==="m"?"":x,en].filter(Boolean).join("　")));c.onclick=gClose;h.append(d,c);s.append(h);
   if(g){const k=mk("div","gd");k.append(mk("b","",g[0]),mk("p","",g[1]));s.append(k)}
-  if(WDEEP[n]){const b=mk("button","main wide","读完整专题");b.onclick=()=>{hOpen=WDEEP[n];gClose();if(WM.classList.contains("full"))WM.querySelector(".wb button").click();S.mind="hist";deep();scrollTo({top:0})};s.append(b)}
+  if(WDEEP[n]){const b=mk("button","main wide","读完整专题");b.onclick=()=>{hOpen=WDEEP[n];gClose();if(WM.classList.contains("full"))WM.querySelector(".wb button").click();histV($("xBody"));scrollTo({top:0})};s.append(b)}
   W.append(mk("p","sub","正在取历史和文化资料…"));s.append(W,recall("g-"+n,"","记住了，安排复习"));{const f=s.lastChild.querySelector("textarea");if(f){f.rows=2;f.placeholder="关掉资料，用一两句话讲讲"+n}}document.body.append(s);
   const R=await wiki(p);if(my!==gTok||!s.isConnected)return;if(!R){const a=mk("a","","在维基百科打开“"+n+"”");a.href="https://zh.wikipedia.org/wiki/"+encodeURIComponent(n);a.target="_blank";a.rel="noopener noreferrer";W.replaceChildren(mk("p","sub",g?"更多资料暂时取不到，检查网络后再点一次。":"资料暂时取不到，检查网络后再点一次，或直接打开原文。"),a);return}
   const para=x=>x.split("\n").map(v=>v.trim()).filter(v=>v.length>1).map(v=>{const m=/^={3,}\s*(.+?)\s*={3,}$/.exec(v);return m?mk("h4","",m[1]):mk("p","",v)}).filter((e,i,a)=>e.tagName!=="H4"||a[i+1]?.tagName==="P"),out=[mk("h3","","概况"),...para(R.intro).slice(0,4)];
@@ -1127,9 +1127,9 @@ async function wiki(p){const k=p[6]||p[1];if(wkC[k])return wkC[k];const get=asyn
     const A=x.extract.split(/\n==\s*([^=\n]+?)\s*==\n/),secs=[];for(let i=1;i<A.length;i+=2)if(!/参考|參考|注释|註釋|注解|脚注|外部|延伸|扩展阅读|参见|參見|参看|另见|相关条目|资料来源|备注|图集|画廊|友好|姐妹|文献|來源|来源/.test(A[i])&&(A[i+1]||"").trim().length>20)secs.push([A[i],A[i+1]]);
     const o=s=>/历史|歷史|沿革/.test(s)?0:/文化|民俗|風俗|风俗|宗教|信仰|神话|传说|饮食|語言|语言|艺术/.test(s)?1:/社会|民族|人口/.test(s)?2:/地理|地形|气候|水文|流域|自然|环境|生态|概况/.test(s)?3:4;secs.sort((a,b)=>o(a[0])-o(b[0]));return wkC[k]={title:x.title,intro:A[0],secs}}catch(e){return null}}
 
-/* 认知·历史：专题文章 */
+/* 探索·历史：专题文章 */
 let HI=null,hOpen=null,hc="全部";
-async function histV(B){if(!HI)HI=await getJ("history");if(S.mind!=="hist")return;if(!HI){B.replaceChildren(mk("p","","没加载出来，检查网络后再点一次"));return}const o=HI.items.find(x=>x.id===hOpen);if(o){B.replaceChildren(histOne(o,B));return}
+async function histV(B){if(!HI)HI=await getJ("history");if(xk!=="hist")return;if(!HI){B.replaceChildren(mk("p","","没加载出来，检查网络后再点一次"));return}const o=HI.items.find(x=>x.id===hOpen);if(o){B.replaceChildren(histOne(o,B));return}
   const C=["全部","中国朝代","历史事件","世界帝国","国家"].filter(c=>c==="全部"||HI.items.some(x=>x.g===c)),ch=mk("div","chips"),G=mk("div","sgrid"),D=mk("details","hd3"),T=mk("table","vs");ch.id="hCat";if(!C.includes(hc))hc="全部";
   ch.append(...C.map(c=>{const b=mk("button","",c);b.setAttribute("aria-pressed",c===hc);b.onclick=()=>{hc=c;histV(B)};return b}));
   T.append(...HI.line.map(([a,b,c])=>{const r=mk("tr"),t=mk("td","",c),y=mk("span","sub",b);y.style.display="block";t.prepend(y);r.append(mk("th","",a),t);return r}));D.append(mk("summary","","中国朝代一览"),T);
@@ -1137,14 +1137,14 @@ async function histV(B){if(!HI)HI=await getJ("history");if(S.mind!=="hist")retur
 function histOne(x,B){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","sb2"),bk=mk("button","","返回历史"),H=t=>mk("h3","",t),m=mk("div","mp"),tb=R=>{const T=mk("table","vs");T.append(...R.map(([k,v])=>{const r=mk("tr");r.append(mk("th","",k),mk("td","",v));return r}));return T};bk.onclick=()=>{hush();hOpen=null;histV(B);scrollTo({top:0})};
   h.append(bk,mk("span","",x.g),mk("h2","",x.name),mk("p","",x.lead));b.append(tb(x.facts));m.append(axis(x));b.append(m,tb(x.axis.map(([y,t])=>[yr(y),t])),...x.parts.flatMap(([k,t])=>bit(k,t)),...bit("有争议的地方",x.debate),...bit("用在今天",x.use),H("一句英文"));
   const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);b.append(en,l,recall("h-"+x.id,x.ask,"完成，安排复习"),srcs(x.src));e.append(h,b);return e}
-for(const b of $("xSeg").children)b.onclick=()=>{hush();xk=b.dataset.k;sOpen=null;dOpen=null;expV()};
+for(const b of $("xSeg").children)b.onclick=()=>{hush();xk=b.dataset.k;sOpen=null;dOpen=null;hOpen=null;if($("gs"))gClose();expV()};
 
 /* 探索·前沿：重磅、研究、推文，直接读 */
 let X=null,xCat="全部",xF="全部领域";const xOpen=new Set();
 async function xLoad(){const J=await getJ("explore");if(J)X=J.items||[];return X}
 const md=d=>{const[,m,x]=d.split("-");return+m+" 月 "+ +x+" 日"};
 async function expMini(){if(await xLoad()&&X.length)$("expMini").textContent="最新："+X[0].title}
-async function expV(){for(const b of $("xSeg").children)b.setAttribute("aria-selected",b.dataset.k===xk);const cd=xk==="card";$("xFeed").hidden=!cd;$("xBody").hidden=cd;if(xk==="deep")return deepV();if(!cd)return storyV("lives",$("xBody"));if(!await xLoad()){$("xList").replaceChildren(mk("p","sub","没加载出来，检查网络后再点一次“探索”"));return}xDraw()}
+async function expV(){for(const b of $("xSeg").children)b.setAttribute("aria-selected",b.dataset.k===xk);const cd=xk==="card";$("xFeed").hidden=!cd;$("xBody").hidden=cd;if(xk==="deep")return deepV();if(xk==="hist")return histV($("xBody"));if(!cd)return storyV("lives",$("xBody"));if(!await xLoad()){$("xList").replaceChildren(mk("p","sub","没加载出来，检查网络后再点一次“探索”"));return}xDraw()}
 function xDraw(){$("xCats").replaceChildren(...["全部","推文","重磅","研究","项目","收藏"].map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xCat);b.onclick=()=>{xCat=k;xDraw()};return b}));
   const O=["AI","具身智能","医疗","能源","通信","科学","加密"].filter(f=>X.some(x=>x.field===f));$("xFields").replaceChildren(...["全部领域",...O].map(k=>{const b=mk("button","",k);b.setAttribute("aria-pressed",k===xF);b.onclick=()=>{xF=k;xDraw()};return b}));
   const L=X.filter(x=>(xF==="全部领域"||x.field===xF)&&(xCat==="全部"||(xCat==="收藏"?P.exp[x.id]?.fav:x.kind===xCat)));$("xList").replaceChildren(...(L.length?L.map(xItem):[mk("p","sub",xCat==="收藏"?"还没有收藏。展开一条，点“收藏”就会留在这里。":"这一类暂时没有内容。")]))}
@@ -1162,7 +1162,7 @@ function recall(id,ask,btn){const f=mk("div"),t=mk("textarea"),b=mk("button","ma
   f.append(mk("h3","","用自己的话讲一遍"),mk("p","",ask),t,mk("div"),b,m);b.style.marginTop="10px";return f}
 let dv=0,who="全部";
 async function deep(){const v=++dv,k=S.mind,box=$("p-deep");if(!box.firstChild)box.append(mk("p","sub","正在加载…"));
-  if(k==="war")return storyV("battles",box);if(k==="hist")return histV(box);
+  if(k==="war")return storyV("battles",box);
   const J=await getJ({book:"books",case:"cases",master:"masters"}[k]);if(v!==dv||S.mind!==k)return;if(!J){box.replaceChildren(mk("p","","没加载出来，检查网络后再点一次。"));return}
   box.replaceChildren(...(k==="book"?bookV(J):k==="case"?caseV(J):masterV(J)))}
 function bookV(J){const B=J.books.find(b=>b.id===S.book)||J.books[0],id=i=>"b-"+B.id+"-"+i,isDue=i=>P.les[id(i)]&&P.les[id(i)].d<=day();
@@ -1229,13 +1229,14 @@ function bEnd(){if(!B)return;clearInterval(B.iv);B=null;$("bRun").hidden=true;$(
 $("bPause").onclick=()=>{if(!B)return;B.pause=!B.pause;if(B.pause)B.rem=B.end-Date.now();else B.end=Date.now()+B.rem;$("bPause").textContent=B.pause?"继续":"暂停"};
 $("bSkip").onclick=()=>{if(!B)return;if(!B.rest)B.skip=1;bNext()};$("bStop").onclick=()=>{bEnd();bodyV()};
 
+if(S.mind==="hist")S.mind="book";
 function tab(t){bStop();if($("gs"))gClose();if(WM?.classList.contains("full"))WM.querySelector(".wb button").click();if(listening)stopListen();stopMode();hush();if(t!=="body")bEnd();S.tab=t;const lang=["talk","words","free"].includes(t),mind=t==="mind";
   const both=t==="talk"||t==="words";$("p-words").hidden=$("p-talk").hidden=!both;$("p-free").hidden=t!=="free";segs();if(both){daily();rail()}
   if(lang)S.lang=t;$("langNav").hidden=!lang;$("mindNav").hidden=!mind;$("p-learn").hidden=!learn();$("p-deep").hidden=!mind||S.mind==="tool";$("p-home").hidden=t!=="home";$("p-news").hidden=t!=="news";$("p-body").hidden=t!=="body";$("p-exp").hidden=t!=="exp";
   for(const x of["home","lang","mind","news","exp","body"])$("m-"+x).setAttribute("aria-selected",x===(lang?"lang":t));
-  for(const x of["book","case","war","hist","master","tool"])$("k-"+x).setAttribute("aria-selected",x===S.mind);
+  for(const x of["book","case","war","master","tool"])$("k-"+x).setAttribute("aria-selected",x===S.mind);
   stage();if(t==="home")homeV();if(mind)S.mind==="tool"?lesson():deep();if(t==="news")news();if(t==="body")bodyV();if(t==="exp")expV();local()}
-for(const x of["home","body","exp"])$("m-"+x).onclick=()=>tab(x);for(const x of["book","case","war","hist","master","tool"])$("k-"+x).onclick=()=>{hush();sOpen=null;hOpen=null;if($("gs"))gClose();S.mind=x;tab("mind")};
+for(const x of["home","body","exp"])$("m-"+x).onclick=()=>tab(x);for(const x of["book","case","war","master","tool"])$("k-"+x).onclick=()=>{hush();sOpen=null;S.mind=x;tab("mind")};
 $("m-lang").onclick=()=>tab(S.lang||"talk");$("m-mind").onclick=()=>tab("mind");$("m-news").onclick=()=>tab("news");
 $("lang").onchange=e=>{if(S.scope==="one")S.scope="hw";pick(all().find(s=>lOf(s)===e.target.value).id);segs()};$("region").onchange=e=>pick(e.target.value);
 $("t-free").onclick=()=>tab("free");
