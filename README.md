@@ -37,3 +37,5 @@
 - 认知：书籍、案例、战例（stories.json 的 battles）、历史、大牛、工具。
 - 历史：世界地图 + 专题。专题在 history.json；地名和导读在 places.json（`p` 是地名，`g` 是导读：名称 → [一句话, 正文]）。底图 `site/map/` 和国界、地名来自 Natural Earth（公有领域）；其余章节由页面实时读取中文维基百科（CC BY-SA 4.0）。地图库 Leaflet 1.9.4（BSD-2）。
 - `top` 的写法：date（12 月 26 日）、min（分钟）、title、items（4 到 6 条 [标题, 播报稿]）。播报稿是给耳朵听的：短句，百分比和大数写成中文读法，不放网址、括号和符号。
+- 要闻音频：写好 `top` 后运行 `python3 src/brief.py <模型目录>`，生成 `site/b/*.mp3` 并把 audio、t、min 写回 news.json（依赖和模型下载地址见脚本开头）。改了 top 的文字必须重新生成。页面在没有 audio 时才用手机自带语音，iPhone 上可能没声音。
+- 加样式时先搜一遍类名，避免和已有的重名。
