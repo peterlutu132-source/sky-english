@@ -31,7 +31,7 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 .mark{width:36px;height:36px;border-radius:10px;background:var(--ink);padding:5px;flex:none}
 .top h1{font-size:23px;font-weight:800;line-height:1;margin:0;flex:1;letter-spacing:-.02em}
 .stat{font-size:14px;font-weight:600;color:var(--onsun);white-space:nowrap}.stat b{color:var(--ink);font-size:17px;font-weight:800}
-.tabs{position:fixed;inset:auto 0 0;z-index:9;display:flex;background:#fff;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(90,66,0,.16)}
+.tabs{position:fixed;inset:auto 0 0;z-index:9;display:flex;background:#fff;padding:8px 8px max(8px,calc(env(safe-area-inset-bottom,0px) - 6px));border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(90,66,0,.16)}
 .tabs button{flex:1;display:grid;justify-items:center;gap:2px;padding:6px 2px;background:none;color:#7d7763;font-size:13px;line-height:1.25;border-radius:14px}
 .tabs button[aria-selected=true]{background:none;color:var(--ink)}.tabs svg.i{padding:3px 0;height:30px;width:52px;border-radius:15px}.tabs button[aria-selected=true] svg.i{background:var(--sun)}
 .subnav{padding-block:4px 10px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
@@ -45,6 +45,7 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 @media(min-width:900px){body{padding-bottom:40px}.tabs{position:static;box-shadow:none;background:rgba(255,255,255,.45);border-radius:16px;padding:4px}.tabs button{display:flex;align-items:center;gap:6px;padding:4px 14px;font-size:15px;color:var(--ink)}.tabs button[aria-selected=true]{background:var(--ink);color:#fff}.tabs svg.i{width:20px;padding:0}.tabs button[aria-selected=true] svg.i{background:none}.top h1{flex:none}.stat{margin-left:auto}}
 
 /* 今日 */
+.motto{margin:2px 4px 16px;border-left:3px solid var(--ink);padding-left:14px}.motto blockquote{margin:0;font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;font-weight:700;font-size:clamp(21px,6.1vw,27px);line-height:1.35}.motto figcaption{margin-top:4px;font-size:14px;line-height:1.5;color:var(--onsun)}
 .hero{background:var(--ink);color:#fff;border-radius:24px;padding:22px}
 .hero .now2{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:16px;align-items:center}
 .hero h2{font-size:28px;font-weight:800;line-height:1.2}.hero p{color:#cfc9b4;margin-top:6px}
@@ -181,6 +182,7 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 
 <main>
 <section class="w" id="p-home">
+<figure class="motto"><blockquote>实践是检验真理的唯一标准</blockquote><figcaption>思想源自教员《实践论》（1937）<br>原句为《光明日报》1978 年文章标题</figcaption></figure>
 <div class="hero"><div class="now2"><div><h2 id="hTitle"></h2><p id="hMsg"></p></div><div id="ring" aria-hidden="true"></div></div><div class="week" id="week"></div><button id="mini" aria-pressed="false">今天很忙，用 5 分钟版</button></div>
 <div id="tasks"></div>
 <button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：见闻、战例、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
@@ -956,10 +958,10 @@ function bookV(J){const B=J.books.find(b=>b.id===S.book)||J.books[0],id=i=>"b-"+
   pick.append(...[...new Set(J.books.map(b=>b.author))].map(w=>{const g=mk("optgroup");g.label=w;g.append(...J.books.filter(b=>b.author===w).map(b=>{const o=mk("option","","《"+b.title+"》"+(b.kind==="全本"?"全本":"")+"　"+prog(b)+"/"+b.days.length);o.value=b.id;o.selected=b===B;return o}));return g}));pick.onchange=()=>{S.book=pick.value;local();deep()};
   const st=mk("div","stage");const big=mk("p","big",d.t);st.append(mk("span","who","《"+B.title+"》"+B.author+"，第 "+(i+1)+" 天 / 共 "+B.days.length+" 天，已学 "+done),big,mk("p","zh",d.idea));
   const days=mk("div","days");days.append(...B.days.map((x,k)=>{const b=mk("button",P.les[id(k)]?"done":"",(k+1)+(isDue(k)?" 复习":""));b.title=x.t;b.setAttribute("aria-pressed",k===i);b.onclick=()=>{S.bd[B.id]=k;local();deep()};return b}));
-  const two=mk("div","two2"),l=mk("div"),r=mk("div");if(d.notes){l.append(mk("h3","","历代怎么注"));for(const[w,x]of d.notes){const p=mk("p","zhu");p.append(mk("b","",w),mk("span","",x));l.append(p)}l.append(...bit("分歧在哪里",d.diff));r.append(...bit("推导",d.logic))}else l.append(...bit("推导过程和依据",d.logic),...bit("书中的案例",d.case));const rc=recall(id(i),d.q);r.append(...bit("用到你身上",d.use),rc);two.append(l,r);
+  const two=mk("div","two2"),l=mk("div"),r=mk("div");if(d.notes){l.append(mk("h3","","历代怎么注"));for(const[w,x]of d.notes){const p=mk("p","zhu");p.append(mk("b","",w),mk("span","",x));l.append(p)}l.append(...bit("分歧在哪里",d.diff));r.append(...bit("推导",d.logic))}else l.append(...bit("推导过程和依据",d.logic),...bit("书中的案例",d.case),...(d.care?bit("读的时候留心",d.care):[]));const rc=recall(id(i),d.q);r.append(...bit("用到你身上",d.use),rc);two.append(l,r);
   rc.done=()=>{const b=days.children[i];b.className="done";b.textContent=i+1};
   const nx=mk("button","","下一天");nx.onclick=()=>{S.bd[B.id]=Math.min(i+1,B.days.length-1);local();deep();scrollTo({top:0})};nx.disabled=i===B.days.length-1;nx.style.marginTop="10px";r.append(nx);
-  const out=[pick,mk("p","sub",B.intro),days,st];if(d.text){const c=mk("div","classic");c.append(...d.text.map(x=>mk("p","",x)));out.push(mk("h3","","原文"),c);if(d.words){const u=mk("div","ci");u.append(...d.words.map(([a,x])=>{const q=mk("p");q.append(mk("b","",a),mk("span","","　"+x));return q}));out.push(mk("h3","","字词"),u,...bit("白话",d.plain))}}out.push(two);const sh=mk("div","sheet");sh.append(...out.splice(4));out.push(sh);return out}
+  const out=[pick,mk("p","sub",B.intro),days,st];if(d.text){const c=mk("div","classic");c.append(...d.text.map(x=>mk("p","",x)));out.push(mk("h3","","原文"),c);if(d.words){const u=mk("div","ci");u.append(...d.words.map(([a,x])=>{const q=mk("p");q.append(mk("b","",a),mk("span","","　"+x));return q}));out.push(mk("h3","","字词"),u,...bit("白话",d.plain))}}out.push(two);const sh=mk("div","sheet");sh.append(...out.splice(4));if(B.src)sh.append(srcs(B.src));out.push(sh);return out}
 function caseV(J){return[mk("p","sub","先写下你会怎么做，再看实际发生了什么。猜错的地方，就是最该学的地方。"),...J.cases.map(c=>{const id="c-"+c.id,e=mk("div","item"),g=mk("textarea"),b=mk("button","main","看实际发生了什么"),a=mk("div"),m=mk("p","sub");g.rows=3;g.id="g-"+id;g.value=P.notes[id+"-g"]?.v||"";g.setAttribute("aria-label","我的预测");g.oninput=()=>{P.notes[id+"-g"]={v:g.value,t:Date.now()};save()};
   const h=mk("h2","",c.title);e.append(mk("span","sub",c.tag+"　"+c.date),h,mk("p","",c.setup),...bit("你会怎么做？",c.ask),g,m,b);a.hidden=!P.les[id];b.hidden=!a.hidden;
   const ul=mk("ul");ul.append(...c.why.map(x=>mk("li","",x)));a.append(...bit("实际做法和结果",c.what),mk("h3","","拆解：为什么这样做"),ul,...bit("搬到你的业务",c.move),...bit("要存疑的地方",c.doubt),srcs(c.src),recall(id,"我的预测和实际差在哪？这个案例我能用在哪里？","学完这个案例"));
