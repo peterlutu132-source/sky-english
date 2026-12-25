@@ -593,6 +593,28 @@ words:[["subte","ˈsubte","地铁（阿根廷用词）","Tomo el subte."],["cuad
 [1,"¿Alguien habla inglés o chino?","有人会说英语或中文吗？"]],
 words:[["médico","ˈmeðiko","医生","¿Hay un médico?"],["dolor","doˈloɾ","疼痛","Tengo dolor de cabeza."],["fiebre","ˈfjeβɾe","发烧","No tengo fiebre."],["celular","seluˈlaɾ","手机","Perdí el celular."],["policía","poliˈsia","警察","Llame a la policía."],["denuncia","deˈnunsja","报案","Necesito la denuncia."]]}
 );
+SCENES.push(
+{id:"en-review",g:"工作",name:"交易复盘会",other:"交易员",lines:[
+[1,"Let's review your trading process from last week.","我们复盘一下你上周的交易流程。"],
+[0,"I made too many trades after the first loss.","第一次亏损后，我交易太频繁了。"],
+[1,"That's overtrading. What was your position size?","这就是过度交易。你当时仓位多大？"],
+[0,"Bigger than usual. I wanted to win it back.","比平时大，我想把亏的赚回来。"],
+[1,"So emotion took over, and you left your strategy.","所以是情绪占了上风，你偏离了策略。"],
+[0,"Yes. How do I avoid emotional trading?","对。怎样避免情绪化交易？"],
+[1,"Set a daily loss limit, then stop when you hit it.","设一个每日亏损上限，碰到就停。"],
+[1,"Discipline matters more than any single trade.","纪律比任何一笔交易都重要。"]],
+words:[["process","ˈprɑːses","流程","Follow the same process every day."],["trading process","ˈtreɪdɪŋ ˌprɑːses","交易流程","Write down your trading process."],["frequent","ˈfriːkwənt","频繁的","Frequent trading raises your costs."],["overtrading","ˌoʊvərˈtreɪdɪŋ","过度交易（带贬义）","Overtrading is a common mistake."],["strategy","ˈstrætədʒi","策略","Stick to one strategy."],["trading strategy","ˈtreɪdɪŋ ˌstrætədʒi","交易策略","Test your trading strategy first."],["position size","pəˈzɪʃən saɪz","仓位大小","Keep your position size small."],["position sizing","pəˈzɪʃən ˌsaɪzɪŋ","仓位管理：定多大仓位","Position sizing limits your losses."],["discipline","ˈdɪsəplɪn","纪律","Discipline takes practice."],["trading discipline","ˈtreɪdɪŋ ˌdɪsəplɪn","交易纪律","Good trading discipline protects you."],["mindset","ˈmaɪndset","心态","You need a calm mindset."],["trading mindset","ˈtreɪdɪŋ ˌmaɪndset","交易心态","Work on your trading mindset."],["emotional trading","ɪˌmoʊʃənəl ˈtreɪdɪŋ","情绪化交易","Emotional trading often ends badly."],["avoid","əˈvɔɪd","避免","Avoid emotional trading after a loss."]]},
+{id:"en-course",g:"工作",name:"交易课程与合规",other:"讲师",lines:[
+[1,"We need a new trading course for beginners.","我们需要一套给新手的交易课程。"],
+[0,"Should we start with technical indicators?","要从技术指标开始讲吗？"],
+[1,"No, start with a simple trading framework.","不，先讲一个简单的交易框架。"],
+[0,"Okay. Then risk and position management?","好。然后讲风险和仓位管理？"],
+[1,"Exactly. Indicators can come in week three.","对。指标可以放到第三周。"],
+[0,"Can I share examples of big wins?","我可以分享大赚的例子吗？"],
+[1,"Only with the losses too, and use the compliance script.","必须连亏损一起讲，并且使用合规话术。"],
+[1,"Never tell students what to buy or promise a return.","绝不能告诉学员买什么，也不能承诺收益。"]],
+words:[["indicator","ˈɪndɪkeɪtər","指标（图表上的）","This indicator shows momentum."],["technical indicator","ˌteknɪkəl ˈɪndɪkeɪtər","技术指标","No technical indicator is always right."],["metric","ˈmetrɪk","指标（考核、业务数据）","Which metric matters most?"],["course","kɔːrs","课程","The course has six lessons."],["training","ˈtreɪnɪŋ","培训（不可数，不加 s）","New staff need more training."],["trading course","ˈtreɪdɪŋ kɔːrs","交易课程","Our trading course is for beginners."],["framework","ˈfreɪmwɜːrk","框架","Use this framework to decide."],["trading framework","ˈtreɪdɪŋ ˌfreɪmwɜːrk","交易框架","Explain your trading framework simply."],["position management","pəˈzɪʃən ˌmænɪdʒmənt","仓位管理：持仓后的加减与退出","Position management starts after you enter."],["compliance","kəmˈplaɪəns","合规","Please check with compliance first."],["compliance script","kəmˈplaɪəns skrɪpt","合规话术","Read the compliance script before you go live."],["compliance communication","kəmˈplaɪəns kəˌmjuːnɪˌkeɪʃən","合规沟通","Compliance communication must be clear."]]}
+);
 {const G={trip:"出差","dxb-id":"出差","dxb-go":"出差","dxb-man":"出差","life-sim":"出差",food:"旅行","arg-food":"旅行","arg-go":"旅行","arg-es":"旅行","life-shop":"旅行","life-med":"旅行","life-lost":"旅行","dxb-rent":"长住","arg-rent":"长住"};
 for(const s of SCENES)s.g=G[s.id]||s.g&&!["迪拜","阿根廷","国外生活"].includes(s.g)&&s.g||"工作";const O=["工作","出差","旅行","长住"];SCENES.sort((a,b)=>O.indexOf(a.g)-O.indexOf(b.g))}
 </script>
