@@ -2,6 +2,214 @@
 "w": [
 [
 "交易",
+"market analysis",
+"ˈmɑːrkɪt əˌnæləsɪs",
+"行情分析",
+"I share market analysis every morning.",
+"我每天早上分享行情分析。"
+],
+[
+"交易",
+"futures",
+"ˈfjuːtʃərz",
+"合约（期货类）",
+"Futures are riskier than spot.",
+"合约比现货风险更大。"
+],
+[
+"交易",
+"perpetual contract",
+"pərˈpetʃuəl ˌkɑːntrækt",
+"永续合约",
+"A perpetual contract has no expiry date.",
+"永续合约没有到期日。"
+],
+[
+"交易",
+"trading signal",
+"ˈtreɪdɪŋ ˌsɪɡnəl",
+"交易信号",
+"A trading signal is not a guarantee.",
+"交易信号不代表一定准。"
+],
+[
+"交易",
+"profitable",
+"ˈprɑːfɪtəbəl",
+"盈利的",
+"Few traders stay profitable.",
+"能一直盈利的交易者很少。"
+],
+[
+"交易",
+"mindset",
+"ˈmaɪndset",
+"心态",
+"You need a calm mindset.",
+"你需要平稳的心态。"
+],
+[
+"交易",
+"emotion",
+"ɪˈmoʊʃən",
+"情绪",
+"Don't let emotion drive your trades.",
+"别让情绪左右你的交易。"
+],
+[
+"平台与规则",
+"platform",
+"ˈplætfɔːrm",
+"平台",
+"The platform is easy to use.",
+"这个平台很好用。"
+],
+[
+"平台与规则",
+"exchange",
+"ɪksˈtʃeɪndʒ",
+"交易所",
+"Which exchange do you use?",
+"你用哪个交易所？"
+],
+[
+"平台与规则",
+"trading fee",
+"ˈtreɪdɪŋ fiː",
+"手续费",
+"The trading fee is very low.",
+"手续费很低。"
+],
+[
+"平台与规则",
+"license",
+"ˈlaɪsəns",
+"牌照，许可证",
+"Does the exchange have a license?",
+"这家交易所有牌照吗？"
+],
+[
+"平台与规则",
+"legal",
+"ˈliːɡəl",
+"合法的",
+"Is it legal in this country?",
+"这在这个国家合法吗？"
+],
+[
+"平台与规则",
+"illegal",
+"ɪˈliːɡəl",
+"非法的",
+"Fake trading volume is illegal here.",
+"在这里，虚假交易量是违法的。"
+],
+[
+"平台与规则",
+"ranking",
+"ˈræŋkɪŋ",
+"排名",
+"Our ranking went up this week.",
+"我们这周排名上升了。"
+],
+[
+"增长与客户",
+"register",
+"ˈredʒɪstər",
+"注册（动词）",
+"You can register with your email.",
+"你可以用邮箱注册。"
+],
+[
+"增长与客户",
+"deposit",
+"dɪˈpɑːzɪt",
+"充值；存入",
+"How do I make a deposit?",
+"我怎么充值？"
+],
+[
+"增长与客户",
+"withdrawal",
+"wɪðˈdrɔːəl",
+"提现（名词）",
+"Your withdrawal is being processed.",
+"您的提现正在处理中。"
+],
+[
+"增长与客户",
+"conversion funnel",
+"kənˈvɜːrʒən ˌfʌnəl",
+"转化流程，转化漏斗",
+"Where do we lose people in the conversion funnel?",
+"转化流程里，人在哪一步流失？"
+],
+[
+"增长与客户",
+"client feedback",
+"ˌklaɪənt ˈfiːdbæk",
+"客户反馈",
+"Please collect client feedback every week.",
+"请每周收集客户反馈。"
+],
+[
+"增长与客户",
+"profit screenshot",
+"ˈprɑːfɪt ˌskriːnʃɑːt",
+"盈利截图",
+"A profit screenshot doesn't show the risk.",
+"盈利截图看不出风险。"
+],
+[
+"增长与客户",
+"sales commission",
+"ˈseɪlz kəˌmɪʃən",
+"提成",
+"Her sales commission is ten percent.",
+"她的提成是百分之十。"
+],
+[
+"运营与活动",
+"operations",
+"ˌɑːpəˈreɪʃənz",
+"运营",
+"He runs our operations in Vietnam.",
+"他负责我们在越南的运营。"
+],
+[
+"运营与活动",
+"event",
+"ɪˈvent",
+"活动",
+"The event starts this Friday.",
+"活动这周五开始。"
+],
+[
+"运营与活动",
+"campaign",
+"kæmˈpeɪn",
+"推广活动",
+"The campaign brought in new users.",
+"这次推广活动带来了新用户。"
+],
+[
+"运营与活动",
+"trading competition",
+"ˈtreɪdɪŋ ˌkɑːmpəˌtɪʃən",
+"交易大赛",
+"Join our trading competition this month.",
+"来参加我们这个月的交易大赛。"
+],
+[
+"运营与活动",
+"course materials",
+"ˈkɔːrs məˌtɪriəlz",
+"课程资料",
+"I'll send you the course materials.",
+"我把课程资料发给你。"
+],
+[
+"交易",
 "trading process",
 "ˈtreɪdɪŋ ˌprɑːses",
 "交易流程",
