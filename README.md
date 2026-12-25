@@ -5,7 +5,7 @@
 - `site/`：网页成品。服务器每 5 分钟同步一次这个目录
 - `src/page.html`：页面、语言场景、思维工具、锻炼动作
 - `src/page.html` 里的 `HF`：高频词汇和句子，新词优先加到这里
-- `src/news.json`、`cases.json`、`masters.json`、`books.json`、`explore.json`、`stories.json`：资讯、案例、大牛、书籍、探索
+- `src/news.json`、`cases.json`、`masters.json`、`books.json`、`explore.json`、`stories.json`、`deep.json`：资讯、案例、大牛、书籍、探索
 - 只改 JSON：在 `src/` 下改完，复制到 `site/` 同名文件即可
 - 改页面或语言场景：在 `src/` 下依次运行 `node jobs.js`、`python3 gen.py 0 1`、`python3 build.py`
 
@@ -17,6 +17,8 @@
 - 新内容加在数组最前面，不改旧条目的 `id`。资讯保留最近 14 期
 - 探索·前沿（explore.json 的 items）：kind 只用 推文 / 重磅 / 研究 / 项目，field 只用 AI / 具身智能 / 医疗 / 能源 / 通信 / 科学 / 加密，加密不超过两成。推文只写转述，必须有原帖或可靠报道；doubt 写明利益关系和未证实之处；涉及 Anthropic 时说明 Claude 是它的产品
 - 战例与人物（stories.json）：照现有条目的结构写。史料有出入必须写进 doubt / shadow，人物不能只写优点；战例必须配 map（360×280 的图元，A 为主角方、B 为对手），画完要截图检查重叠
+- 分工：资讯管宏观、加密、监管和大公司动态；探索·前沿管医疗、能源、具身智能、通信、科学、AI 技术和项目，不放加密。同一件事只出现在一处
+- 深度分析（deep.json）：先给结论，再给数据、推理、反方、三种可能和信号；数字必须有来源，判断要标明是判断
 - 仓库公开：不放密码、客户资料、业务数据、个人持仓或健康信息
 
 语音由 Kokoro 模型合成。

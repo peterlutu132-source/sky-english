@@ -2,44 +2,6 @@
  "cards": [],
  "items": [
   {
-   "id": "coinbase-80m",
-   "kind": "重磅",
-   "date": "2026-12-25",
-   "title": "Coinbase 充值系统漏洞，公司资金被盗约 8000 万美元",
-   "sum": "攻击者利用充值处理环节的一个漏洞，转走公司自有资金，多数是 USDC，还有少量 cbBTC，随后换成 ETH 和 DAI。Coinbase 说漏洞已经修好，客户资金没有受影响。",
-   "why": "出问题的是充值入账，不是冷钱包。这类环节各家交易所都有。客户很可能来问“你们安不安全”，客服最好先备好统一口径，只说平台公开承诺过的内容。",
-   "doubt": "8000 万是链上分析师的估算，另一家机构估 8600 万，Coinbase 没有公布数字。事件仍在进展。",
-   "src": [
-    [
-     "CoinDesk",
-     "https://coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
-    ]
-   ],
-   "field": "加密"
-  },
-  {
-   "id": "altman-agency",
-   "kind": "推文",
-   "date": "2026-12-23",
-   "title": "呼吁美国设立联邦机构，专管最强的 AI",
-   "sum": "他说模型在一些重要方面已经比人聪明，这是性质上的变化，需要联邦政府来管。他提议的机构只管少数最前沿的公司，给能力设上限，要继续提升就得先证明安全。",
-   "why": "行业领头人主动要求被监管，说明准入门槛可能抬高。大公司受影响小，后来者受影响大。用 AI 做业务的团队，要避免只依赖一家模型。",
-   "doubt": "OpenAI 本身就是规则的受益者之一，提议要结合这层利益来看。",
-   "src": [
-    [
-     "原帖",
-     "https://x.com/sama/status/2135841878721589325"
-    ],
-    [
-     "TechCrunch",
-     "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
-    ]
-   ],
-   "who": "Sam Altman",
-   "role": "OpenAI CEO",
-   "field": "AI"
-  },
-  {
    "id": "karpathy-x",
    "kind": "推文",
    "date": "2026-12-23",
@@ -56,22 +18,6 @@
    "who": "Andrej Karpathy",
    "role": "AI 研究者，现在 Anthropic",
    "field": "AI"
-  },
-  {
-   "id": "four-pillars",
-   "kind": "研究",
-   "date": "2026-12-23",
-   "title": "12 家机构去年的 94 个加密预测，命中了多少",
-   "sum": "Four Pillars 逐条打分：总命中率 47%。给出具体数字或期限的，只中 30%；只判断方向的，中了 75%。四家机构都预测比特币会创新高，没有发生；稳定币规模也没有一家估准。",
-   "why": "方向可以参考，点位不要当真。团队做预测类内容时，应该少给具体价位，多讲方向、依据和失效条件，这样也更经得起回看。",
-   "doubt": "打分由一家研究机构完成，“部分命中”记半分，有主观成分。方向性判断本来就更容易算对。",
-   "src": [
-    [
-     "TechFlow",
-     "https://www.techflowpost.com/en-US/article/36367/four-pillars-four-pillars-12-2026"
-    ]
-   ],
-   "field": "加密"
   },
   {
    "id": "neuralink-pivotal",
@@ -184,28 +130,6 @@
    ]
   },
   {
-   "id": "armstrong-tokens",
-   "kind": "推文",
-   "date": "2026-12-20",
-   "title": "大多数代币只是噪音和投机，那个阶段结束了",
-   "sum": "他点名真正跑通的五样：比特币、数字美元、全天候的代币化股票、即时的 DeFi 借贷，以及替人管钱的 AI。",
-   "why": "最大的合规交易所在公开改口：增长不再靠上新币，而是靠传统资产和稳定币。可以对照你们的产品线，看缺哪一块。",
-   "doubt": "这五样正好都是 Coinbase 在做的业务，既是判断，也是宣传。",
-   "src": [
-    [
-     "原帖",
-     "https://x.com/brian_armstrong/status/2134800986153886047"
-    ],
-    [
-     "COINOTAG",
-     "https://en.coinotag.com/brian-armstrong-5-crypto-building-blocks"
-    ]
-   ],
-   "who": "Brian Armstrong",
-   "role": "Coinbase CEO",
-   "field": "加密"
-  },
-  {
    "id": "p-anarlog",
    "kind": "项目",
    "field": "AI",
@@ -240,26 +164,6 @@
     ]
    ],
    "field": "AI"
-  },
-  {
-   "id": "stock-perps",
-   "kind": "重磅",
-   "date": "2026-12-18",
-   "title": "永续合约搬进美股：传统资产已占币安合约量约 35%",
-   "sum": "币安新增黄金、白银、闪迪股票和半导体 ETF 四个永续合约，用 USDC 结算，全天交易。CEO 邓伟政说，传统资产已占永续交易量约 35%。三天前，Coinbase 也在受监管的平台上线了 57 个美股和 ETF 永续。",
-   "why": "这是今年交易所最清楚的增量方向。用户不必离开平台就能交易美股和黄金，KOL 的选题也随之从币圈扩大到财报和宏观。",
-   "doubt": "每月 7000 亿到 8000 亿美元是 The Block 按占比推算的，不是币安公布的。部分合约杠杆高达百倍，风险很大，各地是否允许要看当地规定。",
-   "src": [
-    [
-     "The Block",
-     "https://theblock.co/news/markets/2026-12-18-binance-adding-usdc-settled-perpetuals-chip-stocks-precious-metals-456186"
-    ],
-    [
-     "CryptoNews",
-     "https://cryptonews.net/news/market/33906386/"
-    ]
-   ],
-   "field": "加密"
   },
   {
    "id": "agent-arena",
@@ -325,7 +229,8 @@
     ]
    ],
    "who": "Eric Topol",
-   "role": "心脏病学家，Scripps 研究所"
+   "role": "心脏病学家，Scripps 研究所",
+   "deep": "vaccine"
   },
   {
    "id": "p-popost",
@@ -367,7 +272,7 @@
    "title": "很多人以为中国新增电力靠煤，其实绝大部分是太阳能",
    "sum": "他回应了一张能源智库 Ember 的图：截至 10 月的一年里，中国新增发电量最多的是太阳能，其次是风电，煤电反而下降。截至 7 月底，中国太阳能装机约 1286 吉瓦，刚超过煤电的 1285 吉瓦。",
    "why": "算力的尽头是电力。谁的电便宜又增长快，谁就更容易建数据中心，这会影响下一轮 AI 产业落在哪里。",
-   "doubt": "装机超过不等于发电超过，太阳能只在白天发电。马斯克的公司本身就卖光伏和储能。",
+   "doubt": "“绝大部分”说得偏满：按 Ember 数据，太阳能占新增发电量六成多，煤电仍占总发电量一半以上。装机超过也不等于发电超过。马斯克的公司本身就卖光伏和储能。",
    "src": [
     [
      "中新社英文网",
@@ -379,7 +284,8 @@
     ]
    ],
    "who": "Elon Musk",
-   "role": "特斯拉 CEO"
+   "role": "特斯拉 CEO",
+   "deep": "power"
   },
   {
    "id": "feifei-atlas",
@@ -404,30 +310,6 @@
    "role": "World Labs 创始人，AMD 首席科学家"
   },
   {
-   "id": "ai-ecc",
-   "kind": "重磅",
-   "date": "2026-12-05",
-   "title": "AI 发现了现有加密算法的弱点，比特币几天跌去四分之一以上",
-   "sum": "12 月 2 日，美国三家政府机构说，AI 公司的发现影响到部分正在使用的加密技术，但不构成眼前的大范围威胁。5 日，Anthropic 和 OpenAI 确认，两家未发布的模型各自找到了弱点。《纽约时报》称涉及椭圆曲线加密。比特币从约 5.9 万美元一度跌到约 4.3 万美元。",
-   "why": "这是全行业今年最重要的一件事：各条链和钱包都要换成抗量子签名。用户最常问的会是“比特币会不会被破解”，团队应该有一份准确、不夸大的标准回答。",
-   "doubt": "官方没有点名哪种算法，也没有说比特币已被破解。说明：Anthropic 是当事方，也是开发 Claude 的公司，请直接看原始报道。",
-   "src": [
-    [
-     "The Block",
-     "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
-    ],
-    [
-     "卡巴斯基时间线",
-     "https://www.kaspersky.com/blog/ai-cryptanalysis-p256-2026/58863/"
-    ],
-    [
-     "CryptoSlate",
-     "https://cryptoslate.com/openai-and-anthropic-report-cryptographic-weaknesses-did-the-nsa-know-first/"
-    ]
-   ],
-   "field": "加密"
-  },
-  {
    "id": "peltan-texas",
    "kind": "推文",
    "field": "能源",
@@ -443,7 +325,8 @@
     ]
    ],
    "who": "Jesse Peltan",
-   "role": "能源创业者"
+   "role": "能源创业者",
+   "deep": "power"
   },
   {
    "id": "fan-groot",
