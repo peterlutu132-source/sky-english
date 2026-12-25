@@ -5,5 +5,6 @@ for(const s of S){const e=s.lang==='es';s.lines.forEach(l=>add(l[1],e?(l[0]?'em_
 for(const l of L){add(l.en,'af_heart',false);add(l.line,'af_heart',false)}
 for(const[k,h]of Object.entries(H)){const e=k==='es',v=e?'ef_dora':'af_heart';h.extra.forEach(w=>{add(w[0],v,e);add(w[3],v,e)});h.lines.forEach(l=>add(l[0],e?'em_alex':'am_michael',e))}
 for(const c of JSON.parse(require('fs').readFileSync(__dirname+'/explore.json','utf8')).cards)add(c.en,'af_heart',false);
+{const S=JSON.parse(require('fs').readFileSync(__dirname+'/stories.json','utf8'));for(const x of[...S.battles,...S.lives])add(x.en,'af_heart',false)}
 const n1=m.size;for(const s of S)for(const l of s.lines)for(const w of l[1].split(/\s+/)){const t=w.replace(/[.,?!¿¡]/g,'');add(t,s.lang==='es'?'ef_dora':'af_heart',s.lang==='es')}
 require('fs').writeFileSync(__dirname+'/jobs.json',JSON.stringify([...m.values()]));const names=l=>new Set(S.filter(s=>(s.lang||'en')===l).flatMap(s=>s.words.map(w=>w[0])));for(const l of['en','es'])for(const w of H[l].words)if(!names(l).has(w))throw Error('缺词 '+w);console.log(n1,m.size)

@@ -5,7 +5,7 @@
 - `site/`：网页成品。服务器每 5 分钟同步一次这个目录
 - `src/page.html`：页面、语言场景、思维工具、锻炼动作
 - `src/page.html` 里的 `HF`：高频词汇和句子，新词优先加到这里
-- `src/news.json`、`cases.json`、`masters.json`、`books.json`、`explore.json`：资讯、案例、大牛、书籍、探索卡片
+- `src/news.json`、`cases.json`、`masters.json`、`books.json`、`explore.json`、`stories.json`：资讯、案例、大牛、书籍、探索卡片
 - 只改 JSON：在 `src/` 下改完，复制到 `site/` 同名文件即可
 - 改页面或语言场景：在 `src/` 下依次运行 `node jobs.js`、`python3 gen.py 0 1`、`python3 build.py`
 
@@ -16,6 +16,7 @@
 - 事实和分析分开写。大牛观点必须附反面意见。不给买卖建议，不承诺收益
 - 新内容加在数组最前面，不改旧条目的 `id`。资讯保留最近 14 期
 - 探索卡片：题目要有悬念，三个选项都像真的，`a` 是正确答案序号（从 0 数，位置要打散）；有争议或被美化的地方必须说明
+- 战例与人物（stories.json）：照现有条目的结构写。史料有出入必须写进 doubt / shadow，人物不能只写优点；战例必须配 map（360×280 的图元，A 为主角方、B 为对手），画完要截图检查重叠
 - 仓库公开：不放密码、客户资料、业务数据、个人持仓或健康信息
 
 语音由 Kokoro 模型合成。
