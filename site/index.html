@@ -88,7 +88,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 @media (prefers-reduced-motion:no-preference){.plus{animation:plus 1.5s cubic-bezier(.2,.8,.2,1) both}.pt b.bump{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}}@keyframes plus{0%{opacity:0;transform:translateY(16px) scale(.8)}18%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 /* 今日要闻 */
 #top{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px}.th{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}.th small{color:var(--sub);font-size:14px}.th h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:23px;line-height:1.4;margin-top:2px}.playb{width:60px;height:60px;border-radius:50%;padding:0;display:grid;place-items:center}.playb svg.i{width:26px;height:26px}.tb{height:4px;border-radius:9px;background:var(--line);margin-top:14px;overflow:hidden}.tb i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
-#topL{list-style:none;margin:6px 0 0;padding:0}#topL li{padding:12px;margin-inline:-12px;border-radius:14px;cursor:pointer;transition:background .25s}#topL li{background:#fff}#topL li[hidden]{display:none}#topG:not(:empty){margin-bottom:14px}#topL li+li{margin-top:2px}#topL b{display:block;line-height:1.5}#topL p{font-size:15px;color:#4c4735;line-height:1.65;margin-top:2px}#topL .on{background:var(--soft)}#topL li:not(.on) p{display:none}
+#topL{list-style:none;margin:6px 0 0;padding:0}#topL li{padding:12px;margin-inline:-12px;border-radius:14px;cursor:pointer;transition:background .25s}#topL li{background:#fff}#topL li[hidden]{display:none}#topL li+li{margin-top:2px}#topL b{display:block;line-height:1.5}#topL p{font-size:15px;color:#4c4735;line-height:1.65;margin-top:2px}#topL .on{background:var(--soft)}#topL li:not(.on) p{display:none}
 @media (prefers-reduced-motion:no-preference){#gs{animation:gup .38s cubic-bezier(.2,.9,.2,1)}.gl button{animation:fade .3s}}@keyframes gup{from{transform:translateY(100%)}}
 
 /* 今日 */
@@ -302,7 +302,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 
 <section class="w" id="p-news" hidden>
 <div id="mkt" aria-label="主要行情"><div class="mh"><b>主要行情</b><span id="mkT" aria-live="off">正在加载…</span></div><div class="mg" id="mkG"></div></div>
-<div id="top" hidden><div class="th"><div><small id="topD"></small><h2 id="topH"></h2></div><button class="main playb" id="topP"></button></div><div class="tb"><i id="topB"></i></div><ol id="topL"></ol><div class="row sb" style="margin-top:8px"><span class="sub" id="topM">点标题就播，看完往右划掉</span><button id="topR">1 倍速</button></div></div><div id="topG"></div>
+<div id="top" hidden><div class="th"><div><small id="topD"></small><h2 id="topH"></h2></div><button class="main playb" id="topP"></button></div><div class="tb"><i id="topB"></i></div><ol id="topL"></ol><div class="row sb" style="margin-top:8px"><span class="sub" id="topM">点标题就播，看完往右划掉</span><button id="topR">1 倍速</button></div></div>
 <div class="seg" id="nSeg" role="tablist"><button role="tab" data-k="brief">资讯速递</button><button role="tab" data-k="deep">精选</button></div>
 <div id="dBody"></div><div id="nBrief">
 <div><div id="newsTop"><h2 id="nTitle">资讯速递</h2><select id="nEd" aria-label="选择期数"></select></div><p class="sub" id="nMeta" aria-live="polite"></p></div>
@@ -358,7 +358,7 @@ const dic=SR&&!wx&&!pwa?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="9009c9d99a";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="a54e675070";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -1012,7 +1012,7 @@ bA.onended=()=>{bStop();bA.currentTime=0;$("topB").style.width="0";$("topM").tex
 function bTts(i,T){if(!("speechSynthesis"in self)){$("topM").textContent="这个环境不能播放声音，请用手机浏览器打开";return}hush();const my=++bTok,Q=[];bOn=i;T.items.slice(i).forEach((x,k)=>{if(P.gone[tKey(x)])return;for(const y of(x[0]+"。"+x[1]).match(/[^。！？；]+[。！？；]?/g)||[])Q.push([i+k,y])});bDraw();const v=speechSynthesis.getVoices().find(v=>/^zh[-_](CN|Hans)/i.test(v.lang));let j=0;
   const go=()=>{if(my!==bTok)return;if(j>=Q.length){bStop();return}const[k,t]=Q[j++];if(k!==bOn){bOn=k;bDraw()}const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(v)u.voice=v;u.rate=bRate;u.onend=go;u.onerror=()=>my===bTok&&bStop();bTts.u=u;speechSynthesis.speak(u)};setTimeout(go,120)}
 function topV(){const T=N?.[0]?.top,c=$("top");c.hidden=!T;if(!T)return;bLoad();$("topD").textContent="今日要闻　"+T.date+"　约 "+T.min+" 分钟";$("topH").textContent=T.title;if($("topL").dataset.id!==N[0].id+T.title){$("topL").dataset.id=N[0].id+T.title;$("topL").replaceChildren(...T.items.map((x,i)=>{const l=mk("li");l.append(mk("b","",x[0]),mk("p","",x[1]));l.onclick=()=>bPlay(i);l.dataset.keep=1;return sw(l,tKey(x),()=>{topV();if(tNext(0)<0)habit("news")})}))}
-  T.items.forEach((x,i)=>$("topL").children[i].hidden=!!P.gone[tKey(x)]);const ks=T.items.map(tKey),gb=goneBar(ks,topV),all=ks.every(k=>P.gone[k]);if(gb[0]){const t=gb[0].firstChild;t.textContent="今日要闻"+t.textContent}$("topG").replaceChildren(...gb);if(all){if(bOn>=0)bStop();c.hidden=true;return}
+  T.items.forEach((x,i)=>$("topL").children[i].hidden=!!P.gone[tKey(x)]);const ks=T.items.map(tKey),all=ks.every(k=>P.gone[k]);if(all){if(bOn>=0)bStop();c.hidden=true;return}
   if(bOn>=0&&P.gone[ks[bOn]]){const j=tNext(bOn);if(j<0)bStop();else bPlay(j)}bDraw()}
 /* 要闻划掉的条目，播报时跳过；标题有更新会重新出现 */
 const tKey=x=>"t:"+N[0].id+":"+x[0],tNext=i=>{const a=N[0].top.items;for(let j=i;j<a.length;j++)if(!P.gone[tKey(a[j])])return j;return-1};
