@@ -6,8 +6,8 @@ from datetime import timezone
 from email.utils import parsedate_to_datetime
 OUT='site/live.json';UA='SKYPower-RSS/1.0 (+https://github.com/peterlutu132-source/sky-english)'
 FEEDS=[('Odaily','https://rss.odaily.news/rss/newsflash','odaily.news',14),('华尔街见闻','https://dedicated.wallstreetcn.com/rss.xml','wallstreetcn.com',14),('中新财经','https://www.chinanews.com.cn/rss/finance.xml','chinanews.com.cn',8)]
-CAT=[('加密',r'比特币|以太坊|BTC|ETH|SOL|加密|币安|Binance|Coinbase|OKX|Bybit|稳定币|USDT|USDC|链上|代币|交易所|DeFi|区块链|矿工|矿企|钱包|虚拟资产|数字资产|巨鲸|Hyperliquid|Tether'),
-('宏观',r'美联储|央行|降息|加息|利率|通胀|CPI|PCE|GDP|非农|失业|国债|美元|日元|越南盾|人民币|汇率|关税|财政部|SEC|CFTC|监管|证监会'),
+CAT=[('加密',r'比特币|以太坊|BTC|ETH|SOL|加密|币安|Binance|Coinbase|OKX|Bybit|稳定币|USDT|USDC|(?<!产业)链上|代币|交易所|DeFi|区块链|矿工|矿企|钱包|虚拟资产|数字资产|巨鲸|Hyperliquid|Tether'),
+('宏观',r'美联储|央行|降息|加息|利率|通胀|CPI|PCE|GDP|非农|失业|国债|美元指数|美元走|日元|越南盾|人民币汇率|汇率|关税|财政部|SEC|CFTC|监管|证监会'),
 ('市场',r'黄金|金价|白银|原油|油价|美股|A股|港股|越南|纳斯达克|标普|道指|沪指|股市|股价|IPO|上市|ETF|基金|期货|财报|市值|英伟达|特斯拉|半导体|芯片'),
 ('地缘',r'伊朗|以色列|俄罗斯|乌克兰|霍尔木兹|中东|停火|制裁|油轮|战争|袭击|军')]
 BAD=r'空投|抽奖|瓜分|报名|邀请|返佣|福利|优惠|Meme|MEME|涨幅榜|喊单|目标价|稳赚|暴富|早餐FM|直播|一图读懂|白毛股神|将上线|上线.{0,12}永续|广告|丨|｜'

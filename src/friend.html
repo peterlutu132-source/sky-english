@@ -66,7 +66,7 @@ const enter=()=>{if(calm)return;app.classList.remove("in");void app.offsetWidth;
 const io=!calm&&"IntersectionObserver"in window?new IntersectionObserver(L=>{let k=0;for(const e of L)if(e.isIntersecting){io.unobserve(e.target);setTimeout(()=>e.target.classList.add("in"),Math.min(k++,7)*45)}}):null;
 /* 完成庆祝：两侧礼炮撒花，点一下可提前关掉 */
 function party(name,note){document.querySelector(".party")?.remove();const o=document.createElement("button");o.className="party";o.setAttribute("aria-label",name+" 你真他妈棒，"+note+"。点一下关闭");o.innerHTML="<canvas></canvas><div><b></b><strong>你真他妈棒</strong><span></span></div>";o.querySelector("b").textContent=name;o.querySelector("span").textContent=note;document.body.append(o);
- const bye=()=>{if(o.dataset.x)return;o.dataset.x=1;o.classList.add("bye");setTimeout(()=>o.remove(),calm?0:350)};o.onclick=bye;setTimeout(bye,3600);self.Cheer?.play(name);navigator.vibrate?.([30,40,60]);if(calm)return;
+ const bye=()=>{if(o.dataset.x)return;o.dataset.x=1;o.classList.add("bye");setTimeout(()=>o.remove(),calm?0:350)};o.onclick=bye;setTimeout(bye,4400);self.Cheer?.play(name);navigator.vibrate?.([30,40,60]);if(calm)return;
  const c=o.firstChild,g=c.getContext("2d"),q=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight,C=["#ffc91a","#fff","#ff5a36","#1fa971","#3b82f6","#ff9ecb"],N=[];c.width=w*q;c.height=h*q;g.scale(q,q);
  const boom=(x,y,a,n)=>{for(let i=0;i<n;i++){const t=a+(Math.random()-.5)*1.05,v=(.45+Math.random()*.75)*Math.min(h,900)*1.45;N.push({x,y,vx:Math.cos(t)*v*.62,vy:Math.sin(t)*v,r:Math.random()*6,s:(Math.random()-.5)*14,f:Math.random()*6,z:6+Math.random()*7,c:C[i%6],k:i%3})}};
  boom(-10,h*.86,-1.15,80);boom(w+10,h*.86,-1.99,80);setTimeout(()=>boom(w/2,h*.3,-1.57,60),420);let l=performance.now();
