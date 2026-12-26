@@ -7,7 +7,7 @@ for t,v,_ in json.load(open('jobs-friend.json')):
     if os.path.exists(f'../site/a/{h}.mp3'):M[t]=h
     else:print('缺语音',t)
 J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-s=open('friend.html').read().replace('__LOGO__',open('friend-icon.svg').read().split('>',1)[1].replace('</svg>','')).replace('__DATA__',J(D)).replace('__MAP__',J(M));v=hashlib.sha1(s.encode()).hexdigest()[:10]
+s=open('friend.html').read().replace('__LOGO__',open('friend-icon.svg').read().split('>',1)[1].replace('</svg>','')).replace('__DATA__',J(D)).replace('__MAP__',J(M)).replace('../voice.js','../voice.js?v='+hashlib.sha1(open('voice.js','rb').read()).hexdigest()[:8],1);v=hashlib.sha1(s.encode()).hexdigest()[:10]
 open(O+'/index.html','w').write(s.replace('__VER__',v));json.dump({'v':v},open(O+'/version.json','w'))
 json.dump({"name":"Sunny Power","short_name":"Sunny Power","start_url":"./","scope":"./","display":"standalone","background_color":"#ffc91a","theme_color":"#ffc91a","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(180,512)]},open(O+'/manifest.json','w'),ensure_ascii=False)
 if not os.path.exists(O+'/icon-512.png'):

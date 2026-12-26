@@ -21,7 +21,7 @@ r('</title>','''</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">''')
 r('<!--rec-->','<button id="rec" hidden>录音对比</button>')
 r('<script>\n/* 场景数据',open('shim.html').read().replace('__MAP__',json.dumps(M,ensure_ascii=False).replace('<','\\u003c'))+'<script>\n/* 场景数据')
-ver=hashlib.sha1(s.encode()).hexdigest()[:10];s=s.replace('__VER__',ver);json.dump({'v':ver},open('../site/version.json','w'))
+s=s.replace('src="voice.js"','src="voice.js?v='+hashlib.sha1(open('voice.js','rb').read()).hexdigest()[:8]+'"');ver=hashlib.sha1(s.encode()).hexdigest()[:10];s=s.replace('__VER__',ver);json.dump({'v':ver},open('../site/version.json','w'))
 open('../site/index.html','w').write(s)
 import shutil;
 for n in ('news','books','cases','masters','explore','stories','deep','history','places','borders','rivers'):json.load(open(n+'.json'));shutil.copy(n+'.json',f'../site/{n}.json')
