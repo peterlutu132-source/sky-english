@@ -304,7 +304,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 <p class="big" id="lName"></p><p class="zh" id="lSum"></p>
 <div><p class="enline" id="lEn" lang="en"></p><p class="sub" id="lZh"></p></div>
 <p class="msg" id="lMsg" aria-live="polite"></p>
-<div class="row"><button class="main" id="lPlay">听英文</button><button id="lDue">去复习</button></div></div>
+<div class="row"><button class="main" id="lPlay">听英文</button></div></div>
 <div class="les"><div><h3>讲解</h3><p id="lBody"></p><h3>例子</h3><p id="lEx"></p><h3>用起来</h3><p id="lTodo"></p><textarea id="lNote" rows="4" placeholder="写在这里，自动保存" aria-label="我的笔记"></textarea></div>
 <div><h3>判断题</h3><p id="lQ"></p><div class="opts" id="lOpts"></div><p id="lWhy" style="margin-top:12px" aria-live="polite"></p></div><div class="pgr"><button id="lPrev">上一课</button><button id="lNext">下一课</button></div></div>
 <h2 class="hd" id="lTitle"></h2><div class="ll" id="lList"></div>
@@ -370,7 +370,7 @@ const dic=SR&&!wx&&!pwa?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="79f581b2df";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="14acd604f4";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -839,7 +839,7 @@ const MOD=["lang","mind","news","body"],cnt=d=>MOD.filter(m=>P.hab[d]?.[m]).leng
 function streak(){let n=0,miss=0;for(let o=good(day())?0:-1;o>-3000;o--){if(good(day(o))){n++;miss=0}else if(++miss>1)break}return n}
 /* 积分：使用、学习、锻炼都得分；每个星期几有自己的目标线，过线才撒花 */
 const HP={lang:5,mind:5,news:10,body:0},HN={lang:"语言完成",mind:"认知完成",news:"资讯完成",body:"锻炼完成"},BP={power:35,meal:20,pose:15,desk:8},
-PS=[["body","锻炼","力量训练 35，饭后活动 20，体态放松 15，办公室微运动 8；每种一天最多计 2 次"],["mind","认知","读完写复述 20，学完一个案例 15，看完一条大牛观点 4，答对一课 8（答错 3），当天首次完成再加 5"],["news","资讯","深度长文 6，要闻、速递、快讯每条 1（快讯最多 10），当天首次完成再加 10"],["lang","语言","跟读 90 分以上 2、80 分以上 1，场景每练完一步 3，记住一词 1，完成再加 5"],["exp","探索","深度长文 6，人物和战例 4，替主将做一次决定 3，一条前沿 2"],["use","使用","每 3 分钟 1 分，最多 10 分"]],
+PS=[["body","锻炼","力量训练 35，饭后活动 20，体态放松 15，办公室微运动 8；每种一天最多计 2 次"],["mind","认知","学完一章或一篇 10，写了复述再加 10，学完一个案例 15，看完一条大牛观点 4，答对一课 8（答错 3），当天首次完成再加 5"],["news","资讯","深度长文 6，要闻、速递、快讯每条 1（快讯最多 10），当天首次完成再加 10"],["lang","语言","跟读 90 分以上 2、80 分以上 1，场景每练完一步 3，记住一词 1，完成再加 5"],["exp","探索","深度长文 6，人物和战例 4，替主将做一次决定 3，一条前沿 2"],["use","使用","每 3 分钟 1 分，最多 10 分"]],
 TR=[[30,"基础"],[60,"进阶"],[100,"高阶"],[150,"强者"],[200,"卓越"],[250,"牛逼"],[300,"屌爆"],[350,"无敌"],[400,"神来"]],TD=[1,1,2,1,1,2,0],CAP={"f:":10,"w-":20,"v-":30},wdOf=(d=new Date())=>(d.getDay()+6)%7,tierOf=i=>(S.tier||TD)[i],goalOf=i=>TR[tierOf(i)][0],lvOf=t=>TR.filter(x=>t>=x[0]).length;
 function ptD(){const d=day();if(!P.pts[d]){for(const k in P.pts)delete P.pts[k].k;const h=P.hab[d]||{},b={};for(const m of MOD)if(h[m])b[m]=HP[m];P.pts[d]={b,k:{}}}return P.pts[d]}
 const ptSum=()=>Object.values(ptD().b).reduce((a,b)=>a+b,0);
@@ -995,19 +995,18 @@ $("make").onclick=async()=>{const t=$("idea").value.trim(),m=$("mkMsg");if(!t){m
     if(synced)db.doc("data/users/"+uid+"/"+s.id).set({json:JSON.stringify(s)}).catch(()=>{});$("idea").value="";m.textContent="";tab("talk");pick(s.id)}
   catch(e){m.textContent=fail(e)}finally{$("make").disabled=false}};
 
-/* 认知课程：答对按 1、3、7、15、30 天复习，答错第二天再来 */
+/* 认知课程：学完就算学完，不安排复习 */
 const course=()=>LESSONS,cur=()=>course().find(l=>l.id===S.les[S.tab])||course().find(l=>!P.les[l.id])||course()[0];
-const lDue=l=>P.les[l.id]&&P.les[l.id].d<=day();
-function lList(){const C=course(),c=cur(),done=C.filter(l=>P.les[l.id]).length,n=C.filter(lDue).length;$("lTitle").textContent="全部课程："+done+" / "+C.length+" 课已学";$("lDue").hidden=!n;$("lDue").textContent="去复习（"+n+"）";
+function lList(){const C=course(),c=cur(),done=C.filter(l=>P.les[l.id]).length;$("lTitle").textContent="全部课程："+done+" / "+C.length+" 课已学";
   
-  let g="";const out=[];for(const l of C){if(l.g!==g)out.push(mk("h3","",g=l.g));const b=mk("button"),p=P.les[l.id];b.append(mk("span","",l.name),mk("span","sub",!p?"":p.d<=day()?"待复习":"已学"));b.setAttribute("aria-current",l===c);b.onclick=()=>openL(l.id);out.push(b)}$("lList").replaceChildren(...out)}
+  let g="";const out=[];for(const l of C){if(l.g!==g)out.push(mk("h3","",g=l.g));const b=mk("button"),p=P.les[l.id];b.append(mk("span","",l.name),mk("span","sub",p?"已学":""));b.setAttribute("aria-current",l===c);b.onclick=()=>openL(l.id);out.push(b)}$("lList").replaceChildren(...out)}
 function lesson(){const C=course(),l=cur(),k=C.indexOf(l);S.les[S.tab]=l.id;$("lGroup").textContent=l.g;$("lPos").textContent=k+1+" / "+C.length;$("lName").textContent=l.name;$("lSum").textContent=l.sum;$("lEn").textContent=l.en+": "+l.line;$("lZh").textContent=l.lineZh;$("lBody").textContent=l.body;$("lEx").textContent=l.ex;$("lTodo").textContent=l.todo;$("lNote").value=P.notes[l.id]?.v||"";$("lQ").textContent=l.q;$("lWhy").textContent="";$("lMsg").textContent="";$("lPrev").disabled=k===0;$("lNext").disabled=k===C.length-1;$("lNext").textContent=C[k+1]?"下一课："+C[k+1].name:"已经是最后一课";$("lNext").className="";
   $("lOpts").replaceChildren(...l.opts.map((o,i)=>{const b=mk("button","",o);b.onclick=()=>answer(l,i);return b}));const q=P.exp["q-"+l.id];if(q&&okL(l.id))qShow(l,q.p);lList()}
 function qShow(l,i){[...$("lOpts").children].forEach((b,k)=>{b.disabled=true;if(k===l.a)b.className="right";else if(k===i)b.className="wrong"});$("lWhy").textContent=(i===l.a?"答对了。":"不对，绿色的是正确答案。")+l.why;$("lNext").className="main"}
-function answer(l,i){const ok=i===l.a,old=P.les[l.id],B=[...$("lOpts").children];B.forEach((b,k)=>{b.disabled=true;if(k===l.a)b.className="right";else if(k===i)b.className="wrong"});$("lWhy").textContent=(ok?"答对了。":"不对，绿色的是正确答案。")+l.why;
-  const early=old&&old.d>day();if(!(ok&&early)){const b=ok?Math.min((old?.b||0)+1,5):0;P.les[l.id]={b,d:day(ok?GAP[b]:1),t:Date.now()}}P.exp["q-"+l.id]={ok:ok?1:0,p:i,d:day(),t:Date.now()};add("mind",ok?8:3,"q-"+l.id,ok?"答对":"学了一课");$("lNext").className="main";habit("mind");did();lList()}
+function answer(l,i){const ok=i===l.a,B=[...$("lOpts").children];B.forEach((b,k)=>{b.disabled=true;if(k===l.a)b.className="right";else if(k===i)b.className="wrong"});$("lWhy").textContent=(ok?"答对了。":"不对，绿色的是正确答案。")+l.why;
+  P.les[l.id]={b:1,d:day(),t:Date.now()};P.exp["q-"+l.id]={ok:ok?1:0,p:i,d:day(),t:Date.now()};add("mind",ok?8:3,"q-"+l.id,ok?"答对":"学了一课");$("lNext").className="main";habit("mind");did();lList()}
 function openL(id){hush();document.querySelector(".mtip")?.remove();S.les[S.tab]=id;lesson();local();scrollTo({top:0})}
-$("lPrev").onclick=()=>{const C=course();openL(C[C.indexOf(cur())-1].id)};$("lNext").onclick=()=>{const C=course();openL(C[C.indexOf(cur())+1].id)};$("lDue").onclick=()=>{const l=course().find(lDue);if(l)openL(l.id)};
+$("lPrev").onclick=()=>{const C=course();openL(C[C.indexOf(cur())-1].id)};$("lNext").onclick=()=>{const C=course();openL(C[C.indexOf(cur())+1].id)};
 $("lPlay").onclick=async()=>{const l=cur();if(await speak(l.en,true,.9))speak(l.line,true)};
 $("lNote").oninput=e=>{P.notes[cur().id]={v:e.target.value,t:Date.now()};save()};
 
@@ -1079,7 +1078,7 @@ setInterval(()=>{if(!document.hidden&&S.tab==="news")fast()},6e4);document.addEv
 
 /* 今日：习惯清单 */
 const TASK={lang:["语言","过一遍高频词句，再学今天的场景","只过高频词汇","主动回忆 + 间隔复习：先说出来再看答案，快忘时再练",["起床后","通勤路上","午饭后","睡前"]],
- mind:["认知","读一篇或拆一个案例，用自己的话复述","只写一句复述","费曼复述：能讲给外行听，才算真懂",["午休时","起床后","下班后","睡前"]],
+ mind:["认知","读完一篇，或拆一个案例","看完一条大牛观点","想记得牢，就用自己的话写一句，能讲给外行听才算真懂",["午休时","起床后","下班后","睡前"]],
  news:["资讯","听完或划完要闻，或把速递看完划掉","只看“先看这几条”，看完划掉","先抓重点，再挑一两条细看",["午饭时","起床后","到公司后","晚饭时"]],
  body:["锻炼","跟着做一组，约 10 分钟","做 3 分钟办公室版","微习惯：先保证出现，再慢慢加量",["饭后","起床后","下班后","开会间隙"]]};
 async function getJ(n){getJ.c=getJ.c||{};try{const r=await fetch(n+".json",{cache:"no-cache"});if(!r.ok)throw 0;return getJ.c[n]=await r.json()}catch(e){return getJ.c[n]||null}}
@@ -1145,7 +1144,7 @@ const kList=a=>{const u=mk("ul","kk");u.append(...a.map(([h,t])=>{const l=mk("li
 async function sLoad(){if(!STO)STO=await getJ("stories");return STO}
 let SK="lives",SB=null;
 async function storyV(k,box){if(k){SK=k;SB=box}const kk=SK,B=SB;if(!await sLoad()){B.replaceChildren(mk("p","","没加载出来，检查网络后再点一次"));return}if(kk!==SK)return;if(kk==="battles"&&S.sw!==sOpen){S.sw=sOpen;local()}const A=STO[kk],o=A.find(x=>x.id===sOpen);if(o){B.replaceChildren(storyOne(o));return}
-  const can=kk==="lives",ks=can?A.map(x=>"l:"+x.id):[],gb=mk("div"),re=()=>gb.replaceChildren(...goneBar(ks,()=>storyV()));re();const G=mk("div","sgrid");G.append(...A.filter(x=>!can||!P.gone["l:"+x.id]).map(x=>{const b=mk("button","sx");if(can)sw(b,"l:"+x.id,re);const c=mk("span","cv"),t=mk("span","tx"),r=P.les["s-"+x.id];c.append(x.map?drawMap(x.map,Math.min(1,x.map.steps.length-1),true):x.axis?axis(x,true):"");t.append(mk("span","",x.when?x.when+"，"+x.place:x.who),mk("h3","",x.name),mk("p","",x.line));if(r)t.append(mk("span","",r.d<=day()?"该复习了":"已读，"+r.d.slice(5)+" 复习"));b.append(c,t);b.onclick=()=>{sOpen=x.id;storyV();scrollTo({top:0})};return b}));B.replaceChildren(...(can?[]:[memHd("战例",A.filter(x=>P.les["s-"+x.id]).length,A.length)]),...(can?[mk("p","swh","点开读全文，看完的往右划掉")]:[]),G,gb)}
+  const can=kk==="lives",ks=can?A.map(x=>"l:"+x.id):[],gb=mk("div"),re=()=>gb.replaceChildren(...goneBar(ks,()=>storyV()));re();const G=mk("div","sgrid");G.append(...A.filter(x=>!can||!P.gone["l:"+x.id]).map(x=>{const b=mk("button","sx");if(can)sw(b,"l:"+x.id,re);const c=mk("span","cv"),t=mk("span","tx"),r=P.les["s-"+x.id];c.append(x.map?drawMap(x.map,Math.min(1,x.map.steps.length-1),true):x.axis?axis(x,true):"");t.append(mk("span","",x.when?x.when+"，"+x.place:x.who),mk("h3","",x.name),mk("p","",x.line));if(r)t.append(mk("span","","已学完"));b.append(c,t);b.onclick=()=>{sOpen=x.id;storyV();scrollTo({top:0})};return b}));B.replaceChildren(...(can?[]:[memHd("战例",A.filter(x=>P.les["s-"+x.id]).length,A.length)]),...(can?[mk("p","swh","点开读全文，看完的往右划掉")]:[]),G,gb)}
 function storyOne(x){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","sb2"),bk=mk("button","","返回"+(x.map||x.scene?"战例":"人物")),id="s-"+x.id,bat=!!x.scene;bk.onclick=()=>{hush();sOpen=null;storyV();scrollTo({top:0})};
   h.append(bk,mk("span","",bat?x.when+"，"+x.place:x.full+"，"+x.years.join("–")),mk("h2","",x.name),mk("p","",x.line));
   const H=t=>mk("h3","",t),Ps=a=>a.map(t=>mk("p","",t)),rest=mk("div");
@@ -1156,7 +1155,7 @@ function storyOne(x){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","s
     if(x.map){const m=mk("div","mp"),st=mk("div","mst"),cp=mk("p","cap"),lg=mk("div","lg"),go=n=>{m.firstChild?.tagName==="svg"&&m.firstChild.remove();m.prepend(drawMap(x.map,n));cp.textContent=x.map.steps[n].cap;[...st.children].forEach((q,i)=>q.setAttribute("aria-pressed",i===n))};
       for(const k of x.map.sides){const q=mk("span");q.append(mk("i"),k);lg.append(q)}lg.style.padding="0 0 10px";st.append(...x.map.steps.map((q,i)=>{const w=mk("button","",i+1+"  "+q.t);w.onclick=()=>go(i);return w}));m.append(st);rest.append(H("战局推演"),lg,m,cp,mk("p","sub","示意图，不按比例。"));go(0)}
     rest.append(H(bat?"胜负手":"他怎么做到的"),kList(x.keys||x.how));if(x.after)rest.append(H("后来"),mk("p","",x.after));rest.append(H(bat?"存疑之处":"另一面"),mk("p","",x.doubt||x.shadow),H("用在今天"),mk("p","",x.use),H("一句英文"));
-    const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);rest.append(en,l,recall(id,"",old||P.les[id]?"更新复盘":"完成，安排复习"),srcs(x.src))};
+    const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);rest.append(en,l,recall(id,"","学完了"),srcs(x.src))};
   o.append(...x.opts.map((t,i)=>{const k=mk("button","",t);k.onclick=()=>{P.exp[id]={ok:i===x.a?1:0,p:i,d:day(),t:Date.now()};add("exp",3,"c-"+id,"做决定");save();show()};return k}));
   const sk=mk("button","fxm","不选，直接看分析");sk.onclick=()=>{P.exp[id]={ok:0,p:-1,d:day(),t:Date.now()};save();show()};rest.append(sk);b.append(H(bat?"如果你是主将":"如果是你"),mk("p","",x.q),o,rest);if(old)show();e.append(h,b);b.append(pager(bk.textContent,bk.onclick,STO[SK].filter(q=>q===x||SK!=="lives"||!P.gone["l:"+q.id]),x,n=>{sOpen=n;storyV()}));return e}
 /* 探索·历史：世界地图。3D 地球用 MapLibre。本地底图 map/（NASA 蓝色大理石影像 × Natural Earth 地貌阴影），联网时叠加 NASA 和哨兵二号影像、全球高程；地名在 places.json：[类型,中文,英文,纬度,经度,出现级别,维基数据编号,附注] */
@@ -1206,7 +1205,7 @@ async function place(p,fly){const my=++gTok,[t,n,en,la,lo,mz,q,x]=p,g=WP.g[n],s=
   s.id="gs";s.setAttribute("role","dialog");s.setAttribute("aria-label",n);d.append(mk("h2","",n),mk("p","",[WT[t]==="山脉地貌"||t==="r"?x||WT[t]:WT[t],t==="r"||t==="m"?"":x].filter(Boolean).join(" · ")));c.onclick=gClose;h.append(d,c);s.append(h);
   if(g){const k=mk("div","gd");k.append(mk("b","",g[0]),mk("p","",g[1]));s.append(k)}
   if(WDEEP[n]){const b=mk("button","main wide","读完整专题");b.onclick=()=>{hOpen=WDEEP[n];gClose();if(WM.classList.contains("full"))WM.querySelector(".wb button").click();histV($("xBody"));scrollTo({top:0})};s.append(b)}
-  W.append(mk("p","sub","正在取历史和文化资料…"));s.append(W,recall("g-"+n,"","记住了，安排复习"));{const f=s.lastChild.querySelector("textarea");if(f){f.rows=2;f.placeholder="关掉资料，用一两句话讲讲"+n}}document.body.append(s);
+  W.append(mk("p","sub","正在取历史和文化资料…"));s.append(W,recall("g-"+n,"","学完了"));{const f=s.lastChild.querySelector("textarea");if(f){f.rows=2;f.placeholder="关掉资料，用一两句话讲讲"+n}}document.body.append(s);
   const R=await wiki(p);if(my!==gTok||!s.isConnected)return;if(!R){const a=mk("a","","在维基百科打开“"+n+"”");a.href="https://zh.wikipedia.org/wiki/"+encodeURIComponent(n);a.target="_blank";a.rel="noopener noreferrer";W.replaceChildren(mk("p","sub",g?"更多资料暂时取不到，检查网络后再点一次。":"资料暂时取不到，检查网络后再点一次，或直接打开原文。"),a);return}
   const para=x=>x.split("\n").map(v=>v.trim()).filter(v=>v.length>1).map(v=>{const m=/^={3,}\s*(.+?)\s*={3,}$/.exec(v);return m?mk("h4","",m[1]):splitP(v).map(t=>mk("p","",t))}).flat().filter((e,i,a)=>e.tagName!=="H4"||a[i+1]?.tagName==="P"),/* 先露出一小段，想看再往下展开 */more=(L,n,t)=>{let i=n;if(L.length<=n+1)return L;const b=mk("button","mo");const lab=()=>{b.textContent=t+"（还有 "+L.slice(i).filter(e=>e.tagName==="P").length+" 段）"};lab();b.onclick=()=>{let j=i+6;if(L.length-j<3)j=L.length;if(L[j-1]?.tagName==="H4")j--;b.before(...L.slice(i,j));i=j;if(i>=L.length)b.remove();else lab()};while(i>1&&L[i-1].tagName==="H4")i--;return[...L.slice(0,i),b]},io=para(R.intro),out=[mk("h3","","概况"),...more(io,2,"继续读概况")];if(io[0])io[0].className="ld";W.className="wkt";
   R.secs.forEach(([k,b],i)=>{const e=mk("details"),P1=para(b);if(!P1.length)return;e.append(mk("summary","",k),...more(P1,4,"继续读"));if(!i&&/历史|沿革/.test(k))e.open=true;out.push(e)});
@@ -1224,10 +1223,10 @@ async function histV(B){if(!HI)HI=await getJ("history");if(xk!=="hist")return;if
   const C=["全部","中国朝代","历史事件","世界帝国","国家"].filter(c=>c==="全部"||HI.items.some(x=>x.g===c)),ch=mk("div","chips"),G=mk("div","sgrid"),D=mk("details","hd3"),T=mk("table","vs");ch.id="hCat";if(!C.includes(hc))hc="全部";
   ch.append(...C.map(c=>{const b=mk("button","",c);b.setAttribute("aria-pressed",c===hc);b.onclick=()=>{hc=c;histV(B)};return b}));
   T.append(...HI.line.map(([a,b,c])=>{const r=mk("tr"),t=mk("td","",c),y=mk("span","sub",b);y.style.display="block";t.prepend(y);r.append(mk("th","",a),t);return r}));D.append(mk("summary","","中国朝代一览"),T);
-  G.append(...HI.items.filter(x=>hc==="全部"||x.g===hc).map(x=>{const b=mk("button","sx"),c=mk("span","cv"),t=mk("span","tx"),r=P.les["h-"+x.id];c.append(axis(x,true));t.append(mk("span","",x.g),mk("h3","",x.name),mk("p","",x.lead));if(r)t.append(mk("span","",r.d<=day()?"该复习了":"已读，"+r.d.slice(5)+" 复习"));b.append(c,t);b.onclick=()=>{hOpen=x.id;histV(B);scrollTo({top:0})};return b}));const wn=mk("p","wn","单指转动地球，双指缩放，双指上下推看立体地形。越放大地名越多，点名称看历史和文化。国界为示意，不代表对争议的立场。");setTimeout(()=>WG?.resize(),60);B.replaceChildren(wmBox(),wn,mk("h2","hd","专题"),ch,...(hc==="全部"||hc==="中国朝代"?[D]:[]),G)}
+  G.append(...HI.items.filter(x=>hc==="全部"||x.g===hc).map(x=>{const b=mk("button","sx"),c=mk("span","cv"),t=mk("span","tx"),r=P.les["h-"+x.id];c.append(axis(x,true));t.append(mk("span","",x.g),mk("h3","",x.name),mk("p","",x.lead));if(r)t.append(mk("span","","已学完"));b.append(c,t);b.onclick=()=>{hOpen=x.id;histV(B);scrollTo({top:0})};return b}));const wn=mk("p","wn","单指转动地球，双指缩放，双指上下推看立体地形。越放大地名越多，点名称看历史和文化。国界为示意，不代表对争议的立场。");setTimeout(()=>WG?.resize(),60);B.replaceChildren(wmBox(),wn,mk("h2","hd","专题"),ch,...(hc==="全部"||hc==="中国朝代"?[D]:[]),G)}
 function histOne(x,B){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","sb2"),bk=mk("button","","返回历史"),H=t=>mk("h3","",t),m=mk("div","mp"),tb=R=>{const T=mk("table","vs");T.append(...R.map(([k,v])=>{const r=mk("tr");r.append(mk("th","",k),mk("td","",v));return r}));return T};bk.onclick=()=>{hush();hOpen=null;histV(B);scrollTo({top:0})};
   h.append(bk,mk("span","",x.g),mk("h2","",x.name),mk("p","",x.lead));b.append(tb(x.facts));m.append(axis(x));b.append(m,tb(x.axis.map(([y,t])=>[yr(y),t])),...x.parts.flatMap(([k,t])=>bit(k,t)),...bit("有争议的地方",x.debate),...bit("用在今天",x.use),H("一句英文"));
-  const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);b.append(en,l,recall("h-"+x.id,x.ask,"完成，安排复习"),srcs(x.src));b.append(pager("返回历史",bk.onclick,HI.items.filter(q=>q===x||hc==="全部"||q.g===hc),x,n=>{hOpen=n;histV(B)}));e.append(h,b);return e}
+  const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);b.append(en,l,recall("h-"+x.id,x.ask,"学完了"),srcs(x.src));b.append(pager("返回历史",bk.onclick,HI.items.filter(q=>q===x||hc==="全部"||q.g===hc),x,n=>{hOpen=n;histV(B)}));e.append(h,b);return e}
 for(const b of $("xSeg").children)b.onclick=()=>{hush();xk=b.dataset.k;sOpen=null;dOpen=null;hOpen=null;if($("gs"))gClose();expV()};
 
 /* 探索·前沿：重磅、研究、推文，直接读 */
@@ -1270,7 +1269,7 @@ async function meV(){const box=$("p-me"),MN={lang:"语言",mind:"认知",news:"�
   const time=card("每天多少分钟","最近 14 天",bars),part=card("时间花在哪",uT?"从 "+(+since.slice(5,7))+" 月 "+(+since.slice(8))+" 日开始分栏目统计":"从今天开始分栏目统计，用一会儿就有了",...um2.map(([m,v])=>row(MN[m],v,um2[0][1],v?hm(v):"0")));
   /* 看书 */
   const B=(bk?.books||[]).map(x=>{const n=x.days.length,a=x.days.filter((_,i)=>P.les["b-"+x.id+"-"+i]).length,o=x.days.filter((_,i)=>P.les["b-"+x.id+"-"+i]||P.exp["b-"+x.id+"-"+i+"-r"]).length;return{x,n,a,o}}),go=B.filter(q=>q.o),g1=mk("div","mgrid");
-  g1.append(cell(B.filter(q=>q.o===q.n).length,"读完的书","hi"),cell(go.filter(q=>q.o<q.n).length,"正在读"),cell(go.reduce((a,q)=>a+q.o,0),"读了几章"));const book=card("看书",go.length?"":"读完一章点“下一天”或写完复述，就会记在这里",g1,...go.sort((a,b)=>b.o/b.n-a.o/a.n).map(q=>row("《"+q.x.title+"》",q.o,q.n,q.o+" / "+q.n,"bkr")));
+  g1.append(cell(B.filter(q=>q.o===q.n).length,"读完的书","hi"),cell(go.filter(q=>q.o<q.n).length,"正在读"),cell(go.reduce((a,q)=>a+q.o,0),"读了几章"));const book=card("看书",go.length?"":"读完一章点“学完了”或“下一天”，就会记在这里",g1,...go.sort((a,b)=>b.o/b.n-a.o/a.n).map(q=>row("《"+q.x.title+"》",q.o,q.n,q.o+" / "+q.n,"bkr")));
   /* 锻炼 */
   const bd=Object.values(P.body).flat(),g2=mk("div","mgrid"),mn=bd.reduce((a,k)=>{const r=RT.find(r=>r[0]===k);return a+(r?len(r):0)},0);g2.append(cell(bd.length,"次","hi"),cell(mn,"分钟"),cell(Object.values(P.body).filter(x=>x.length).length,"天"));const cN=RT.map(r=>[r[1],bd.filter(k=>k===r[0]).length]),cM=Math.max(1,...cN.map(x=>x[1])),body=card("锻炼","",g2,...cN.map(([t,n])=>row(t,n,cM,n+" 次")));body.querySelector(".mrow").style.marginTop="10px";
   /* 学了什么 */
@@ -1288,7 +1287,7 @@ async function meV(){const box=$("p-me"),MN={lang:"语言",mind:"认知",news:"�
   box.replaceChildren(h,time,part,book,body,card("学了什么","",g3),card("等级成就",best[1]?"单日最高 "+best[1]+" 分，"+(+best[0].slice(5,7))+" 月 "+(+best[0].slice(8))+" 日":"达到当天等级就会点亮",g4),lg,mk("p","sub foot","记录存在这台手机里。"))}
 /* 认知的学习记忆：每个板块记住学到哪一篇、看到哪一屏；学完的收起来，进来接着往下学 */
 let memE=false,memT=0;S.mem=S.mem||{};
-const okL=k=>P.les[k]&&P.les[k].d>day(),nextOf=(n,i,k)=>{if(!okL(k(i)))return i;const A=[...Array(n).keys()],f=A.find(j=>j>i&&!P.les[k(j)])??A.find(j=>!P.les[k(j)])??A.find(j=>!okL(k(j)));return f??i};
+const okL=k=>!!P.les[k],nextOf=(n,i,k)=>{if(!okL(k(i)))return i;const A=[...Array(n).keys()],f=A.find(j=>j>i&&!P.les[k(j)])??A.find(j=>!P.les[k(j)]);return f??i};
 const memK=()=>{const m=S.mind;return m==="book"?"book:"+S.book+":"+(S.bd[S.book]??0):m==="war"?"war:"+(sOpen||""):m==="master"?"master:"+who:m==="tool"?"tool:"+cur().id:m};
 addEventListener("scroll",()=>{if(S.tab!=="mind"||memE)return;const k=memK();clearTimeout(memT);memT=setTimeout(()=>{if(S.tab!=="mind"||memE||k!==memK())return;const y=Math.round(scrollY);if(y>160)S.mem[k]={y,t:Date.now()};else delete S.mem[k];const K=Object.keys(S.mem);if(K.length>80)for(const x of K.sort((a,b)=>S.mem[a].t-S.mem[b].t).slice(0,20))delete S.mem[x];local()},250)},{passive:true});
 addEventListener("pagehide",()=>{if(S.tab==="mind"&&!memE&&scrollY>160){S.mem[memK()]={y:Math.round(scrollY),t:Date.now()};local()}});
@@ -1298,20 +1297,20 @@ const memHd=(t,a,b)=>{const p=mk("p","mhd");p.append(mk("b","",t),mk("span","",a
 /* 认知：书籍、案例、大牛 */
 const bit=(t,x)=>[mk("h3","",t),mk("p","",x)];
 const srcs=a=>{const d=mk("div","src2");d.append(...(a||[]).filter(x=>/^https:\/\//.test(x[1])).map(([n,u])=>{const l=mk("a","","来源："+n);l.href=u;l.target="_blank";l.rel="noopener noreferrer";return l}));return d};
-function recall(id,ask,btn){const f=mk("div"),t=mk("textarea"),b=mk("button","main",btn||"学完，安排复习"),m=mk("p","sub"),r=P.les[id];t.rows=4;t.id="rc-"+id;t.value=P.notes[id]?.v||"";t.setAttribute("aria-label","我的复述");t.placeholder="不看上面，用自己的话写";m.setAttribute("aria-live","polite");m.textContent=r?(r.d<=day()?"到复习日了：先盖住上面，重写一遍再对照。":"下次复习："+r.d.slice(5)):"";
-  t.oninput=()=>{P.notes[id]={v:t.value,t:Date.now()};save()};b.onclick=()=>{if(t.value.trim().length<10){m.textContent="先写一句完整的话，至少 10 个字";return}const o=P.les[id];if(!o||o.d<=day()){const k=Math.min((o?.b||0)+1,5);P.les[id]={b:k,d:day(GAP[k]),t:Date.now()}}add("mind",20,"r-"+id,"复述");habit("mind");did();m.textContent="已完成，"+P.les[id].d.slice(5)+" 再复习一次";f.done?.()};
+function recall(id,ask,btn){const f=mk("div"),t=mk("textarea"),b=mk("button","main",btn||"学完了"),m=mk("p","sub"),r=P.les[id];t.rows=4;t.id="rc-"+id;t.value=P.notes[id]?.v||"";t.setAttribute("aria-label","我的复述");t.placeholder="想写就用自己的话写一句，不写也能学完";m.setAttribute("aria-live","polite");m.textContent=r?"已学完":"";
+  t.oninput=()=>{P.notes[id]={v:t.value,t:Date.now()};save()};b.onclick=()=>{const w=t.value.trim().length>=10;if(!P.les[id])P.les[id]={b:1,d:day(),t:Date.now()};add("mind",w?20:10,"r-"+id,w?"学完并写了复述":"学完");habit("mind");did();m.textContent="已学完";f.done?.()};
   f.append(mk("h3","","用自己的话讲一遍"),mk("p","",ask),t,mk("div"),b,m);b.style.marginTop="10px";return f}
 let dv=0,who=S.who||"全部";
 async function deep(){const v=++dv,k=S.mind,box=$("p-deep");if(!box.firstChild)box.append(mk("p","sub","正在加载…"));
   if(k==="war"){if(memE)sOpen=S.sw&&!okL("s-"+S.sw)?S.sw:null;await storyV("battles",box);if(v===dv)memBack();return}
   const J=await getJ({book:"books",case:"cases",master:"masters"}[k]);if(v!==dv||S.mind!==k)return;if(!J){box.replaceChildren(mk("p","","没加载出来，检查网络后再点一次。"));return}
   box.replaceChildren(...(k==="book"?bookV(J):k==="case"?caseV(J):masterV(J)));memBack()}
-function bookV(J){const B=J.books.find(b=>b.id===S.book)||J.books[0],id=i=>"b-"+B.id+"-"+i,isDue=i=>P.les[id(i)]&&P.les[id(i)].d<=day();
-  let i=S.bd[B.id];if(i==null||!B.days[i]){i=B.days.findIndex((_,k)=>isDue(k)||!P.les[id(k)]);if(i<0)i=0}else if(memE)i=nextOf(B.days.length,i,id);S.bd[B.id]=i;S.book=B.id;const d=B.days[i],done=B.days.filter((_,k)=>P.les[id(k)]).length;
+function bookV(J){const B=J.books.find(b=>b.id===S.book)||J.books[0],id=i=>"b-"+B.id+"-"+i;
+  let i=S.bd[B.id];if(i==null||!B.days[i]){i=B.days.findIndex((_,k)=>!P.les[id(k)]);if(i<0)i=0}else if(memE)i=nextOf(B.days.length,i,id);S.bd[B.id]=i;S.book=B.id;const d=B.days[i],done=B.days.filter((_,k)=>P.les[id(k)]).length;
   const pick=mk("select"),prog=b=>b.days.filter((_,k)=>P.les["b-"+b.id+"-"+k]).length;pick.id="bookPick";pick.setAttribute("aria-label","选择书籍");
   pick.append(...[...new Set(J.books.map(b=>b.author))].map(w=>{const g=mk("optgroup");g.label=w;g.append(...J.books.filter(b=>b.author===w).map(b=>{const o=mk("option","","《"+b.title+"》"+(b.kind==="全本"?"全本":"")+"　"+prog(b)+"/"+b.days.length);o.value=b.id;o.selected=b===B;return o}));return g}));pick.onchange=()=>{S.book=pick.value;memE=true;local();deep()};
   const st=mk("div","stage");const big=mk("p","big",d.t);st.append(mk("span","who","《"+B.title+"》"+B.author+"，第 "+(i+1)+" 天 / 共 "+B.days.length+" 天，已学 "+done+(B.days.some((_,k)=>P.exp[id(k)+"-r"]&&!P.les[id(k)])?"，读过 "+B.days.filter((_,k)=>P.exp[id(k)+"-r"]&&!P.les[id(k)]).length:"")),big,mk("p","zh",d.idea));
-  const days=mk("div","days");days.append(...B.days.map((x,k)=>{const b=mk("button",P.les[id(k)]?"done":P.exp[id(k)+"-r"]?"rd":"",(k+1)+(isDue(k)?" 复习":""));b.title=x.t;b.setAttribute("aria-pressed",k===i);b.onclick=()=>{S.bd[B.id]=k;local();deep()};return b}));
+  const days=mk("div","days");days.append(...B.days.map((x,k)=>{const b=mk("button",P.les[id(k)]?"done":P.exp[id(k)+"-r"]?"rd":"",String(k+1));b.title=x.t;b.setAttribute("aria-pressed",k===i);b.onclick=()=>{S.bd[B.id]=k;local();deep()};return b}));
   const two=mk("div","two2"),l=mk("div"),r=mk("div");if(d.notes){l.append(mk("h3","","历代怎么注"));for(const[w,x]of d.notes){const p=mk("p","zhu");p.append(mk("b","",w),mk("span","",x));l.append(p)}l.append(...bit("分歧在哪里",d.diff));r.append(...bit("推导",d.logic))}else l.append(...bit("推导过程和依据",d.logic),...bit("书中的案例",d.case),...(d.care?bit("读的时候留心",d.care):[]));const rc=recall(id(i),d.q);r.append(...bit("用到你身上",d.use),rc);two.append(l,r);
   rc.done=()=>{const b=days.children[i];b.className="done";b.textContent=i+1};
   const nx=mk("button","","下一天");nx.onclick=()=>{if(!P.exp[id(i)+"-r"]){P.exp[id(i)+"-r"]={ok:1,d:day(),t:Date.now()};save()}S.bd[B.id]=Math.min(i+1,B.days.length-1);local();deep();scrollTo({top:0})};nx.disabled=i===B.days.length-1;nx.style.marginTop="10px";r.append(nx);
@@ -1321,7 +1320,7 @@ function caseV(J){const E=J.cases.map(c=>{const id="c-"+c.id,e=mk("div","item"),
   const ul=mk("ul");ul.append(...c.why.map(x=>mk("li","",x)));a.append(...bit("实际做法和结果",c.what),mk("h3","","拆解：为什么这样做"),ul,...bit("搬到你的业务",c.move),...bit("要存疑的地方",c.doubt),srcs(c.src));const ck="c:"+c.id,arm=()=>sw(e,ck,()=>{if(S.tab==="mind"&&S.mind==="case")deep()}),ok=mk("button","main wide","学完了");ok.style.marginTop="18px";ok.onclick=()=>e.swDrop();a.append(ok,mk("p","sub","也可以往右划掉"));a.lastChild.style.marginTop="8px";
   b.onclick=()=>{if(g.value.trim().length<5){m.textContent="先写一句你的判断，再看答案";return}m.textContent="";a.hidden=false;b.hidden=true;P.exp[id]={ok:1,d:day(),t:Date.now()};save();arm()};e.append(a);if(!a.hidden)arm();return e}),D=J.cases.map(c=>!!(P.gone["c:"+c.id]||P.les["c-"+c.id])),nD=D.filter(Boolean).length;return[memHd("案例",nD,E.length),mk("p","sub",nD<E.length?"先写下你会怎么做，再看实际发生了什么。看完往右划掉，每天有新案例。":""),...E.filter((_,i)=>!D[i]),...(nD<E.length?[]:[mk("div","gbar","都学完了，明天有新案例")])]}
 function masterV(J){const W=["全部",...new Set(J.items.map(x=>x.who))];if(!W.includes(who))who="全部";const f=mk("div","chips");f.append(...W.map(w=>{const b=mk("button","",w);b.setAttribute("aria-pressed",w===who);b.onclick=()=>{who=S.who=w;memE=true;local();deep()};return b}));
-  const I=J.items.filter(x=>who==="全部"||x.who===who).sort((a,b)=>a.date<b.date?1:-1),mD=x=>(P.exp["m-"+x.id]||P.les["d-"+x.id])&&!(P.les["d-"+x.id]?.d<=day()),E=I.map(x=>{const e=mk("div","item"),t=mk("div","two2"),l=mk("div"),r=mk("div");e.append(mk("span","sub",x.who+"　"+x.date),mk("h2","",x.title));l.append(...bit("他的观点",x.view),...bit("推理过程",x.logic));r.append(...bit("反面意见",x.counter),...bit("你可以怎么用",x.use));t.append(l,r);const d=mk("details"),su=mk("summary","","写复述，记入复习");su.style.cssText="cursor:pointer;padding:12px 0;font-weight:600";d.append(su,recall("d-"+x.id,"他为什么这么想？我同意哪部分，不同意哪部分？"));if(P.les["d-"+x.id]?.d<=day())d.open=true;const ok=mk("button","main","看完了");ok.style.marginTop="10px";ok.onclick=()=>{P.exp["m-"+x.id]={ok:1,d:day(),t:Date.now()};save();add("mind",4,"m-"+x.id,"看完一条观点");habit("mind");const nx=e.nextElementSibling;deep().then(()=>{const q=nx&&[...document.querySelectorAll("#p-deep>.item h2")].find(h=>h.textContent===nx.querySelector("h2")?.textContent);q?.closest(".item").scrollIntoView({block:"start"})})};e.append(t,srcs(x.src),d);if(!mD(x))e.append(ok);return e});
+  const I=J.items.filter(x=>who==="全部"||x.who===who).sort((a,b)=>a.date<b.date?1:-1),mD=x=>!!(P.exp["m-"+x.id]||P.les["d-"+x.id]),E=I.map(x=>{const e=mk("div","item"),t=mk("div","two2"),l=mk("div"),r=mk("div");e.append(mk("span","sub",x.who+"　"+x.date),mk("h2","",x.title));l.append(...bit("他的观点",x.view),...bit("推理过程",x.logic));r.append(...bit("反面意见",x.counter),...bit("你可以怎么用",x.use));t.append(l,r);const d=mk("details"),su=mk("summary","","写一句自己的想法（可选）");su.style.cssText="cursor:pointer;padding:12px 0;font-weight:600";d.append(su,recall("d-"+x.id,"他为什么这么想？我同意哪部分，不同意哪部分？"));const ok=mk("button","main","看完了");ok.style.marginTop="10px";ok.onclick=()=>{P.exp["m-"+x.id]={ok:1,d:day(),t:Date.now()};save();add("mind",4,"m-"+x.id,"看完一条观点");habit("mind");const nx=e.nextElementSibling;deep().then(()=>{const q=nx&&[...document.querySelectorAll("#p-deep>.item h2")].find(h=>h.textContent===nx.querySelector("h2")?.textContent);q?.closest(".item").scrollIntoView({block:"start"})})};e.append(t,srcs(x.src),d);if(!mD(x))e.append(ok);return e});
   return[f,memHd("大牛",I.filter(mD).length,I.length),mk("p","sub","观点由公开报道和访谈整理，用自己的话转述。每条都附反面意见，学思路，不照抄操作。不构成投资建议。"),...E.filter((_,i)=>!mD(I[i])),...memOld(E.filter((_,i)=>mD(I[i])),"看过的观点")]}
 
 /* 锻炼。fig: 两个姿势，每个 [头x, 头y, "折线|折线"]；prop 为器物 */
