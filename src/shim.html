@@ -3,6 +3,7 @@
 #t-free{display:none}button{touch-action:manipulation}
 #tip{background:var(--ink);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}#tip button{background:var(--sun);color:var(--ink);flex:none}
 </style>
+<script src="voice.js"></script>
 <script>
 {
 const MAP=__MAP__,A=new Audio(),mem=new Map();let cur=null,open=false;
@@ -21,7 +22,8 @@ const tts={stop(){token++;A.pause();end(false);try{speechSynthesis.cancel()}catc
   await new Promise((ok,no)=>{const s=new SpeechSynthesisUtterance(t),l=/[áéíóúñ¿¡]/i.test(t)?"es":"en";s.lang=l==="es"?"es-ES":"en-US";s.rate=rate;const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith(l==="es"?"es":"en-US"));if(v)s.voice=v;const x=setTimeout(()=>no({code:"error"}),15000);s.onend=()=>{clearTimeout(x);ok()};s.onerror=()=>{clearTimeout(x);no({code:"error"})};speechSynthesis.speak(s)})}};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,wx=/MicroMessenger/i.test(navigator.userAgent);
 let part=()=>{},state=()=>{},rec=null,over=null;
-const dic=SR&&!wx?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
+const pwa=navigator.standalone===true;/* iPhone 主屏幕版里系统语音识别没有结果，直接不用 */
+const dic=SR&&!wx&&!pwa?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
  start(){return new Promise((ok,no)=>{rec=new SR;rec.lang=window.recLang||"en-US";rec.continuous=true;rec.interimResults=true;over=new Promise(r=>rec.onend=()=>{r();state({state:"idle"})});rec.onstart=()=>ok();rec.onerror=e=>no({code:/not-allowed|service/.test(e.error)?"not_granted":"error"});rec.onresult=e=>part({text:[...e.results].map(r=>r[0].transcript).join(" ")});rec.start()})},
  async stop(){rec?.stop();await over}}:null;
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};

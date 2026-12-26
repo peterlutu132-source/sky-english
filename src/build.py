@@ -26,12 +26,13 @@ open('../site/index.html','w').write(s)
 import shutil;
 for n in ('news','books','cases','masters','explore','stories','deep','history','places','borders','rivers'):json.load(open(n+'.json'));shutil.copy(n+'.json',f'../site/{n}.json')
 json.dump({"name":"SKY Power","short_name":"SKY Power","start_url":"./","display":"standalone","background_color":"#ffc91a","theme_color":"#ffc91a","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(180,512)]},open('../site/manifest.json','w'),ensure_ascii=False)
-open('../site/sw.js','w').write('''const C="sky-v14";
+open('../site/sw.js','w').write('''const C="sky-v15";
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","manifest.json","icon-180.png"])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("message",e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const i of e.data){const u="a/"+i+".mp3";if(!await c.match(u))try{await c.add(u)}catch(x){}}})()));
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(e.request);if(h&&/\\.(mp3|png|webp)$/.test(e.request.url))return h;try{const r=await fetch(e.request.url,{cache:'no-cache'});if(r.ok&&new URL(e.request.url).origin===location.origin)c.put(e.request,r.clone());return r}catch(x){return h||c.match("./")}})())});
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||/\\/asr\\//.test(e.request.url)||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(e.request);if(h&&/\\.(mp3|png|webp)$/.test(e.request.url))return h;try{const r=await fetch(e.request.url,{cache:'no-cache'});if(r.ok&&new URL(e.request.url).origin===location.origin)c.put(e.request,r.clone());return r}catch(x){return h||c.match("./")}})())});
 ''')
 for n in(180,512):im=Image.open('icon.png').convert('RGB').resize((n,n),Image.LANCZOS);im.save(f'../site/icon-{n}.png')
+shutil.copy('voice.js','../site/voice.js');shutil.copytree('asr','../site/asr',dirs_exist_ok=True)
 for n in('maplibre-gl.js','maplibre-gl-worker.js','maplibre-gl.css'):shutil.copy(n,'../site/'+n)
 import subprocess,sys;subprocess.run([sys.executable,'build_friend.py'],check=True)
