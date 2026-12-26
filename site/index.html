@@ -218,6 +218,14 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 @media(max-width:600px){.go{grid-template-columns:minmax(0,1fr)}.go .fig{max-width:230px;margin:auto}#bRun .row button{flex:1}}
 .warn{border-left:0}.warn b{color:var(--red)}.warn p{margin-top:8px;font-size:15px}
 @media (prefers-reduced-motion:reduce){.fig .b{opacity:0}}
+/* 我的成就 */
+#meBtn{display:flex;align-items:center;gap:12px;background:none;padding:0;min-height:44px;font:inherit;color:inherit;letter-spacing:inherit;border-radius:12px;white-space:nowrap}
+#p-me{display:grid;gap:14px}#p-me[hidden]{display:none}.mtop{background:var(--ink);color:#fff;border-radius:22px;padding:22px}.mtop .bk{background:#35322a;color:#fff;min-height:44px}.mtop small{display:block;color:#cfc9b4;font-size:15px;margin-top:18px}.mtop .bt{font-size:44px;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:#ffc91a;font-variant-numeric:tabular-nums}.mtop .bt i{font-style:normal;font-size:19px;color:#fff;margin:0 8px 0 4px;letter-spacing:0}
+.mtri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #3a372e}.mtri b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.mtri span{font-size:14px;color:#cfc9b4}
+.mcard{background:#fff;border-radius:22px;padding:20px}.mcard h2{font-size:20px;margin-bottom:12px}.mcard h2+.sub{margin-top:-8px;margin-bottom:12px}.mbars{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:150px}.mbars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}.mbars i{display:block;width:100%;max-width:20px;background:var(--ink);border-radius:5px 5px 0 0;margin:3px 0 5px}.mbars .now{color:var(--ink);font-weight:700}.mbars .now i{background:var(--sun)}
+.mrow{display:grid;grid-template-columns:4.4em 1fr auto;gap:12px;align-items:center;padding:9px 0}.mrow>i{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.mrow>i u{display:block;height:100%;border-radius:99px;background:var(--ink)}.mrow b{font-variant-numeric:tabular-nums}.mrow b{text-align:right}.mrow.bkr{grid-template-columns:1fr 32% 3.6em}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mgrid div{background:var(--soft);border-radius:14px;padding:12px 6px;text-align:center;font-size:14px;color:var(--sub)}.mgrid b{display:block;font-size:24px;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums}.mgrid .z b{color:#a39c86}.mgrid .hi{background:var(--sun);color:var(--ink)}
+.mday{padding:14px 0;border-top:1px solid var(--line)}.mday:first-of-type{border:0;padding-top:0}.mday>p:first-child{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}.mday>p:first-child span{font-weight:500;font-size:14px;color:var(--sub)}.mday .l{display:grid;grid-template-columns:3em 1fr;gap:10px;font-size:15px;line-height:1.6;padding:2px 0}.mday .l b{color:var(--sub);font-weight:600}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
@@ -233,8 +241,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
 </svg>
 <header class="top"><div class="w">
-<svg class="mark" viewBox="60 60 904 904" aria-hidden="true"><g fill="none" stroke="#ffc91a" stroke-linecap="round" stroke-linejoin="round"><path d="M130 250H894" stroke-width="52"/><path d="M400 560L330 400L372 262M624 560L694 400L652 262" stroke-width="84"/></g><g fill="#ffc91a"><rect x="190" y="110" width="86" height="280" rx="28"/><rect x="748" y="110" width="86" height="280" rx="28"/></g><circle cx="512" cy="418" r="84" fill="#fff"/><path d="M512 600C440 540 320 530 200 552V846C320 824 440 836 512 892C584 836 704 824 824 846V552C704 530 584 540 512 600Z" fill="#fff"/><path d="M512 606V880" stroke="#17150e" stroke-width="40"/></svg>
-<h1>SKY Power</h1><span class="use" id="use" role="img"></span>
+<h1><button id="meBtn" aria-label="SKY Power，打开我的成就"><svg class="mark" viewBox="60 60 904 904" aria-hidden="true"><g fill="none" stroke="#ffc91a" stroke-linecap="round" stroke-linejoin="round"><path d="M130 250H894" stroke-width="52"/><path d="M400 560L330 400L372 262M624 560L694 400L652 262" stroke-width="84"/></g><g fill="#ffc91a"><rect x="190" y="110" width="86" height="280" rx="28"/><rect x="748" y="110" width="86" height="280" rx="28"/></g><circle cx="512" cy="418" r="84" fill="#fff"/><path d="M512 600C440 540 320 530 200 552V846C320 824 440 836 512 892C584 836 704 824 824 846V552C704 530 584 540 512 600Z" fill="#fff"/><path d="M512 606V880" stroke="#17150e" stroke-width="40"/></svg><span>SKY Power</span></button></h1><span class="use" id="use" role="img"></span>
 <nav class="tabs" role="tablist" aria-label="栏目"><button role="tab" id="m-home" aria-selected="true"><svg class="i"><use href="#i-home"/></svg>今日</button><button role="tab" id="m-lang" aria-selected="false"><svg class="i"><use href="#i-lang"/></svg>语言</button><button role="tab" id="m-mind" aria-selected="false"><svg class="i"><use href="#i-mind"/></svg>认知</button><button role="tab" id="m-news" aria-selected="false"><svg class="i"><use href="#i-news"/></svg>资讯</button><button role="tab" id="m-exp" aria-selected="false"><svg class="i"><use href="#i-exp"/></svg>探索</button><button role="tab" id="m-body" aria-selected="false"><svg class="i"><use href="#i-body"/></svg>锻炼</button></nav>
 <div class="stat"><span>今天 <b id="sToday">0</b>/4</span><span>连续 <b id="sStreak">0</b> 天</span></div>
 </div></header>
@@ -248,7 +255,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 <div class="hero"><svg id="arc" viewBox="0 0 360 132" aria-hidden="true"></svg><div class="hm"><h2 id="hTitle"></h2><p id="hMsg"></p></div><div class="week" id="week"></div><button id="mini" aria-pressed="false">今天很忙，用 5 分钟版</button></div>
 <div id="tasks"></div>
 <button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：前沿、深度、历史、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
-<p class="rule"><b>习惯规则</b>积分分五级：基础 30、进阶 60、高阶 100、强者 150、卓越 200。达到当天的目标，或完成任意 2 项，都算连续打卡。点最上面的积分条，看各项分值、调每天的目标等级。偶尔断一天不清零，连断两天才重新计。把每项绑在一个已有的习惯后面，忙的时候做 5 分钟版，保住节奏最重要。</p>
+<p class="rule"><b>习惯规则</b>积分分九级：基础 30、进阶 60、高阶 100、强者 150、卓越 200、牛逼 250、屌爆 300、无敌 350、神来 400。达到当天的目标，或完成任意 2 项，都算连续打卡。点最上面的积分条，看各项分值、调每天的目标等级。偶尔断一天不清零，连断两天才重新计。把每项绑在一个已有的习惯后面，忙的时候做 5 分钟版，保住节奏最重要。</p>
 <div id="chB" style="margin-top:12px"></div>
 </section>
 
@@ -325,6 +332,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 </section>
 
 <section class="w deep" id="p-deep" hidden></section>
+<section class="w" id="p-me" hidden></section>
 <section class="w" id="p-body" hidden>
 <div class="stage" id="bRun" hidden><div class="go"><div id="bFig"></div><div><b id="bPos"></b><p class="big" id="bName"></p><div id="bClock" role="timer">0</div><p id="bHow" style="margin:6px 0 16px"></p><div class="row"><button class="main" id="bPause">暂停</button><button id="bSkip">下一个</button><button id="bStop">结束</button></div></div></div></div>
 <div id="bHome"></div>
@@ -362,7 +370,7 @@ const dic=SR&&!wx&&!pwa?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="a9165b3e32";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="af7431fbe2";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -832,7 +840,7 @@ function streak(){let n=0,miss=0;for(let o=good(day())?0:-1;o>-3000;o--){if(good
 /* 积分：使用、学习、锻炼都得分；每个星期几有自己的目标线，过线才撒花 */
 const HP={lang:5,mind:5,news:10,body:0},HN={lang:"语言完成",mind:"认知完成",news:"资讯完成",body:"锻炼完成"},BP={power:35,meal:20,pose:15,desk:8},
 PS=[["body","锻炼","力量训练 35，饭后活动 20，体态放松 15，办公室微运动 8；每种一天最多计 2 次"],["mind","认知","读完写复述 20，看完一条大牛观点 4，答对一课 8（答错 3），当天首次完成再加 5"],["news","资讯","深度长文 6，要闻、速递、快讯每条 1（快讯最多 10），当天首次完成再加 10"],["lang","语言","跟读 90 分以上 2、80 分以上 1，场景每练完一步 3，记住一词 1，完成再加 5"],["exp","探索","深度长文 6，人物和战例 4，替主将做一次决定 3，一条前沿 2"],["use","使用","每 3 分钟 1 分，最多 10 分"]],
-TR=[[30,"基础"],[60,"进阶"],[100,"高阶"],[150,"强者"],[200,"卓越"]],TD=[1,1,2,1,1,2,0],CAP={"f:":10,"w-":20,"v-":30},wdOf=(d=new Date())=>(d.getDay()+6)%7,tierOf=i=>(S.tier||TD)[i],goalOf=i=>TR[tierOf(i)][0],lvOf=t=>TR.filter(x=>t>=x[0]).length;
+TR=[[30,"基础"],[60,"进阶"],[100,"高阶"],[150,"强者"],[200,"卓越"],[250,"牛逼"],[300,"屌爆"],[350,"无敌"],[400,"神来"]],TD=[1,1,2,1,1,2,0],CAP={"f:":10,"w-":20,"v-":30},wdOf=(d=new Date())=>(d.getDay()+6)%7,tierOf=i=>(S.tier||TD)[i],goalOf=i=>TR[tierOf(i)][0],lvOf=t=>TR.filter(x=>t>=x[0]).length;
 function ptD(){const d=day();if(!P.pts[d]){for(const k in P.pts)delete P.pts[k].k;const h=P.hab[d]||{},b={};for(const m of MOD)if(h[m])b[m]=HP[m];P.pts[d]={b,k:{}}}return P.pts[d]}
 const ptSum=()=>Object.values(ptD().b).reduce((a,b)=>a+b,0);
 function add(src,n,key,why){const p=ptD();if(key){const o=p.k[key]||0;if(n<=o)return;const q=CAP[key.slice(0,2)];if(q){let u=0;for(const k in p.k)if(k.slice(0,2)===key.slice(0,2))u+=p.k[k];n=Math.min(n,o+q-u);if(n<=o)return}p.k[key]=n;n-=o}p.b[src]=(p.b[src]||0)+n;save();ptDraw(n,why);ptHit()}
@@ -840,7 +848,8 @@ function ptHit(){const p=ptD(),i=tierOf(wdOf()),t=ptSum(),lv=lvOf(t),up=lv>(p.lv
   if(p.hit&&T)party("Sky",(nh&&lv===i+1?"今天的目标达成：":"升到")+T[1]+" "+T[0]+" 分，已连续 "+streak()+" 天");else if(T)plus(T[1]+"达成",T[0]);if(S.tab==="home")homeV()}
 let plT=0;function plus(why,n){document.querySelector(".plus")?.remove();const e=mk("div","plus");e.append(why?why+" ":"",mk("b","",n));document.querySelector(".pbw").append(e);clearTimeout(plT);plT=setTimeout(()=>e.remove(),1500)}
 function ptDraw(n,why){const p=ptD(),i=tierOf(wdOf()),g=TR[i][0],t=ptSum(),lv=lvOf(t),b=$("pNow"),nx=TR[lv];b.textContent=t;$("pGoal").textContent=lv?"分 · "+TR[lv-1][1]:"分";$("pTip").textContent=t<g?"离今天目标还差 "+(g-t):nx?"离"+nx[1]+"还差 "+(nx[0]-t):"今天封顶了";
-  const E=$("pSeg");if(!E.firstChild)E.append(...TR.map(x=>{const e=mk("span"),k=mk("i");k.append(mk("u"));e.append(k,mk("em","",x[1]+" "+x[0]));return e}));[...E.children].forEach((e,k)=>{const a=k?TR[k-1][0]:0,z=TR[k][0];e.className=(k===i?"tgo ":"")+(t>=z?"dn":"");e.querySelector("u").style.width=Math.max(0,Math.min(1,(t-a)/(z-a)))*100+"%"});
+  /* 进度条一次显示五级，过了卓越就往后滑 */
+  const E=$("pSeg"),s0=lv<5?0:Math.min(TR.length-5,lv-4);if(E.dataset.s!==""+s0){E.dataset.s=s0;E.replaceChildren(...TR.slice(s0,s0+5).map(x=>{const e=mk("span"),k=mk("i");k.append(mk("u"));e.append(k,mk("em","",x[1]+" "+x[0]));return e}))}[...E.children].forEach((e,c)=>{const k=c+s0,a=k?TR[k-1][0]:0,z=TR[k][0];e.className=(k===i?"tgo ":"")+(t>=z?"dn":"");e.querySelector("u").style.width=Math.max(0,Math.min(1,(t-a)/(z-a)))*100+"%"});
   if(n){plus(why,"+"+n);b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}if(!$("pPan").hidden)ptPan();if(S.tab==="home"&&n)homeV()}
 let gd=wdOf();function ptPan(){const p=ptD(),w=mk("div","wg"),a=mk("div","tg"),set=x=>{const G=[...(S.tier||TD)];G[gd]=x;S.tier=G;local();ptDraw();ptPan();if(S.tab==="home")homeV();if(gd===wdOf())ptHit()};
   w.append(..."一二三四五六日".split("").map((c,i)=>{const b=mk("button","","周"+c);b.append(mk("b","",TR[tierOf(i)][1]));b.setAttribute("aria-pressed",i===gd);b.onclick=()=>{gd=i;ptPan()};return b}));
@@ -849,11 +858,12 @@ let gd=wdOf();function ptPan(){const p=ptD(),w=mk("div","wg"),a=mk("div","tg"),s
 $("pBar").onclick=()=>{const o=$("pPan").hidden;$("pPan").hidden=!o;$("pBar").setAttribute("aria-expanded",o);gd=wdOf();if(o)ptPan()};
 function habit(m){const d=day();P.hab[d]=P.hab[d]||{};if(P.hab[d][m])return;const p=ptD();P.hab[d][m]=1;stats();add(m,HP[m],"h-"+m,HN[m]);if(S.tab==="home")homeV()}
 /* 今日使用时间：页面在前台才算；5 分钟没有操作就暂停，听播报时照常算。只存在本机 */
+let UM={};try{UM=JSON.parse(localStorage.getItem("en.m"))||{}}catch(e){}
 let UT={},uAt=Date.now(),uT=Date.now();try{UT=JSON.parse(localStorage.getItem("en.t"))||{}}catch(e){}
 function useDraw(){const m=Math.floor((UT[day()]||0)/60),h=Math.floor(m/60),u=$("use");if(u.dataset.m===day()+m)return;u.dataset.m=day()+m;u.innerHTML="今日 "+(h?"<b>"+h+"</b> 小时"+(m%60?" <b>"+m%60+"</b> 分":""):"<b>"+m+"</b> 分钟");u.setAttribute("aria-label","今日使用时间 "+(h?h+" 小时 ":"")+m%60+" 分钟")}
-function useSave(){const k=Object.keys(UT).sort();while(k.length>60)delete UT[k.shift()];try{localStorage.setItem("en.t",JSON.stringify(UT))}catch(e){}}
+function useSave(){const k=Object.keys(UT).sort();while(k.length>3660)delete UT[k.shift()];try{localStorage.setItem("en.t",JSON.stringify(UT));localStorage.setItem("en.m",JSON.stringify(UM))}catch(e){}}
 for(const e of["pointerdown","keydown","scroll","touchmove"])addEventListener(e,()=>{uAt=Date.now()},{passive:true,capture:true});
-{let n=0;setInterval(()=>{const t=Date.now(),d=(t-uT)/1000;uT=t;if(document.hidden||d>5||(t-uAt>3e5&&!(typeof bOn!=="undefined"&&bOn>=0)))return;UT[day()]=(UT[day()]||0)+d;{const u=Math.min(10,Math.floor(UT[day()]/180)),p=ptD();if(u>(p.b.use||0)){p.b.use=u;save();ptDraw();ptHit()}}if(++n%10===0)useSave();useDraw()},1000)}
+{let n=0;setInterval(()=>{const t=Date.now(),d=(t-uT)/1000;uT=t;if(document.hidden||d>5||(t-uAt>3e5&&!(typeof bOn!=="undefined"&&bOn>=0)))return;UT[day()]=(UT[day()]||0)+d;{const m=["talk","words","free"].includes(S.tab)?"lang":S.tab,q=UM[day()]=UM[day()]||{};if(["lang","mind","news","exp","body"].includes(m))q[m]=(q[m]||0)+d}{const u=Math.min(10,Math.floor(UT[day()]/180)),p=ptD();if(u>(p.b.use||0)){p.b.use=u;save();ptDraw();ptHit()}}if(++n%10===0)useSave();useDraw()},1000)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)useSave();else uAt=uT=Date.now()});addEventListener("pagehide",useSave);
 if(self.Cheer)$("chB").append(Cheer.button());
 function stats(){useDraw();ptDraw();$("sToday").textContent=cnt(day());$("sStreak").textContent=streak()}
@@ -1094,7 +1104,7 @@ if(!calm&&"IntersectionObserver"in window){const io=new IntersectionObserver(L=>
  new MutationObserver(L=>{for(const m of L)for(const n of m.addedNodes)if(n.nodeType===1)for(const e of[...(n.matches(Q)?[n]:[]),...n.querySelectorAll(Q)])if(!e.closest("#tasks")||!window.tsk){e.classList.add("rv");io.observe(e)}if($("tasks").firstChild)window.tsk=1}).observe(document.querySelector("main"),{childList:true,subtree:true})}
 for(const q of["wCard","stage"]){const e=mk("div","eq");e.setAttribute("aria-hidden","true");e.innerHTML="<i></i>".repeat(5);$(q)?.append(e)}
 function homeV(){expMini();const d=day(),h=P.hab[d]||{},n=cnt(d),mini=!!h.mini;const pg=goalOf(wdOf()),pt=ptSum(),ph=ptD().hit;$("hTitle").textContent=ph?(lvOf(pt)?TR[lvOf(pt)-1][1]+"，今天达标":"今天目标达成"):pt?"还差 "+(pg-pt)+" 分到"+TR[tierOf(wdOf())][1]:"今天目标："+TR[tierOf(wdOf())][1]+" "+pg+" 分";$("mini").setAttribute("aria-pressed",mini);
-  const st=streak();sunArc(pt/pg*4);$("hMsg").textContent=(st?"已连续 "+st+" 天。":"")+(ph?lvOf(pt)<5?"再 "+(TR[lvOf(pt)][0]-pt)+" 分升到"+TR[lvOf(pt)][1]+"。":"今天封顶了。":"越难、越有价值的内容分越高。");
+  const st=streak();sunArc(pt/pg*4);$("hMsg").textContent=(st?"已连续 "+st+" 天。":"")+(ph?lvOf(pt)<TR.length?"再 "+(TR[lvOf(pt)][0]-pt)+" 分升到"+TR[lvOf(pt)][1]+"。":"今天封顶了。":"越难、越有价值的内容分越高。");
   const now=new Date(),w=(now.getDay()+6)%7;$("week").replaceChildren(..."一二三四五六日".split("").map((c,i)=>{const k=day(i-w),e=mk("div","",c),b=mk("i",(good(k)?"on ":"")+(i===w?"now":""),P.pts[k]?String(Object.values(P.pts[k].b).reduce((a,b)=>a+b,0)||""):cnt(k)?"✓":"");e.append(b);return e}));
   $("tasks").replaceChildren(...MOD.map(m=>{const[t,full,small,why,cues]=TASK[m],e=mk("div","task"+(h[m]?" ok":"")),l=mk("div"),r=mk("div"),s=mk("select"),b=mk("button",h[m]?"":"main",h[m]?"再练一次":"开始");
     s.setAttribute("aria-label",t+"的触发时机");s.append(...cues.map(c=>{const o=mk("option","",c);o.selected=c===(S.cue[m]||cues[0]);return o}));s.onchange=()=>{S.cue[m]=s.value;local()};
@@ -1238,13 +1248,44 @@ function xItem(x){const e=mk("article","fx"),t=mk("div","mt"),m=mk("div"),b=mk("
 /* 看完右划去掉：资讯速递、精选、前沿、深度、人物。记在 P.gone，不再显示 */
 const sw=(e,key,done)=>{e.dataset.sw=key;e.swDone=done;return e};
 function goneBar(keys){return keys.length&&keys.every(k=>P.gone[k])?[mk("div","gbar","都看完了，有新的会自动出现")]:[]}
-{let s=null,block=0;const M=document.querySelector("main"),drop=(e,x)=>{const key=e.dataset.sw,h=e.offsetHeight,fin=()=>{if(e.dataset.keep){e.hidden=true;e.removeAttribute("style")}else e.remove();P.gone[key]=day();const K=Object.keys(P.gone);if(K.length>900)for(const k of K.slice(0,200))delete P.gone[k];save();e.swDone?.();add(/^[nktf]:/.test(key)||(key[0]==="d"&&S.tab==="news")?"news":"exp",key[0]==="d"?6:key[0]==="l"?4:key[0]==="x"?2:1,(key[0]==="f"?"":"s-")+key,"看完")};if(calm)return fin();
+{let s=null,block=0;const M=document.querySelector("main"),drop=(e,x)=>{const key=e.dataset.sw,h=e.offsetHeight,fin=()=>{if(e.dataset.keep){e.hidden=true;e.removeAttribute("style")}else e.remove();P.gone[key]=day();const K=Object.keys(P.gone);if(K.length>4000)for(const k of K.slice(0,300))delete P.gone[k];save();e.swDone?.();add(/^[nktf]:/.test(key)||(key[0]==="d"&&S.tab==="news")?"news":"exp",key[0]==="d"?6:key[0]==="l"?4:key[0]==="x"?2:1,(key[0]==="f"?"":"s-")+key,"看完")};if(calm)return fin();
   e.style.transition="transform .24s ease-in,opacity .24s";e.style.transform="translateX(110%) rotate(3deg)";e.style.opacity=0;setTimeout(()=>{e.style.cssText+=";height:"+h+"px;min-height:0;overflow:hidden;padding-block:0;border:0;transition:height .22s ease,margin .22s ease";void e.offsetHeight;e.style.height="0px";e.style.marginBottom="-12px";setTimeout(fin,220)},230)};
  M.addEventListener("pointerdown",e=>{const t=e.target.closest("[data-sw]");if(!t||e.button||e.clientX<18)return;s={t,id:e.pointerId,x:e.clientX,y:e.clientY,on:false,t0:Date.now()}});
  M.addEventListener("pointermove",e=>{if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(dx<12||dx<Math.abs(dy)*1.3)return;s.on=true;try{s.t.setPointerCapture(s.id)}catch(x){}s.t.classList.add("swg");getSelection()?.removeAllRanges()}const v=Math.max(0,dx-12);s.t.style.transform="translateX("+v+"px) rotate("+Math.min(3,v/90)+"deg)";s.t.style.opacity=1-Math.min(.5,v/500);s.t.classList.toggle("swk",v>90)});
  const up=e=>{if(!s||e.pointerId!==s.id)return;const{t,on,x,t0}=s;s=null;if(!on)return;block=Date.now();t.classList.remove("swg","swk");const v=e.clientX-x-12,fast=v>45&&v/(Date.now()-t0)>.55;if(e.type==="pointerup"&&(v>90||fast))drop(t);else{t.style.transition="transform .25s cubic-bezier(.2,1.3,.4,1),opacity .2s";t.style.transform="";t.style.opacity="";setTimeout(()=>t.style.transition="",260)}};
  for(const k of["pointerup","pointercancel"])M.addEventListener(k,up);M.addEventListener("click",e=>{if(Date.now()-block<350){e.preventDefault();e.stopPropagation()}},true)}
 
+/* 我的成就：点左上角图标或名字进来 */
+let meF="home";$("meBtn").onclick=()=>{if(S.tab==="me"){tab(meF);return}meF=S.tab;tab("me");scrollTo({top:0})};
+async function meV(){const box=$("p-me"),MN={lang:"语言",mind:"认知",news:"资讯",exp:"探索",body:"锻炼"},hm=x=>{const m=Math.round(x/60),h=Math.floor(m/60);return h?h+" 小时"+(m%60?" "+m%60+" 分":""):m+" 分钟"};if(!box.firstChild)box.append(mk("p","","正在整理…"));
+  const[bk,cs,st,ms,hi]=await Promise.all(["books","cases","stories","masters","history"].map(getJ));if(S.tab!=="me")return;
+  const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0),card=(t,sub,...c)=>{const e=mk("div","mcard");e.append(mk("h2","",t));if(sub)e.append(mk("p","sub",sub));e.append(...c);return e},cell=(n,t,c)=>{const e=mk("div",n?c||"":"z");e.append(mk("b","",n),t);return e},row=(t,v,m,x,c)=>{const e=mk("div","mrow "+(c||"")),i=mk("i"),u=mk("u");u.style.width=(m?Math.max(v?3:0,v/m*100):0)+"%";i.append(u);e.append(mk("span","",t),i,mk("b","",x));return e};
+  /* 总览 */
+  const tot=sum(UT),pt=Object.entries(P.pts).map(([d,p])=>[d,sum(p.b)]),dn=new Set([...Object.keys(UT).filter(d=>UT[d]>=60),...pt.filter(x=>x[1]).map(x=>x[0]),...Object.keys(P.hab).filter(d=>MOD.some(m=>P.hab[d][m]))]).size,best=pt.reduce((a,b)=>b[1]>a[1]?b:a,["",0]);
+  const h=mk("div","mtop"),b=mk("button","bk","返回"),bt=mk("div","bt"),m3=mk("div","mtri"),M=Math.round(tot/60);b.onclick=()=>tab(meF);if(M>=60)bt.append(String(Math.floor(M/60)),mk("i","","小时"));bt.append(String(M%60),mk("i","","分钟"));
+  for(const[n,t]of[[streak()+" 天","连续"],[dn+" 天","一共学了"],[pt.reduce((a,x)=>a+x[1],0),"累计积分"]]){const e=mk("div");e.append(mk("b","",n),mk("span","",t));m3.append(e)}h.append(b,mk("small","","累计投入"),bt,m3);
+  /* 时间 */
+  const bars=mk("div","mbars"),D=[...Array(14).keys()].map(i=>day(i-13)),mx=Math.max(60,...D.map(d=>UT[d]||0));bars.setAttribute("role","img");bars.setAttribute("aria-label","最近 14 天每天的分钟数："+D.map(d=>Math.round((UT[d]||0)/60)).join("、"));bars.append(...D.map((d,i)=>{const e=mk("div",i===13?"now":""),k=mk("i"),m=Math.round((UT[d]||0)/60);k.style.height=(UT[d]||0)/mx*100+"px";e.append(m?String(m):"",k,i===13?"今":String(+d.slice(8)));return e}));
+  const um={};for(const d in UM)for(const m in UM[d])um[m]=(um[m]||0)+UM[d][m];const uT=sum(um),um2=Object.keys(MN).map(m=>[m,um[m]||0]).sort((a,b)=>b[1]-a[1]),since=Object.keys(UM).sort()[0];
+  const time=card("每天多少分钟","最近 14 天",bars),part=card("时间花在哪",uT?"从 "+(+since.slice(5,7))+" 月 "+(+since.slice(8))+" 日开始分栏目统计":"从今天开始分栏目统计，用一会儿就有了",...um2.map(([m,v])=>row(MN[m],v,um2[0][1],v?hm(v):"0")));
+  /* 看书 */
+  const B=(bk?.books||[]).map(x=>{const n=x.days.length,a=x.days.filter((_,i)=>P.les["b-"+x.id+"-"+i]).length,o=x.days.filter((_,i)=>P.les["b-"+x.id+"-"+i]||P.exp["b-"+x.id+"-"+i+"-r"]).length;return{x,n,a,o}}),go=B.filter(q=>q.o),g1=mk("div","mgrid");
+  g1.append(cell(B.filter(q=>q.o===q.n).length,"读完的书","hi"),cell(go.filter(q=>q.o<q.n).length,"正在读"),cell(go.reduce((a,q)=>a+q.o,0),"读了几章"));const book=card("看书",go.length?"":"读完一章点“下一天”或写完复述，就会记在这里",g1,...go.sort((a,b)=>b.o/b.n-a.o/a.n).map(q=>row("《"+q.x.title+"》",q.o,q.n,q.o+" / "+q.n,"bkr")));
+  /* 锻炼 */
+  const bd=Object.values(P.body).flat(),g2=mk("div","mgrid"),mn=bd.reduce((a,k)=>{const r=RT.find(r=>r[0]===k);return a+(r?len(r):0)},0);g2.append(cell(bd.length,"次","hi"),cell(mn,"分钟"),cell(Object.values(P.body).filter(x=>x.length).length,"天"));const cN=RT.map(r=>[r[1],bd.filter(k=>k===r[0]).length]),cM=Math.max(1,...cN.map(x=>x[1])),body=card("锻炼","",g2,...cN.map(([t,n])=>row(t,n,cM,n+" 次")));body.querySelector(".mrow").style.marginTop="10px";
+  /* 学了什么 */
+  const gk=Object.keys(P.gone),gc=p=>gk.filter(k=>p.includes(k[0])).length,L=k=>Object.keys(P.les).filter(k),g3=mk("div","mgrid"),bat=new Set((st?.battles||[]).map(x=>"s-"+x.id)),les=new Set(LESSONS.map(x=>x.id)),lines=Object.values(P.lines).filter(v=>v>0).length;
+  g3.append(cell(Object.keys(P.words).length,"学过的词句"),cell(lines,"跟读的句子"),cell(L(k=>les.has(k)).length,"思维工具"),cell(L(k=>k.startsWith("c-")).length,"商业案例"),cell(L(k=>bat.has(k)).length,"战例"),cell(new Set([...Object.keys(P.exp).filter(k=>k.startsWith("m-")).map(k=>k.slice(2)),...L(k=>k.startsWith("d-")).map(k=>k.slice(2))]).size,"大牛观点"),cell(gc("ntf"),"看过的资讯"),cell(gc("dx"),"长文和前沿"),cell(new Set([...gk.filter(k=>k[0]==="l").map(k=>k.slice(2)),...L(k=>k.startsWith("s-")&&!bat.has(k)).map(k=>k.slice(2)),...L(k=>/^[hg]-/.test(k))]).size,"人物和历史"));
+  /* 等级 */
+  const g4=mk("div","mgrid");g4.append(...TR.map(([n,t])=>{const c=pt.filter(x=>x[1]>=n).length;return cell(c?c+" 天":"—",t+" "+n,"hi")}));for(const e of g4.children)if(e.firstChild.textContent==="—")e.className="z";
+  /* 每天做了什么 */
+  const nm={};(bk?.books||[]).forEach(x=>x.days.forEach((d,i)=>{nm["b-"+x.id+"-"+i]=["看书","《"+x.title+"》"+d.t];nm["b-"+x.id+"-"+i+"-r"]=nm["b-"+x.id+"-"+i]}));(cs?.cases||[]).forEach(x=>nm["c-"+x.id]=["案例",x.title]);(st?.battles||[]).forEach(x=>nm["s-"+x.id]=["战例",x.name]);(st?.lives||[]).forEach(x=>{nm["s-"+x.id]=["人物",x.name];nm["l:"+x.id]=["人物",x.name]});(ms?.items||[]).forEach(x=>{nm["m-"+x.id]=nm["d-"+x.id]=["大牛",x.who+"："+x.title]});(hi?.items||[]).forEach(x=>nm["h-"+x.id]=["历史",x.name]);LESSONS.forEach(x=>nm[x.id]=nm["q-"+x.id]=["工具",x.name]);
+  const Lg={},put=(d,t,x)=>{const q=(Lg[d]=Lg[d]||{});(q[t]=q[t]||new Set).add(x)},dOf=t=>{const x=new Date(t);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+  for(const o of[P.les,P.exp])for(const k in o){const n=nm[k]||(k.startsWith("g-")?["地理",k.slice(2)]:null);if(n&&o[k].t)put(dOf(o[k].t),n[0],n[1])}for(const k in P.gone)if(nm[k])put(P.gone[k],...nm[k]);for(const d in P.body)P.body[d].forEach((k,i)=>put(d,"锻炼",(RT.find(r=>r[0]===k)||[,k])[1]+(P.body[d].slice(0,i).includes(k)?" 又一次":"")));
+  const wd={},nw={};for(const k in P.words)if(P.words[k].t){const d=dOf(P.words[k].t);wd[d]=(wd[d]||0)+1}for(const k in P.gone)if("ntfdx".includes(k[0])){const d=P.gone[k];nw[d]=(nw[d]||0)+1}for(const d in wd)put(d,"语言","练了 "+wd[d]+" 个词句");for(const d in nw)put(d,"阅读","看完 "+nw[d]+" 条资讯和前沿");
+  const days=[...new Set([...Object.keys(Lg),...Object.keys(UT).filter(d=>UT[d]>=60)])].sort().reverse(),log=n=>days.slice(0,n).map(d=>{const e=mk("div","mday"),p=mk("p"),q=P.pts[d]?sum(P.pts[d].b):0;p.append(mk("b","",d===day()?"今天":d===day(-1)?"昨天":+d.slice(5,7)+" 月 "+(+d.slice(8))+" 日"),mk("span","",[UT[d]?hm(UT[d]):"",q?q+" 分":""].filter(Boolean).join("，")));e.append(p);for(const[t,x]of Object.entries(Lg[d]||{})){const l=mk("div","l"),a=[...x];l.append(mk("b","",t),mk("span","",a.slice(0,6).join("、")+(a.length>6?" 等 "+a.length+" 项":"")));e.append(l)}return e});
+  const lg=card("每天做了什么","",...(days.length?log(7):[mk("p","sub","从今天开始记录")]));if(days.length>7){const m=mk("button","","看更早的");m.style.marginTop="10px";m.onclick=()=>{lg.replaceChildren(mk("h2","","每天做了什么"),...log(60))};lg.append(m)}
+  box.replaceChildren(h,time,part,book,body,card("学了什么","",g3),card("等级成就",best[1]?"单日最高 "+best[1]+" 分，"+(+best[0].slice(5,7))+" 月 "+(+best[0].slice(8))+" 日":"达到当天等级就会点亮",g4),lg,mk("p","sub foot","记录存在这台手机里。"))}
 /* 认知的学习记忆：每个板块记住学到哪一篇、看到哪一屏；学完的收起来，进来接着往下学 */
 let memE=false,memT=0;S.mem=S.mem||{};
 const okL=k=>P.les[k]&&P.les[k].d>day(),nextOf=(n,i,k)=>{if(!okL(k(i)))return i;const A=[...Array(n).keys()],f=A.find(j=>j>i&&!P.les[k(j)])??A.find(j=>!P.les[k(j)])??A.find(j=>!okL(k(j)));return f??i};
@@ -1333,10 +1374,10 @@ $("bSkip").onclick=()=>{if(!B)return;if(!B.rest)B.skip=1;bNext()};$("bStop").onc
 if(S.mind==="hist")S.mind="book";
 function tab(t){document.querySelector(".mtip")?.remove();clearTimeout(memT);if(t==="mind")memE=true;bStop();self.Voice?.cancel();if($("gs"))gClose();if(WM?.classList.contains("full"))WM.querySelector(".wb button").click();if(listening)stopListen();stopMode();hush();if(t!=="body")bEnd();S.tab=t;const lang=["talk","words","free"].includes(t),mind=t==="mind";
   const both=t==="talk"||t==="words";$("p-words").hidden=$("p-talk").hidden=!both;$("p-free").hidden=t!=="free";segs();if(both){daily();rail()}
-  if(lang)S.lang=t;$("langNav").hidden=!lang;$("mindNav").hidden=!mind;$("p-learn").hidden=!learn();$("p-deep").hidden=!mind||S.mind==="tool";$("p-home").hidden=t!=="home";$("p-news").hidden=t!=="news";$("p-body").hidden=t!=="body";$("p-exp").hidden=t!=="exp";
+  if(lang)S.lang=t;$("langNav").hidden=!lang;$("mindNav").hidden=!mind;$("p-learn").hidden=!learn();$("p-deep").hidden=!mind||S.mind==="tool";$("p-home").hidden=t!=="home";$("p-me").hidden=t!=="me";$("p-news").hidden=t!=="news";$("p-body").hidden=t!=="body";$("p-exp").hidden=t!=="exp";
   for(const x of["home","lang","mind","news","exp","body"])$("m-"+x).setAttribute("aria-selected",x===(lang?"lang":t));
   for(const x of["book","case","war","master","tool"])$("k-"+x).setAttribute("aria-selected",x===S.mind);
-  stage();if(t==="home")homeV();if(mind){if(S.mind==="tool"){const C=course(),i=C.indexOf(cur());S.les[S.tab]=C[nextOf(C.length,i,j=>C[j].id)].id;lesson();memBack()}else deep()}if(t==="news")news();if(t==="body")bodyV();if(t==="exp")expV();local()}
+  stage();if(t==="home")homeV();if(mind){if(S.mind==="tool"){const C=course(),i=C.indexOf(cur());S.les[S.tab]=C[nextOf(C.length,i,j=>C[j].id)].id;lesson();memBack()}else deep()}if(t==="me")meV();if(t==="news")news();if(t==="body")bodyV();if(t==="exp")expV();local()}
 for(const x of["home","body","exp"])$("m-"+x).onclick=()=>tab(x);for(const x of["book","case","war","master","tool"])$("k-"+x).onclick=()=>{hush();sOpen=null;S.mind=x;tab("mind")};
 $("m-lang").onclick=()=>tab(S.lang||"talk");$("m-mind").onclick=()=>tab("mind");$("m-news").onclick=()=>tab("news");
 $("lang").onchange=e=>{if(S.scope==="one")S.scope="hw";pick(all().find(s=>lOf(s)===e.target.value).id);segs()};$("region").onchange=e=>pick(e.target.value);
@@ -1344,7 +1385,7 @@ $("t-free").onclick=()=>tab("free");
 function drawAll(){plan();S.i=Math.min(S.i,scene().lines.length-1);list();stage();requeue();vocab();drawChat();stats()}
 addEventListener("keydown",e=>{if(!["talk","words"].includes(S.tab)||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const f={" ":"play",ArrowRight:"next",ArrowLeft:"prev",r:"mic"}[e.key];if(f&&!$(f).hidden){e.preventDefault();$(f).click()}});
 
-function start(d){if(d?.S){Object.assign(S,d.S);chat=d.chat||[]}$("rate").value=S.rate;$("hideZh").setAttribute("aria-pressed",S.hideZh);if(d?.say)$("say").value=d.say;if(d?.idea)$("idea").value=d.idea;if(!["hw","hs","one"].includes(S.scope))S.scope="hw";daily();rail();drawAll();tab(S.tab)}
+function start(d){if(d?.S){Object.assign(S,d.S);chat=d.chat||[]}$("rate").value=S.rate;$("hideZh").setAttribute("aria-pressed",S.hideZh);if(d?.say)$("say").value=d.say;if(d?.idea)$("idea").value=d.idea;if(!["hw","hs","one"].includes(S.scope))S.scope="hw";daily();rail();drawAll();tab(S.tab==="me"?"home":S.tab)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,chat,say:$("say").value,idea:$("idea").value}));
 start(hot?.data);hot?.ready?.(d=>{if(d?.S)start(d)});
 if(window.claude?.use){const use=n=>claude.use(n).catch(()=>null);
