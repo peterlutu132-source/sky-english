@@ -12,7 +12,12 @@ CAT=[('加密',r'比特币|以太坊|BTC|ETH|SOL|加密|币安|Binance|Coinbase|
 ('地缘',r'伊朗|以色列|俄罗斯|乌克兰|霍尔木兹|中东|停火|制裁|油轮|战争|袭击|军')]
 BAD=r'空投|抽奖|瓜分|报名|邀请|返佣|福利|优惠|Meme|MEME|涨幅榜|喊单|目标价|稳赚|暴富|早餐FM|直播|一图读懂|白毛股神|将上线|上线.{0,12}永续|广告|丨|｜'
 def get(u):
-    with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=25) as r:return r.read(3_000_000)
+    for k in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=25) as r:return r.read(3_000_000)
+        except Exception:
+            if k==2:raise
+            time.sleep(6)
 def clean(t):return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',t or '')).strip()
 def main():
     now=time.time();new=[];st={}
