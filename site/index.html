@@ -30,8 +30,8 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 /* 顶栏与导航 */
 .top{padding-block:16px 10px}.top .w{display:flex;align-items:center;gap:12px}
 .mark{width:36px;height:36px;border-radius:10px;background:var(--ink);padding:5px;flex:none}
-.top h1{font-size:23px;font-weight:800;line-height:1;margin:0;flex:1;letter-spacing:-.02em}
-.stat{font-size:14px;font-weight:600;color:var(--onsun);white-space:nowrap}.stat b{color:var(--ink);font-size:17px;font-weight:800}
+.top h1{font-size:23px;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em;white-space:nowrap}.use{background:var(--ink);color:#fff;border-radius:99px;padding:6px 11px;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;margin-right:auto}.use b{color:var(--sun);font-weight:800}@media(max-width:399px){.top .w{gap:8px}.top h1{font-size:20px}.use{font-size:13px;padding:6px 9px}}
+.stat{display:grid;text-align:right;line-height:1.35;font-size:14px;font-weight:600;color:var(--onsun);white-space:nowrap}.stat b{color:var(--ink);font-size:17px;font-weight:800}
 .tabs{position:fixed;inset:auto 0 0;z-index:9;display:flex;background:#fff;padding:8px 8px max(8px,calc(env(safe-area-inset-bottom,0px) - 6px));border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(90,66,0,.16)}
 .tabs button{flex:1;display:grid;justify-items:center;gap:2px;padding:6px 2px;background:none;color:#7d7763;font-size:13px;line-height:1.25;border-radius:14px}
 .tabs button[aria-selected=true]{background:none;color:var(--ink)}.tabs svg.i{padding:3px 0;height:30px;width:52px;border-radius:15px}.tabs button[aria-selected=true] svg.i{background:var(--sun)}
@@ -222,9 +222,9 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 </svg>
 <header class="top"><div class="w">
 <svg class="mark" viewBox="60 60 904 904" aria-hidden="true"><g fill="none" stroke="#ffc91a" stroke-linecap="round" stroke-linejoin="round"><path d="M130 250H894" stroke-width="52"/><path d="M400 560L330 400L372 262M624 560L694 400L652 262" stroke-width="84"/></g><g fill="#ffc91a"><rect x="190" y="110" width="86" height="280" rx="28"/><rect x="748" y="110" width="86" height="280" rx="28"/></g><circle cx="512" cy="418" r="84" fill="#fff"/><path d="M512 600C440 540 320 530 200 552V846C320 824 440 836 512 892C584 836 704 824 824 846V552C704 530 584 540 512 600Z" fill="#fff"/><path d="M512 606V880" stroke="#17150e" stroke-width="40"/></svg>
-<h1>SKY Power</h1>
+<h1>SKY Power</h1><span class="use" id="use" role="img"></span>
 <nav class="tabs" role="tablist" aria-label="栏目"><button role="tab" id="m-home" aria-selected="true"><svg class="i"><use href="#i-home"/></svg>今日</button><button role="tab" id="m-lang" aria-selected="false"><svg class="i"><use href="#i-lang"/></svg>语言</button><button role="tab" id="m-mind" aria-selected="false"><svg class="i"><use href="#i-mind"/></svg>认知</button><button role="tab" id="m-news" aria-selected="false"><svg class="i"><use href="#i-news"/></svg>资讯</button><button role="tab" id="m-exp" aria-selected="false"><svg class="i"><use href="#i-exp"/></svg>探索</button><button role="tab" id="m-body" aria-selected="false"><svg class="i"><use href="#i-body"/></svg>锻炼</button></nav>
-<div class="stat">今天 <b id="sToday">0</b>/4　连续 <b id="sStreak">0</b> 天</div>
+<div class="stat"><span>今天 <b id="sToday">0</b>/4</span><span>连续 <b id="sStreak">0</b> 天</span></div>
 </div></header>
 <nav class="w subnav" id="langNav" aria-label="语言学习" hidden><div class="seg"><button id="t-hw">高频词汇</button><button id="t-hs">高频句子</button><button id="t-free">自由对练</button></div><select id="lang" aria-label="学习语言"><option value="en">英语</option><option value="es">西班牙语</option></select></nav>
 <nav class="w subnav" id="mindNav" aria-label="认知提升" hidden><div class="seg"><button id="k-book">书籍</button><button id="k-case">案例</button><button id="k-war">战例</button><button id="k-master">大牛</button><button id="k-tool">工具</button></div></nav>
@@ -345,7 +345,7 @@ const dic=SR&&!wx?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="313ee1f34b";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="955b40ab03";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -811,7 +811,14 @@ let langN=0;
 const MOD=["lang","mind","news","body"],cnt=d=>MOD.filter(m=>P.hab[d]?.[m]).length,good=d=>cnt(d)>=2;
 function streak(){let n=0,miss=0;for(let o=good(day())?0:-1;o>-3000;o--){if(good(day(o))){n++;miss=0}else if(++miss>1)break}return n}
 function habit(m){const d=day();P.hab[d]=P.hab[d]||{};if(P.hab[d][m])return;P.hab[d][m]=1;save();stats();{const n=cnt(d);party("Sky",n>=4?"四项全部完成":n===2?"今天达标了":"完成一项，今天 "+n+"/4")}if(S.tab==="home")homeV()}
-function stats(){$("sToday").textContent=cnt(day());$("sStreak").textContent=streak()}
+/* 今日使用时间：页面在前台才算；5 分钟没有操作就暂停，听播报时照常算。只存在本机 */
+let UT={},uAt=Date.now(),uT=Date.now();try{UT=JSON.parse(localStorage.getItem("en.t"))||{}}catch(e){}
+function useDraw(){const m=Math.floor((UT[day()]||0)/60),h=Math.floor(m/60),u=$("use");if(u.dataset.m===day()+m)return;u.dataset.m=day()+m;u.innerHTML="今日 "+(h?"<b>"+h+"</b> 小时"+(m%60?" <b>"+m%60+"</b> 分":""):"<b>"+m+"</b> 分钟");u.setAttribute("aria-label","今日使用时间 "+(h?h+" 小时 ":"")+m%60+" 分钟")}
+function useSave(){const k=Object.keys(UT).sort();while(k.length>60)delete UT[k.shift()];try{localStorage.setItem("en.t",JSON.stringify(UT))}catch(e){}}
+for(const e of["pointerdown","keydown","scroll","touchmove"])addEventListener(e,()=>{uAt=Date.now()},{passive:true,capture:true});
+{let n=0;setInterval(()=>{const t=Date.now(),d=(t-uT)/1000;uT=t;if(document.hidden||d>5||(t-uAt>3e5&&!(typeof bOn!=="undefined"&&bOn>=0)))return;UT[day()]=(UT[day()]||0)+d;if(++n%10===0)useSave();useDraw()},1000)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)useSave();else uAt=uT=Date.now()});addEventListener("pagehide",useSave);
+function stats(){useDraw();$("sToday").textContent=cnt(day());$("sStreak").textContent=streak()}
 
 const all=()=>[...SCENES,...custom],scene=()=>all().find(s=>s.id===S.scene)||SCENES[0],line=()=>scene().lines[S.i];
 
