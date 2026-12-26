@@ -2,6 +2,28 @@
  "cards": [],
  "items": [
   {
+   "id": "chollet-rnn",
+   "kind": "推文",
+   "field": "AI",
+   "date": "2026-12-24",
+   "title": "绕了一圈，大家又回到了循环神经网络",
+   "sum": "他说，这个领域其实回到了循环神经网络，只是名字从“循环”改叫“回环”。循环网络是上一代主流做法：同一组计算反复跑，边跑边更新记忆，后来被 Transformer 取代。他还说，给旧技术换个新名字，在深度学习里很常见。",
+   "why": "模型以前主要靠做大来变强。让同一组参数多转几圈，等于用时间换体积，小模型也可能处理更难的问题。如果这条路走通，竞争会从谁的参数多，转到谁更会安排思考的步数。",
+   "doubt": "这是一句点评，不是研究结论，没有附数据。原帖没能直接打开，内容依据聚合网站的摘要转述。他长期主张单靠堆规模不够，立场上偏向这类解释。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/fchollet/status/2136240484607750456"
+    ],
+    [
+     "AGI Hunt",
+     "https://agihunt.info/en/p/1a2aa5d2b53cd1f16274da9762e"
+    ]
+   ],
+   "who": "François Chollet",
+   "role": "AI 研究者，Keras 作者"
+  },
+  {
    "id": "karpathy-x",
    "kind": "推文",
    "date": "2026-12-23",
@@ -56,26 +78,6 @@
    ]
   },
   {
-   "id": "openai-astra",
-   "field": "AI",
-   "kind": "重磅",
-   "date": "2026-12-11",
-   "title": "OpenAI 发布可长时间工作的新模型，同时呼吁设立联邦监管机构",
-   "sum": "OpenAI 在 12 月 11 日发布 GPT-6.3 Astra，可直接处理音频和视频，并有一个最长能连续工作 24 小时的模式。CEO 奥特曼还呼吁由联邦机构监管 AI。",
-   "why": "竞争重点从“回答得好”转到“能独立把活干完”。对运营团队，先受影响的可能是剪辑、资料整理、数据汇总这类步骤清楚的工作。",
-   "doubt": "长时间任务在真实工作里的出错率，别只看发布会演示。 说明：本栏由 Claude 整理，Claude 的开发商 Anthropic 是 OpenAI 的竞争对手。",
-   "src": [
-    [
-     "GoRemy 周报",
-     "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
-    ],
-    [
-     "CNBC",
-     "https://www.cnbc.com/video/2026/12/24/the-pre-market-rundown-december-24-2026.html"
-    ]
-   ]
-  },
-  {
    "id": "p-hook",
    "kind": "项目",
    "field": "AI",
@@ -88,6 +90,68 @@
     [
      "Agent Skills 目录",
      "https://agent-skills.md/skills/new"
+    ]
+   ]
+  },
+  {
+   "id": "starship-catch",
+   "kind": "重磅",
+   "field": "科学",
+   "date": "2026-12-22",
+   "title": "星舰首次整枚收回：两级都被发射塔接住",
+   "sum": "SpaceX 第 16 次试飞，助推器先被得州发射塔的机械臂接住。飞船绕地球 14 圈，放出 24 颗星链卫星，不到一天后也回到同一座塔。约 1.9 万块隔热瓦，公司说只掉了两块左右。这是两级第一次在同一次任务里都收回。",
+   "why": "猎鹰火箭只收回第一级，每次都要丢掉一个上面级。两级都能回来，发射成本才可能从造一枚火箭，降到加一次燃料。更便宜的运力会先用在卫星互联网上，再影响空间站和登月。",
+   "doubt": "收回不等于能马上再飞，这两级都还没有复飞过。飞船在最后不到 20 秒才翻转直立，余量很小。11 月那次助推器就因为推进剂不足而损失。掉瓦数量来自公司自己。",
+   "src": [
+    [
+     "TechSpot",
+     "https://www.techspot.com/news/115087-spacex-launched-starship-caught-entire-rocket-way-back.html"
+    ],
+    [
+     "CNBC",
+     "https://cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html"
+    ]
+   ]
+  },
+  {
+   "id": "musk-100tb",
+   "kind": "推文",
+   "field": "通信",
+   "date": "2026-12-22",
+   "title": "到 2028 年，一次星舰发射能带上去约 100 Tb 的网络容量",
+   "sum": "他说，星舰的运力和星链卫星的带宽都在提升，两者相乘，2028 年每次发射可新增约每秒 100 太比特的容量。对照一下：刚结束的第 16 次试飞带了 24 颗第三代卫星，合计约 24 太比特，等于两年要再翻四倍。",
+   "why": "卫星上网的瓶颈不是覆盖，而是人多时不够分。单次发射带的容量越大，每份带宽的成本越低，卫星网络才有机会从偏远地区走进城市郊区，跟光纤和基站抢用户。",
+   "doubt": "这是预测，他公布的时间表过去经常推迟。它取决于火箭和卫星两边都升级成功，这批新卫星也还要通过检测才能服务用户。容量由全网共享，不代表每个用户的网速。他是 SpaceX 的负责人，有直接利益。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/elonmusk/status/2135210947665125883"
+    ],
+    [
+     "Tesla North",
+     "https://teslanorth.com/2026/12/23/elon-musk-starship-starlink-100-tbps-2028/"
+    ]
+   ],
+   "who": "Elon Musk",
+   "role": "SpaceX 创始人"
+  },
+  {
+   "id": "p-ytresearch",
+   "kind": "项目",
+   "field": "AI",
+   "date": "2026-12-22",
+   "title": "youtube-research-skills：让 AI 助手替你做选题调研",
+   "sum": "一套给 AI 助手用的 YouTube 调研 skill。能找出一个领域的爆款视频，拆解开场和脚本，把评论归成疑问、抱怨和需求，再给出选题。一行 npx skills add 命令安装，支持 Claude Code 和 ChatGPT。",
+   "why": "选题最费时间的是看对手、翻评论。它把这一步变成固定流程，人只需要判断和拍板。“评论挖掘”和“脚本拆解”两个功能最值得先试，适合短视频团队、运营和刚起步的频道。",
+   "doubt": "开发方说代码是 MIT 许可，但实时数据来自它自家的 TubeLab，每月 29 美元起，免费额度只含视频详情、字幕和评论。第三方扫描在一个文件里发现“不要告诉用户”的指令，装之前先读一遍说明。拆解别人的结构可以，照搬脚本和封面有版权风险。Claude 是 Anthropic 的产品，本栏由 Claude 整理。",
+   "src": [
+    [
+     "TubeLab 说明页",
+     "https://tubelab.net/blog/youtube-agent-skills"
+    ],
+    [
+     "SkillsLLM 扫描页",
+     "https://skillsllm.com/skill/youtube-research-skills"
     ]
    ]
   },
@@ -202,6 +266,26 @@
    "field": "AI"
   },
   {
+   "id": "glemway",
+   "kind": "重磅",
+   "field": "医疗",
+   "date": "2026-12-17",
+   "title": "首款“GLP-1 加胰淀素”减重针获批，平均减重约两成",
+   "sum": "美国药监局批准诺和诺德的 Glemway，每周打一针，把司美格鲁肽和胰淀素类似物合在一起，两者都让人更容易饱。3,417 名不患糖尿病的成人用药 68 周，平均减重 20.4%，安慰剂组约 3%。患 2 型糖尿病的人减重 13.7%。",
+   "why": "减重药的竞争，从“有没有效”变成“怎么组合更有效、更能坚持”。两种激素走不同的通路，给单药效果不够的人多了一个选择。厂家把自费促销价定在 149 到 299 美元，同类药的价格可能也会跟着往下走。",
+   "doubt": "和替尔泊肽直接对比时，它没能证明“不差于”对方。约八成用药者有恶心、便秘等肠胃反应，说明书带有甲状腺肿瘤的黑框警告。数据主要来自厂家资助的试验。这里是科研与审批动态，不是治疗建议，用药请问医生。",
+   "src": [
+    [
+     "HCPLive",
+     "https://www.hcplive.com/view/fda-approves-glemway-first-glp-1-ra-amylin-analog-combination-obesity"
+    ],
+    [
+     "每日临床新闻（医生整理）",
+     "https://ebrahimbarkoudahmdmph.substack.com/p/daily-clinical-news-december-24-2026"
+    ]
+   ]
+  },
+  {
    "id": "science-math",
    "kind": "研究",
    "date": "2026-12-17",
@@ -306,6 +390,44 @@
    "who": "Elon Musk",
    "role": "特斯拉 CEO",
    "deep": "power"
+  },
+  {
+   "id": "peltan-joule",
+   "kind": "推文",
+   "field": "能源",
+   "date": "2026-12-14",
+   "title": "一份电能顶八份汽油：就算烧柴油发电，电动出租车也更省油",
+   "sum": "他说，特斯拉无人出租车用 1 焦耳的电，可以替代约 8 焦耳的汽油。所以哪怕全用柴油机发电来充，石油需求照样会大跌。当然没人会这么做，因为太阳能比柴油便宜得多。",
+   "why": "很多人争论电车到底环不环保，盯的是电从哪里来。他换了个角度：先看同一段路要花多少能量。需求端省下来的比例足够大，发电端就算不完美，总账也是省的。出租车跑得多，影响会比私家车来得快。",
+   "doubt": "帖子没有写出 8 倍的算法。电机比发动机效率高，但差距通常没有这么大，这个数很可能还包含了小车替代大车的因素，这是推断。他长期看好太阳能和储能，立场鲜明。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/JessePeltan/status/2132540971069985038"
+    ]
+   ],
+   "who": "Jesse Peltan",
+   "role": "能源创业者"
+  },
+  {
+   "id": "openai-astra",
+   "field": "AI",
+   "kind": "重磅",
+   "date": "2026-12-11",
+   "title": "OpenAI 发布可长时间工作的新模型，同时呼吁设立联邦监管机构",
+   "sum": "OpenAI 在 12 月 11 日发布 GPT-6.3 Astra，可直接处理音频和视频，并有一个最长能连续工作 24 小时的模式。CEO 奥特曼还呼吁由联邦机构监管 AI。",
+   "why": "竞争重点从“回答得好”转到“能独立把活干完”。对运营团队，先受影响的可能是剪辑、资料整理、数据汇总这类步骤清楚的工作。",
+   "doubt": "长时间任务在真实工作里的出错率，别只看发布会演示。 说明：本栏由 Claude 整理，Claude 的开发商 Anthropic 是 OpenAI 的竞争对手。",
+   "src": [
+    [
+     "GoRemy 周报",
+     "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
+    ],
+    [
+     "CNBC",
+     "https://www.cnbc.com/video/2026/12/24/the-pre-market-rundown-december-24-2026.html"
+    ]
+   ]
   },
   {
    "id": "feifei-atlas",

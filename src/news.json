@@ -1,6 +1,221 @@
 {
  "editions": [
   {
+   "id": "2026-12-26",
+   "label": "12 月 26 日 周六",
+   "asof": "越南时间 12 月 26 日晚",
+   "key": [
+    "比特币现货基金平安夜流入 2.82 亿美元，但 12 月整体仍是净流出。",
+    "报道称朝鲜黑客曾侵入币安至少五名员工的电脑，与十月大案的关系没有定论。",
+    "伊朗称周五又有四艘油轮在霍尔木兹附近爆炸，油价要等节后才会反应。"
+   ],
+   "items": [
+    {
+     "cat": "加密",
+     "conf": "多家来源",
+     "title": "比特币现货基金平安夜流入 2.82 亿美元，全周勉强转正",
+     "fact": "12 月 24 日，美国比特币现货 ETF 净流入 2.8171 亿美元，是 12 月 8 日以来最多的一天，富达和贝莱德两只基金约占 98%。这一周只有四个交易日，合计净流入约 750 万美元。12 月到目前约净流出 17 亿美元，11 月流出 62 亿。比特币 25 日收在 49,856 美元，26 日一度回到 4.9 万附近。",
+     "why": "一天的大额流入，刚好补上周一周二的流出，还谈不上趋势。资金又集中在两只基金，节前成交清淡，少数大单就能改变数字。价格冲上 5 万美元后没能站稳，说明上方卖压还在。",
+     "watch": "下周一起恢复正常交易后，能否连续三到五天净流入。",
+     "src": [
+      [
+       "Bloomingbit（SoSoValue 数据）",
+       "https://en.bloomingbit.io/feed/news/127337"
+      ],
+      [
+       "CoinGabbar",
+       "https://www.coingabbar.com/en/crypto-news-dec-26-hidden-signals-traders-are-watching-now"
+      ],
+      [
+       "The Rio Times",
+       "https://riotimesonline.com/crypto-markets-bitcoin-majors-friday-december-25-2026"
+      ]
+     ]
+    },
+    {
+     "cat": "交易所",
+     "conf": "多家来源（均转引《华尔街日报》）",
+     "title": "报道：朝鲜黑客曾侵入币安至少五名员工的电脑",
+     "fact": "《华尔街日报》分析了一批与朝鲜黑客行动 FaceStealer 有关的服务器数据，称受害者超过 1,400 人，其中至少五人是币安员工，包括两名高管。美国联邦调查局说，这一行动 18 个月里涉及的盗窃超过 4 亿美元。报道没有证明它导致了 10 月 29 日约 63 亿美元的大案，美方把那起案件归于另一个团伙。黑客还用了 ChatGPT、Gemini、Claude 和 Grok（本栏由 Claude 整理，Claude 是 Anthropic 的产品）。",
+     "why": "攻击的入口在变：与其破解钱包，不如先控制一个有权限的人。人工智能又降低了伪造身份和撰写钓鱼内容的成本。对交易所来说，员工设备、权限分级和招聘核验，已经和冷钱包同样重要。",
+     "watch": "币安是否正面回应员工电脑被侵入一事，以及监管会不会把员工终端安全写进牌照要求。",
+     "src": [
+      [
+       "The Crypto Basic",
+       "https://thecryptobasic.com/2026/12/26/north-korean-hackers-breached-computers-of-five-binance-employees-before-6-3-billion-crypto-theft-wsj/"
+      ],
+      [
+       "Lookonchain",
+       "https://www.lookonchain.com/feeds/87723"
+      ]
+     ]
+    },
+    {
+     "cat": "地缘",
+     "conf": "多家来源",
+     "title": "伊朗称周五又有四艘油轮爆炸，霍尔木兹运量只有战前七成",
+     "fact": "伊朗革命卫队称，25 日有四艘油轮在霍尔木兹海峡两侧触雷起火，这是伊朗单方面说法，尚无独立证实。Kpler 的数据显示，目前每天约 1,190 万桶原油通过海峡，约为战前的七成；另一家机构 Vortexa 则说地区出口已接近战前水平，两者口径不同。布伦特周四收在 90.80 美元，全周涨 0.9%。",
+     "why": "油价几乎没动，是因为特朗普排除了立即动武，市场先减掉了一部分风险溢价。但这四起爆炸的消息出来时，油市正在休市。如果得到证实，周一开盘要补上这段反应，再通过油价传到通胀和加息预期。",
+     "watch": "是否有船东、保险公司或国际海事组织确认，以及周一布伦特开盘。",
+     "src": [
+      [
+       "The National",
+       "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
+      ],
+      [
+       "Business Standard",
+       "https://www.business-standard.com/world-news/iran-reports-4-tanker-explosions-near-strait-of-hormuz-blames-naval-mines-126122600041_1.html"
+      ],
+      [
+       "Energy Connects（彭博）",
+       "https://www.energyconnects.com/news/oil/2026/december/oil-steady-with-vessel-attacks-and-pace-of-hormuz-flows-in-focus/"
+      ]
+     ]
+    },
+    {
+     "cat": "宏观",
+     "conf": "多家来源（利率和会议日期为单一来源）",
+     "title": "东京核心通胀升到 3.1%，日本央行加息压力更大",
+     "fact": "12 月东京核心 CPI 同比上涨 3.1%，高于 11 月的 2.9%，略低于市场预期的 3.2%，是 2025 年 6 月以来最快。日本央行今年已加息三次，政策利率为 1.5%，是 31 年来最高。下一次会议在 1 月 21 日至 22 日。",
+     "why": "日元长期是全球最便宜的借钱货币之一。日本利率每抬高一步，借日元去买美股和加密资产的划算程度就降一分。如果美国和日本同时在加息，风险资产少了两头的便宜钱。",
+     "watch": "1 月会议给出的新一期通胀预测。",
+     "src": [
+      [
+       "PiQ Markets",
+       "https://piqmarkets.com/story/tokyo-core-inflation-accelerates-to-3-1-in-december"
+      ],
+      [
+       "路透 / US News",
+       "https://money.usnews.com/investing/news/articles/2026-12-24/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes"
+      ]
+     ]
+    },
+    {
+     "cat": "交易所",
+     "conf": "多家来源",
+     "title": "后续：Coinbase 只承认“少量”损失，分析师估算 8000 万至 8600 万美元",
+     "fact": "Coinbase 确认有人利用充值处理漏洞拿走公司自有现金，称金额是“少量”，漏洞已经修好，客户资金和内部系统没有受影响。链上分析机构统计当天的异常转出在 8000 万到 8600 万美元之间，公司没有确认这些转账与漏洞有关。昨天这里写的约 8000 万美元，是分析师估算，不是公司数字。",
+     "why": "上市公司说“少量”，是相对自身体量而言，和外界的绝对金额未必矛盾。真正影响信任的，是多久给出数字、讲清原因。拖得越久，猜测就越会替代事实。",
+     "watch": "正式事故报告，或者向监管机构提交的披露文件里的具体金额。",
+     "src": [
+      [
+       "TNW",
+       "https://thenextweb.com/news/coinbase-corporate-cash-theft-deposit-bug"
+      ],
+      [
+       "Stock Analysis",
+       "https://stockanalysis.com/news/coinbase-bug-corporate-cash-theft/"
+      ]
+     ]
+    },
+    {
+     "cat": "公司",
+     "conf": "多家来源",
+     "title": "俄罗斯最大银行在手机应用里开卖比特币和以太坊",
+     "fact": "俄罗斯联邦储蓄银行 12 月 24 日在应用内上线比特币和以太坊买卖，500 卢布起，约合 6 美元。非合格投资者每年最多买 30 万卢布。银行说，12 月以来已收到 4 万多份开户申请，并计划明年初加入 USDT 和向外部钱包转账。",
+     "why": "银行手里有现成的客户、实名和卢布账户，省掉了交易所最贵的一段：获客和入金。它的短板是额度小、币种少、暂时不能提币。用户会不会留下，要看提币开放得有多彻底。",
+     "watch": "明年初外部钱包转账是否如期开放，限额会不会放宽。",
+     "src": [
+      [
+       "Cointelegraph",
+       "https://cointelegraph.com/news/russia-sberbank-bitcoin-trading-live"
+      ],
+      [
+       "FinanceFeeds",
+       "https://financefeeds.com/sberbank-launches-bitcoin-and-ether-trading-in-banking-app-after-40000-wallet-applications/"
+      ]
+     ]
+    },
+    {
+     "cat": "公司",
+     "conf": "多家来源",
+     "title": "21Shares 与 ProShares 将关闭八只美国加密基金",
+     "fact": "21Shares 将清盘六只加密 ETF，其中三只是两倍杠杆产品，最后交易日是 1 月 4 日，1 月 8 日清算。ProShares 将关闭两只比特币与以太坊期货基金，报道对最后交易日的写法前后不一，在 1 月 5 日前后。",
+     "why": "同一周里，大基金进账 2.8 亿美元，小基金排队关门，说明加密 ETF 已经进入规模竞争。费率越压越低，资产太小就养不活自己。对持有人来说，清盘不等于归零，但会在不由自己选择的时间兑现盈亏。",
+     "watch": "1 月是否有更多小型和杠杆型产品跟着退出。",
+     "src": [
+      [
+       "crypto.news",
+       "https://crypto.news/21shares-proshares-close-eight-us-crypto-etfs/"
+      ],
+      [
+       "FinanceFeeds",
+       "https://financefeeds.com/crypto-etfs-shut-down-21shares-proshares/"
+      ]
+     ]
+    },
+    {
+     "cat": "市场监管",
+     "conf": "单一来源，待核实",
+     "title": "越南：试点一年多，首张交易所牌照仍未发出",
+     "fact": "VnExpress 12 月 25 日报道，越南五年试点从 2025 年 9 月开始，至今没有一家交易所拿到牌照。五家申请方中，CAEX、TCEX 和 SCEX 进度最靠前，其中 CAEX 和 TCEX 已完成安全评估。注册资本门槛是 10 万亿越南盾。证券委员会 6 月说过，时间取决于申请方的准备情况。",
+     "why": "资本金已经到位，卡住的更可能是系统、安全和银行对接，这是推断。空档期越长，用户越依赖个人对个人的买卖，银行账户被冻结的风险也越高，报道里已有业内人士提到这个问题。",
+     "watch": "财政部或证券委员会公布首批名单，以及名单公布后境外平台用户的过渡安排。",
+     "src": [
+      [
+       "VnExpress",
+       "https://vnexpress.net/mot-nam-mon-moi-cho-san-crypto-trong-nuoc-5159731.html"
+      ]
+     ]
+    },
+    {
+     "cat": "宏观",
+     "conf": "多家来源",
+     "title": "阿根廷：米莱称备有 1200 亿美元“护墙”应对大选年汇率",
+     "fact": "米莱在全国讲话中说，2027 年有约 1200 亿美元可以稳住比索。据《民族报》拆解，中美货币互换各 200 亿，央行买入的储备 200 亿，贸易顺差 300 亿，大型投资项目 150 亿，央行美元期货头寸 150 亿。",
+     "why": "这六项性质很不一样。储备是现成的，互换是可以借的，顺差和投资是预计会来的。真遇到挤兑，能马上用的远少于 1200 亿。阿根廷人常用美元稳定币避险，比索预期一松动，当地加密需求往往先有反应，这一点是判断。",
+     "watch": "国会特别会议 12 月 31 日结束前，含加密条款的金融改革法案是否安排表决。",
+     "src": [
+      [
+       "La Nación",
+       "https://www.lanacion.com.ar/economia/como-se-compone-el-blindaje-por-us120000-millones-que-anuncio-javier-milei-en-la-cadena-nacional-nid23122026/"
+      ],
+      [
+       "CriptoNoticias",
+       "https://www.criptonoticias.com/regulacion/nuevas-reglas-milei-bitcoin-criptomonedas-agenda-congreso-argentina/"
+      ]
+     ]
+    }
+   ],
+   "top": {
+    "date": "12 月 26 日",
+    "min": 2,
+    "title": "资金回流一天，黑客盯上员工，油轮又起火",
+    "open": "你好，今天是十二月二十六号，星期六。用两分多钟，把重要的几件事讲给你听。",
+    "items": [
+     [
+      "比特币基金一天流入两亿八千万美元",
+      "先说比特币。平安夜那天，美国的比特币现货基金，一天进来了两亿八千万美元，是半个多月里最多的一次。听着不错，对吧？不过，它只是刚好补上那周头两天的流出。整个十二月，资金还是往外走的。所以别急着下结论，看节后能不能接着进。"
+     ],
+     [
+      "黑客侵入币安员工电脑",
+      "再来看安全。美国媒体报道，朝鲜黑客曾侵入币安至少五名员工的电脑，里面还有两位高管。它和十月那起大案有没有关系，目前没有证据。但有一点很清楚：黑客现在先攻人，再攻系统。来路不明的面试邀请、会议链接和文件，真的不要随手点开。"
+     ],
+     [
+      "霍尔木兹又有油轮爆炸",
+      "接下来是中东。伊朗方面说，周五又有四艘油轮，在霍尔木兹海峡附近触雷起火。这个说法，还没有得到独立证实。油价目前在九十美元上下，这周几乎没动。为什么？因为消息出来的时候，油市正在放假。真正的反应，要等到周一开盘。"
+     ],
+     [
+      "东京通胀升到百分之三点一",
+      "还有日本。东京的核心通胀，升到了百分之三点一，是一年半以来最快的。日本央行今年已经加了三次息，市场觉得还没完。跟我们有什么关系？日元一直是很便宜的借钱渠道。它一变贵，流向股票和加密资产的钱就会变少。下次会议，在一月下旬。"
+     ],
+     [
+      "越南首张牌照还没发出",
+      "最后，说说越南。交易所试点已经一年多了，第一张牌照还是没有发出来。五家公司在排队，走在前面的有三家。规则有了，本钱也有了，就差最后一步。接下来要盯两件事：谁先拿到牌照，以及发牌之后，境外平台的用户怎么过渡。"
+     ]
+    ],
+    "close": "好，今天就到这儿。周末愉快，明天见。",
+    "audio": "b/2026-12-26-486ac854.mp3",
+    "t": [
+     8.2,
+     31.6,
+     55.4,
+     78.2,
+     102.6
+    ]
+   }
+  },
+  {
    "id": "2026-12-25",
    "label": "12 月 25 日 周五",
    "asof": "越南时间 12 月 25 日晚",
