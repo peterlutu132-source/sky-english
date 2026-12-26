@@ -4,7 +4,7 @@ import json,re,sys,time,difflib,urllib.request
 import xml.etree.ElementTree as ET
 from datetime import timezone
 from email.utils import parsedate_to_datetime
-OUT='site/live.json';UA='SKYPower-RSS/1.0 (+https://github.com/peterlutu132-source/sky-english)'
+OUT=sys.argv[1] if len(sys.argv)>1 else 'site/live.json';UA='SKYPower-RSS/1.0 (+https://github.com/peterlutu132-source/sky-english)'
 FEEDS=[('Odaily','https://rss.odaily.news/rss/newsflash','odaily.news',14),('华尔街见闻','https://dedicated.wallstreetcn.com/rss.xml','wallstreetcn.com',14),('中新财经','https://www.chinanews.com.cn/rss/finance.xml','chinanews.com.cn',8)]
 CAT=[('加密',r'比特币|以太坊|BTC|ETH|SOL|加密|币安|Binance|Coinbase|OKX|Bybit|稳定币|USDT|USDC|(?<!产业)链上|代币|交易所|DeFi|区块链|矿工|矿企|钱包|虚拟资产|数字资产|巨鲸|Hyperliquid|Tether'),
 ('宏观',r'美联储|央行|降息|加息|利率|通胀|CPI|PCE|GDP|非农|失业|国债|美元指数|美元走|日元|越南盾|人民币汇率|汇率|关税|财政部|SEC|CFTC|监管|证监会'),
