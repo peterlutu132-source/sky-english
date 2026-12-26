@@ -149,7 +149,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 /* 认知 */
 .les,.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 36px}@media(max-width:700px){.les,.two2{grid-template-columns:minmax(0,1fr)}}
 .les h3,.deep h3{margin:18px 0 6px;font-size:16px}.les>div>h3:first-child,.sheet>h3:first-child{margin-top:0}
-.les p,.deep p,.deep li{max-width:42em}.les textarea{margin-top:10px}.enline{font-size:18px;font-weight:700}
+.pgr{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.pgr button{min-height:54px;line-height:1.35;padding:8px 14px}.les>.pgr{grid-column:1/-1}.les p,.deep p,.deep li{max-width:42em}.les textarea{margin-top:10px}.enline{font-size:18px;font-weight:700}
 .opts{display:grid;gap:8px;margin-top:12px}.opts button{text-align:start;font-weight:500;line-height:1.45;padding:12px 14px}.opts button:disabled{opacity:.6}
 .opts .right:disabled{background:#e2f3e8;color:var(--ok);font-weight:700;opacity:1}.opts .wrong:disabled{background:#fbe6e2;color:var(--red);opacity:1}
 .ll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;padding:8px 14px 14px}.ll h3{grid-column:1/-1;font-size:14px;color:var(--sub);margin:14px 6px 4px}
@@ -296,9 +296,9 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 <p class="big" id="lName"></p><p class="zh" id="lSum"></p>
 <div><p class="enline" id="lEn" lang="en"></p><p class="sub" id="lZh"></p></div>
 <p class="msg" id="lMsg" aria-live="polite"></p>
-<div class="row"><button class="main" id="lPlay">听英文</button><button id="lPrev">上一课</button><button id="lNext">下一课</button><button id="lDue">去复习</button></div></div>
+<div class="row"><button class="main" id="lPlay">听英文</button><button id="lDue">去复习</button></div></div>
 <div class="les"><div><h3>讲解</h3><p id="lBody"></p><h3>例子</h3><p id="lEx"></p><h3>用起来</h3><p id="lTodo"></p><textarea id="lNote" rows="4" placeholder="写在这里，自动保存" aria-label="我的笔记"></textarea></div>
-<div><h3>判断题</h3><p id="lQ"></p><div class="opts" id="lOpts"></div><p id="lWhy" style="margin-top:12px" aria-live="polite"></p></div></div>
+<div><h3>判断题</h3><p id="lQ"></p><div class="opts" id="lOpts"></div><p id="lWhy" style="margin-top:12px" aria-live="polite"></p></div><div class="pgr"><button id="lPrev">上一课</button><button id="lNext">下一课</button></div></div>
 <h2 class="hd" id="lTitle"></h2><div class="ll" id="lList"></div>
 </section>
 
@@ -361,7 +361,7 @@ const dic=SR&&!wx&&!pwa?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="9d6124a97c";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="bce307852d";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -990,10 +990,10 @@ const lDue=l=>P.les[l.id]&&P.les[l.id].d<=day();
 function lList(){const C=course(),c=cur(),done=C.filter(l=>P.les[l.id]).length,n=C.filter(lDue).length;$("lTitle").textContent="全部课程："+done+" / "+C.length+" 课已学";$("lDue").hidden=!n;$("lDue").textContent="去复习（"+n+"）";
   
   let g="";const out=[];for(const l of C){if(l.g!==g)out.push(mk("h3","",g=l.g));const b=mk("button"),p=P.les[l.id];b.append(mk("span","",l.name),mk("span","sub",!p?"":p.d<=day()?"待复习":"已学"));b.setAttribute("aria-current",l===c);b.onclick=()=>openL(l.id);out.push(b)}$("lList").replaceChildren(...out)}
-function lesson(){const C=course(),l=cur(),k=C.indexOf(l);S.les[S.tab]=l.id;$("lGroup").textContent=l.g;$("lPos").textContent=k+1+" / "+C.length;$("lName").textContent=l.name;$("lSum").textContent=l.sum;$("lEn").textContent=l.en+": "+l.line;$("lZh").textContent=l.lineZh;$("lBody").textContent=l.body;$("lEx").textContent=l.ex;$("lTodo").textContent=l.todo;$("lNote").value=P.notes[l.id]?.v||"";$("lQ").textContent=l.q;$("lWhy").textContent="";$("lMsg").textContent="";$("lPrev").disabled=k===0;$("lNext").disabled=k===C.length-1;
+function lesson(){const C=course(),l=cur(),k=C.indexOf(l);S.les[S.tab]=l.id;$("lGroup").textContent=l.g;$("lPos").textContent=k+1+" / "+C.length;$("lName").textContent=l.name;$("lSum").textContent=l.sum;$("lEn").textContent=l.en+": "+l.line;$("lZh").textContent=l.lineZh;$("lBody").textContent=l.body;$("lEx").textContent=l.ex;$("lTodo").textContent=l.todo;$("lNote").value=P.notes[l.id]?.v||"";$("lQ").textContent=l.q;$("lWhy").textContent="";$("lMsg").textContent="";$("lPrev").disabled=k===0;$("lNext").disabled=k===C.length-1;$("lNext").textContent=C[k+1]?"下一课："+C[k+1].name:"已经是最后一课";$("lNext").className="";
   $("lOpts").replaceChildren(...l.opts.map((o,i)=>{const b=mk("button","",o);b.onclick=()=>answer(l,i);return b}));lList()}
 function answer(l,i){const ok=i===l.a,old=P.les[l.id],B=[...$("lOpts").children];B.forEach((b,k)=>{b.disabled=true;if(k===l.a)b.className="right";else if(k===i)b.className="wrong"});$("lWhy").textContent=(ok?"答对了。":"不对，绿色的是正确答案。")+l.why;
-  const early=old&&old.d>day();if(!(ok&&early)){const b=ok?Math.min((old?.b||0)+1,5):0;P.les[l.id]={b,d:day(ok?GAP[b]:1),t:Date.now()}}add("mind",ok?8:3,"q-"+l.id,ok?"答对":"学了一课");habit("mind");did();lList()}
+  const early=old&&old.d>day();if(!(ok&&early)){const b=ok?Math.min((old?.b||0)+1,5):0;P.les[l.id]={b,d:day(ok?GAP[b]:1),t:Date.now()}}add("mind",ok?8:3,"q-"+l.id,ok?"答对":"学了一课");$("lNext").className="main";habit("mind");did();lList()}
 function openL(id){hush();S.les[S.tab]=id;lesson();local();scrollTo({top:0})}
 $("lPrev").onclick=()=>{const C=course();openL(C[C.indexOf(cur())-1].id)};$("lNext").onclick=()=>{const C=course();openL(C[C.indexOf(cur())+1].id)};$("lDue").onclick=()=>{const l=course().find(lDue);if(l)openL(l.id)};
 $("lPlay").onclick=async()=>{const l=cur();if(await speak(l.en,true,.9))speak(l.line,true)};
@@ -1127,6 +1127,8 @@ function axis(L,mini){const[a,b]=L.years,W=360,x=y=>28+(y-a)/(b-a)*304,g=sv("svg
   g.append(sv("path",{d:`M28 ${y}H332`,stroke:INK,"stroke-width":1.5}));for(const v of[a,b])g.append(sv("path",{d:`M${x(v)} ${y-7}v14`,stroke:INK,"stroke-width":1.5}));
   if(!mini)g.append(sv("text",{x:28,y:y+26,"text-anchor":"middle"},yr(a)),sv("text",{x:332,y:y+26,"text-anchor":"middle"},yr(b)));
   L.axis.forEach(([v],i)=>g.append(sv("circle",{cx:x(Math.min(v,b)),cy:y,r:5,fill:"#ffc91a",stroke:INK,"stroke-width":1.6})));return g}
+/* 长文末尾的翻页：看完直接去下一篇，不用拉回顶部 */
+const pager=(back,go,L,x,open)=>{const d=mk("div","pgr"),b=mk("button","",back),n=L[L.indexOf(x)+1],k=mk("button","main",n?"下一篇："+n.name:"已经是最后一篇");b.onclick=go;k.disabled=!n;k.onclick=()=>{hush();open(n.id);scrollTo({top:0})};d.append(b,k);return d};
 const kList=a=>{const u=mk("ul","kk");u.append(...a.map(([h,t])=>{const l=mk("li");l.append(mk("b","",h),mk("span","",t));return l}));return u};
 async function sLoad(){if(!STO)STO=await getJ("stories");return STO}
 let SK="lives",SB=null;
@@ -1144,7 +1146,7 @@ function storyOne(x){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","s
     rest.append(H(bat?"胜负手":"他怎么做到的"),kList(x.keys||x.how));if(x.after)rest.append(H("后来"),mk("p","",x.after));rest.append(H(bat?"存疑之处":"另一面"),mk("p","",x.doubt||x.shadow),H("用在今天"),mk("p","",x.use),H("一句英文"));
     const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);rest.append(en,l,recall(id,"",old||P.les[id]?"更新复盘":"完成，安排复习"),srcs(x.src))};
   o.append(...x.opts.map((t,i)=>{const k=mk("button","",t);k.onclick=()=>{P.exp[id]={ok:i===x.a?1:0,p:i,d:day(),t:Date.now()};add("exp",3,"c-"+id,"做决定");save();show()};return k}));
-  const sk=mk("button","fxm","不选，直接看分析");sk.onclick=()=>{P.exp[id]={ok:0,p:-1,d:day(),t:Date.now()};save();show()};rest.append(sk);b.append(H(bat?"如果你是主将":"如果是你"),mk("p","",x.q),o,rest);if(old)show();e.append(h,b);return e}
+  const sk=mk("button","fxm","不选，直接看分析");sk.onclick=()=>{P.exp[id]={ok:0,p:-1,d:day(),t:Date.now()};save();show()};rest.append(sk);b.append(H(bat?"如果你是主将":"如果是你"),mk("p","",x.q),o,rest);if(old)show();e.append(h,b);b.append(pager(bk.textContent,bk.onclick,STO[SK].filter(q=>q===x||SK!=="lives"||!P.gone["l:"+q.id]),x,n=>{sOpen=n;storyV()}));return e}
 /* 探索·历史：世界地图。3D 地球用 MapLibre。本地底图 map/（NASA 蓝色大理石影像 × Natural Earth 地貌阴影），联网时叠加 NASA 和哨兵二号影像、全球高程；地名在 places.json：[类型,中文,英文,纬度,经度,出现级别,维基数据编号,附注] */
 let WM=null,WG=null,WP=null,wF="全部",wSel=null,wBd=null,wSpin=0;const WT={c:"国家和地区",t:"城市",r:"河流湖泊",s:"海洋",i:"岛屿",m:"山脉地貌"},WDEEP={"越南":"vietnam","河内":"vietnam","胡志明市":"vietnam","阿根廷":"argentina","布宜诺斯艾利斯":"argentina","土耳其":"ottoman","伊斯坦布尔":"ottoman","罗马":"rome","意大利":"rome","地中海":"rome","西安":"tang","中国":"qin"};
 const lazy=(t,a)=>new Promise((ok,no)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=no;document.head.append(e)});
@@ -1213,7 +1215,7 @@ async function histV(B){if(!HI)HI=await getJ("history");if(xk!=="hist")return;if
   G.append(...HI.items.filter(x=>hc==="全部"||x.g===hc).map(x=>{const b=mk("button","sx"),c=mk("span","cv"),t=mk("span","tx"),r=P.les["h-"+x.id];c.append(axis(x,true));t.append(mk("span","",x.g),mk("h3","",x.name),mk("p","",x.lead));if(r)t.append(mk("span","",r.d<=day()?"该复习了":"已读，"+r.d.slice(5)+" 复习"));b.append(c,t);b.onclick=()=>{hOpen=x.id;histV(B);scrollTo({top:0})};return b}));const wn=mk("p","wn","单指转动地球，双指缩放，双指上下推看立体地形。越放大地名越多，点名称看历史和文化。国界为示意，不代表对争议的立场。");setTimeout(()=>WG?.resize(),60);B.replaceChildren(wmBox(),wn,mk("h2","hd","专题"),ch,...(hc==="全部"||hc==="中国朝代"?[D]:[]),G)}
 function histOne(x,B){const e=mk("article","sv"),h=mk("div","top2"),b=mk("div","sb2"),bk=mk("button","","返回历史"),H=t=>mk("h3","",t),m=mk("div","mp"),tb=R=>{const T=mk("table","vs");T.append(...R.map(([k,v])=>{const r=mk("tr");r.append(mk("th","",k),mk("td","",v));return r}));return T};bk.onclick=()=>{hush();hOpen=null;histV(B);scrollTo({top:0})};
   h.append(bk,mk("span","",x.g),mk("h2","",x.name),mk("p","",x.lead));b.append(tb(x.facts));m.append(axis(x));b.append(m,tb(x.axis.map(([y,t])=>[yr(y),t])),...x.parts.flatMap(([k,t])=>bit(k,t)),...bit("有争议的地方",x.debate),...bit("用在今天",x.use),H("一句英文"));
-  const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);b.append(en,l,recall("h-"+x.id,x.ask,"完成，安排复习"),srcs(x.src));e.append(h,b);return e}
+  const en=mk("p","enl",x.en),l=mk("button","","听英文");en.lang="en";l.onclick=()=>speak(x.en,true);b.append(en,l,recall("h-"+x.id,x.ask,"完成，安排复习"),srcs(x.src));b.append(pager("返回历史",bk.onclick,HI.items.filter(q=>q===x||hc==="全部"||q.g===hc),x,n=>{hOpen=n;histV(B)}));e.append(h,b);return e}
 for(const b of $("xSeg").children)b.onclick=()=>{hush();xk=b.dataset.k;sOpen=null;dOpen=null;hOpen=null;if($("gs"))gClose();expV()};
 
 /* 探索·前沿：重磅、研究、推文，直接读 */
