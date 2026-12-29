@@ -2,16 +2,19 @@
    纯计算部分（NightCalc）可以在 node 里单独测试 */
 const NightCalc={
 /* 每 10 秒一格 → 每分钟一条 [平均响度, 打鼾格数0-6, 动静格数0-6, 咳嗽, 说话, 碰手机] */
- step(z,E,p,mo){/* z: 运行状态 */const s=[...E].sort((a,b)=>a-b),lo=s[Math.floor(s.length*.2)],hi=s[Math.floor(s.length*.97)];z.fl=z.fl==null?lo:lo<z.fl?z.fl+(lo-z.fl)*.3:z.fl+(lo-z.fl)*.03;const up=hi-z.fl,sn=!!p&&p.sn>=.2&&up>4,sp=!!p&&!sn&&p.sp>=.4,co=!!p&&!sn&&p.co>=.3,mv=!sn&&(mo||up>14||(up>9&&hi-lo>8));
+ step(z,E,p,mo){/* z: 运行状态 */const s=[...E].sort((a,b)=>a-b),lo=s[Math.floor(s.length*.2)],hi=s[Math.floor(s.length*.97)];z.fl=z.fl==null?lo:lo<z.fl?z.fl+(lo-z.fl)*.3:z.fl+(lo-z.fl)*.03;const up=hi-z.fl,sp=!!p&&(p.sp>=.35||p.mu>=.3),sn=!!p&&p.sn>=(sp?.12:.2)&&up>4,co=!!p&&!sn&&p.co>=.3,mv=!sn&&(mo||!sp&&(up>14||(up>9&&hi-lo>8)));
   /* 鼾声中断：前后都在打鼾，中间 10 到 60 秒没有明显呼吸声，又突然响起来 */
   let pa=0;for(let i=0;i<E.length;i++){const t=z.t+i*.1;if(E[i]>z.fl+7){if(z.lb!=null&&t-z.lb>=10&&t-z.lb<=60&&z.t-z.ls<=60&&(sn||p?.ga>.2))pa++;z.lb=t}}if(sn)z.ls=z.t;z.t+=E.length*.1;return{sn,sp,co,mv,pa,hi,lo}},
 /* 由每分钟记录推算入睡、醒来、中途醒、安稳时间 */
- sum(m,t0){const n=m.length,mv=i=>m[i][2]+(m[i][5]?3:0)+(m[i][4]>=2?2:0);let on=-1;for(let i=0;i<n;i++){let q=0,c=0;for(let k=i;k<Math.min(n,i+15);k++){q+=mv(k);c++}if(c>=10&&q<=3&&mv(i)<=1){on=i;break}if(i+3<=n&&m[i][1]>=2&&m[i+1]?.[1]>=2&&m[i+2]?.[1]>=2){on=i;break}}
+ /* 旁边放着视频的分钟（说话声、音乐 2 格以上，前后各放宽 2 分钟）：声音不能说明醒着，只看碰没碰手机 */
+ sum(m,t0){const n=m.length,v0=m.map(x=>x[4]>=2),bg=v0.map((_,i)=>v0.slice(Math.max(0,i-2),i+3).some(Boolean)),mv=i=>(bg[i]?0:m[i][2])+(m[i][5]?3:0);let on=-1,vd=0;for(let i=0;i<n;i++){let q=bg[i]?9:0,c=0;for(let k=i;k<Math.min(n,i+15);k++){q+=mv(k);c++}if(c>=10&&q<=3&&mv(i)<=1){on=i;break}if(i+3<=n&&m[i][1]>=2&&m[i+1]?.[1]>=2&&m[i+2]?.[1]>=2){on=i;break}}
+  /* 视频放了整夜、又没打鼾：入睡点判断不了，按最后一次碰手机后 15 分钟估 */
+  if(on<0&&bg.filter(Boolean).length>n*.4){let t=0;for(let i=0;i<Math.min(n,120);i++)if(m[i][5]||mv(i)>=3)t=i;on=Math.min(n-1,t+15);vd=2}else if(on>0&&bg.slice(0,on).filter(Boolean).length>=5)vd=1;
   if(on<0)return{on:null,n};let wk=n;for(let i=n-1;i>on;i--){let q=0;for(let k=Math.max(on,i-9);k<=i;k++)q+=mv(k);if(q<=5&&mv(i)<=1){wk=i+1;break}}
   let aw=0,am=0,la=-9;for(let i=on+1;i<wk-1;i++)if(mv(i)>=3&&(mv(i+1)>=3||mv(i-1)>=3)){am++;if(i-la>5)aw++;la=i}
   let calm=0,run=0;for(let i=on;i<=wk;i++){if(i<wk&&mv(i)<=1)run++;else{if(run>=20)calm+=run;run=0}}
   let sn=0,co=0;for(let i=on;i<wk;i++){sn+=m[i][1];co+=m[i][3]}const sl=Math.max(1,wk-on-am),snM=Math.round(sn/6),r=sn/6/sl;
-  const sc=Math.round(Math.min(50,50*sl/420)+Math.max(0,25-5*aw)+25*(1-Math.min(1,r/.5)));return{on,wk,n,sl,aw,am,calm,snM,r,co,sc,tOn:t0+on*6e4,tWk:t0+wk*6e4}}};
+  const sc=Math.round(Math.min(50,50*sl/420)+Math.max(0,25-5*aw)+25*(1-Math.min(1,r/.5)));return{on,wk,n,vd,vm:bg.filter(Boolean).length,sl,aw,am,calm,snM,r,co,sc,tOn:t0+on*6e4,tWk:t0+wk*6e4}}};
 if(typeof module!=="undefined")module.exports=NightCalc;else{
 const ROOT=new URL(".",document.currentScript.src).href,KEY="en.nt";let R=null;
 const db=()=>new Promise((ok,no)=>{const q=indexedDB.open("sky-night",1);q.onupgradeneeded=()=>q.result.createObjectStore("n");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),tx=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction("n",m),r=f(t.objectStore("n"));t.oncomplete=()=>{ok(r?.result);d.close()};t.onerror=()=>no(t.error)})};
@@ -32,7 +35,7 @@ self.Night={on:!!(self.isSecureContext&&navigator.mediaDevices?.getUserMedia&&se
   if((await mot)==="granted"){let g=null;r.onmo=e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const v=[a.x,a.y,a.z];if(g){const d=Math.hypot(v[0]-g[0],v[1]-g[1],v[2]-g[2]);if(d>.6)r.mo++}g=g?g.map((q,i)=>q*.9+v[i]*.1):v};addEventListener("devicemotion",r.onmo)}
   const dn=mkDown(X.sampleRate);let buf=new Float32Array(160000),p=0;r.last=Date.now();
   const win=async x=>{const mo=r.mo>2;r.mo=0;let e=0;for(let i=0;i<x.length;i+=7)e=Math.max(e,Math.abs(x[i]));const keep=x.slice(),quiet=r.pk!=null&&e<r.pk*1.6&&!r.sn;if(r.pk==null||e<r.pk)r.pk=e;else r.pk+=(e-r.pk)*.02;if(r.busy>3)return;r.busy++;const d=await call(x,quiet);r.busy--;if(d.err||R!==r)return;const a=NightCalc.step(r.z,d.E,d.p,mo);r.sn=a.sn;r.dbg={...a,p:d.p,ms:d.ms,up:a.hi-r.z.fl};const c=r.cur;c[0]+=a.hi;c[6]++;c[1]+=a.sn;c[2]+=a.mv;c[3]+=a.co;c[4]+=a.sp;r.pa+=a.pa;
-   const k=a.sn&&d.p.sn>=.4?"鼾声":a.co&&d.p.co>.5?"咳嗽":a.sp&&d.p.sp>.6?"说话":"";if(k){const C=r.cl.filter(q=>q.k===k),now=Date.now(),near=C.find(q=>now-q.t<6e5),lim=k==="鼾声"?6:2,sc=k==="鼾声"?a.hi+(a.pa?20:0):a.hi;const low=C.length>=lim?C.reduce((a,b)=>a.s<b.s?a:b):null,rep=near||low;if(!rep||sc>rep.s){if(rep)r.cl.splice(r.cl.indexOf(rep),1);r.cl.push({k,t:now,s:sc,a:pcm(keep),pa:a.pa})}}
+   const k=a.sn&&d.p.sn>=.4?"鼾声":a.co&&d.p.co>.5?"咳嗽":a.sp&&d.p.sp>.6&&r.m.slice(-10).every(x=>!x[4])?"说话":"";if(k){const C=r.cl.filter(q=>q.k===k),now=Date.now(),near=C.find(q=>now-q.t<6e5),lim=k==="鼾声"?6:2,sc=k==="鼾声"?a.hi+(a.pa?20:0):a.hi;const low=C.length>=lim?C.reduce((a,b)=>a.s<b.s?a:b):null,rep=near||low;if(!rep||sc>rep.s){if(rep)r.cl.splice(r.cl.indexOf(rep),1);r.cl.push({k,t:now,s:sc,a:pcm(keep),pa:a.pa})}}
    if(c[6]>=6){r.m.push([Math.round(c[0]/6),c[1],c[2],c[3],c[4],c[5]]);r.cur=[0,0,0,0,0,0,0];try{localStorage.setItem(KEY,JSON.stringify({t0:r.t0,m:r.m,pa:r.pa,gap:r.gap}))}catch(e){}if(r.m.length%30===0)tx("readwrite",s=>s.put({cl:r.cl},"tmp")).catch(()=>{});tick?.(r)}};
   const src=X.createMediaStreamSource(st),N=X.createScriptProcessor(4096,1,1);r.N=N;r.src=src;N.onaudioprocess=e=>{const c=dn(e.inputBuffer.getChannelData(0));r.last=Date.now();let i=0;while(i<c.length){const k=Math.min(c.length-i,160000-p);buf.set(c.subarray(i,i+k),p);p+=k;i+=k;if(p===160000){const x=buf;buf=new Float32Array(160000);p=0;win(x)}}};src.connect(N);N.connect(X.destination);
   /* 来电、闹钟可能打断麦克风：发现断了就补空白分钟并重连 */
