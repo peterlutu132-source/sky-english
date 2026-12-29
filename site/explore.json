@@ -21,7 +21,8 @@
     ]
    ],
    "who": "Bernt Børnich",
-   "role": "1X 创始人兼 CEO"
+   "role": "1X 创始人兼 CEO",
+   "on": "2026-12-29"
   },
   {
    "id": "musk-payload",
@@ -39,7 +40,8 @@
     ]
    ],
    "who": "Elon Musk",
-   "role": "SpaceX 创始人兼 CEO"
+   "role": "SpaceX 创始人兼 CEO",
+   "on": "2026-12-29"
   },
   {
    "id": "quantum-battery",
@@ -55,7 +57,8 @@
      "Around Prague：转载研究者文章",
      "https://aroundprague.cz/en/news/science/this-battery-charges-faster-as-it-gets-bigger-now-its-makers-can-draw-power-out"
     ]
-   ]
+   ],
+   "on": "2026-12-29"
   },
   {
    "id": "openai-bsd",
@@ -75,7 +78,8 @@
      "AI Daily Digest",
      "https://github.com/diclogic/ai-daily-digest/issues/257"
     ]
-   ]
+   ],
+   "on": "2026-12-29"
   },
   {
    "id": "chollet-rnn",
@@ -97,7 +101,8 @@
     ]
    ],
    "who": "François Chollet",
-   "role": "AI 研究者，Keras 作者"
+   "role": "AI 研究者，Keras 作者",
+   "on": "2026-12-26"
   },
   {
    "id": "karpathy-x",
@@ -115,7 +120,8 @@
    ],
    "who": "Andrej Karpathy",
    "role": "AI 研究者，现在 Anthropic",
-   "field": "AI"
+   "field": "AI",
+   "on": "2026-12-26"
   },
   {
    "id": "neuralink-pivotal",
@@ -135,7 +141,8 @@
      "Basenor",
      "https://www.basenor.com/blogs/news/neuralink-implants-first-patient-in-link-pivotal-als-trial"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "p-last30",
@@ -151,7 +158,8 @@
      "GitHub",
      "https://github.com/mvanhorn/last30days-skill"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "p-hook",
@@ -167,7 +175,8 @@
      "Agent Skills 目录",
      "https://agent-skills.md/skills/new"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "dwarkesh-robots",
@@ -189,7 +198,8 @@
     ]
    ],
    "who": "Dwarkesh Patel",
-   "role": "科技播客主持人"
+   "role": "科技播客主持人",
+   "on": "2026-12-28"
   },
   {
    "id": "figure-loop",
@@ -215,7 +225,8 @@
     ]
    ],
    "who": "Brett Adcock",
-   "role": "Figure CEO"
+   "role": "Figure CEO",
+   "on": "2026-12-27"
   },
   {
    "id": "starship-catch",
@@ -235,7 +246,8 @@
      "CNBC",
      "https://cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "musk-100tb",
@@ -257,7 +269,8 @@
     ]
    ],
    "who": "Elon Musk",
-   "role": "SpaceX 创始人"
+   "role": "SpaceX 创始人",
+   "on": "2026-12-26"
   },
   {
    "id": "p-ytresearch",
@@ -277,7 +290,8 @@
      "SkillsLLM 扫描页",
      "https://skillsllm.com/skill/youtube-research-skills"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "musk-blindsight",
@@ -295,7 +309,8 @@
     ]
    ],
    "who": "Elon Musk",
-   "role": "Neuralink 创始人"
+   "role": "Neuralink 创始人",
+   "on": "2026-12-26"
   },
   {
    "id": "humanoid-2026",
@@ -311,7 +326,8 @@
      "Humanoids Daily",
      "https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "topol-statin",
@@ -337,7 +353,8 @@
     ]
    ],
    "who": "Eric Topol",
-   "role": "心脏科医生，斯克里普斯研究所"
+   "role": "心脏科医生，斯克里普斯研究所",
+   "on": "2026-12-29"
   },
   {
    "id": "naval-commons",
@@ -359,7 +376,8 @@
     ]
    ],
    "who": "Naval Ravikant",
-   "role": "AngelList 联合创始人，投资人"
+   "role": "AngelList 联合创始人，投资人",
+   "on": "2026-12-27"
   },
   {
    "id": "ast-jv",
@@ -383,7 +401,8 @@
      "Tesla North：软银",
      "https://teslanorth.com/2026/12/24/starlink-next-gen-mobile-softbank-japan"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "p-anarlog",
@@ -403,7 +422,8 @@
      "评测",
      "https://www.museaicodes.com/guides/trending-github-repos-december-2026"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "anthropic-block",
@@ -419,7 +439,8 @@
      "https://officechai.com/ai/nous-researchs-teknium-tells-andrej-karpathy-that-working-at-anthropic-is-beyond-hypocritical-to-what-he-stood-for-in-the-past"
     ]
    ],
-   "field": "AI"
+   "field": "AI",
+   "on": "2026-12-26"
   },
   {
    "id": "agent-arena",
@@ -435,7 +456,8 @@
      "https://arxiv.org/abs/2612.27331"
     ]
    ],
-   "field": "AI"
+   "field": "AI",
+   "on": "2026-12-26"
   },
   {
    "id": "amodei-good",
@@ -453,7 +475,8 @@
     ]
    ],
    "who": "Dario Amodei",
-   "role": "Anthropic CEO"
+   "role": "Anthropic CEO",
+   "on": "2026-12-28"
   },
   {
    "id": "gf-compress",
@@ -475,7 +498,8 @@
     ]
    ],
    "who": "Megan Wilson",
-   "role": "General Fusion 高管"
+   "role": "General Fusion 高管",
+   "on": "2026-12-28"
   },
   {
    "id": "glemway",
@@ -495,7 +519,8 @@
      "每日临床新闻（医生整理）",
      "https://ebrahimbarkoudahmdmph.substack.com/p/daily-clinical-news-december-24-2026"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "science-math",
@@ -511,7 +536,8 @@
      "https://www.science.org/content/article/breakthrough-2026"
     ]
    ],
-   "field": "科学"
+   "field": "科学",
+   "on": "2026-12-26"
   },
   {
    "id": "nuclear-clock",
@@ -527,7 +553,8 @@
      "https://global.chinadaily.com.cn/a/202612/18/WS6b24a383e4b03ebf851a3183.html"
     ]
    ],
-   "field": "科学"
+   "field": "科学",
+   "on": "2026-12-26"
   },
   {
    "id": "topol-vaccine",
@@ -546,7 +573,8 @@
    ],
    "who": "Eric Topol",
    "role": "心脏病学家，Scripps 研究所",
-   "deep": "vaccine"
+   "deep": "vaccine",
+   "on": "2026-12-26"
   },
   {
    "id": "p-popost",
@@ -562,7 +590,8 @@
      "GitHub",
      "https://github.com/PopostAI/popost"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "radiant-critical",
@@ -583,7 +612,8 @@
      "https://neutronbytes.com/2026/12/19/radiant-achieves-first-criticality-at-inls-dome/"
     ]
    ],
-   "deep": "power"
+   "deep": "power",
+   "on": "2026-12-28"
   },
   {
    "id": "a16z-2027",
@@ -599,7 +629,8 @@
      "https://finance.biggo.com/news/26919a7d-cc89-4293-90b8-391a2b06b770"
     ]
    ],
-   "field": "AI"
+   "field": "AI",
+   "on": "2026-12-26"
   },
   {
    "id": "sjogren-first",
@@ -615,7 +646,8 @@
      "AJMC",
      "https://ajmc.com/view/5-fda-firsts-to-round-out-2026"
     ]
-   ]
+   ],
+   "on": "2026-12-28"
   },
   {
    "id": "topol-galleri",
@@ -637,7 +669,8 @@
     ]
    ],
    "who": "Eric Topol",
-   "role": "心脏病学家，Scripps 研究所"
+   "role": "心脏病学家，Scripps 研究所",
+   "on": "2026-12-27"
   },
   {
    "id": "musk-china-solar",
@@ -660,7 +693,8 @@
    ],
    "who": "Elon Musk",
    "role": "特斯拉 CEO",
-   "deep": "power"
+   "deep": "power",
+   "on": "2026-12-26"
   },
   {
    "id": "peltan-joule",
@@ -678,7 +712,8 @@
     ]
    ],
    "who": "Jesse Peltan",
-   "role": "能源创业者"
+   "role": "能源创业者",
+   "on": "2026-12-26"
   },
   {
    "id": "hh70-record",
@@ -698,7 +733,8 @@
      "Interesting Engineering",
      "https://interestingengineering.com/energy/china-fusion-reactor-sets-world-record"
     ]
-   ]
+   ],
+   "on": "2026-12-29"
   },
   {
    "id": "openai-astra",
@@ -718,7 +754,8 @@
      "CNBC",
      "https://www.cnbc.com/video/2026/12/24/the-pre-market-rundown-december-24-2026.html"
     ]
-   ]
+   ],
+   "on": "2026-12-26"
   },
   {
    "id": "feifei-atlas",
@@ -740,7 +777,8 @@
     ]
    ],
    "who": "李飞飞",
-   "role": "World Labs 创始人，AMD 首席科学家"
+   "role": "World Labs 创始人，AMD 首席科学家",
+   "on": "2026-12-26"
   },
   {
    "id": "geothermal-cape",
@@ -757,7 +795,8 @@
      "https://fortune.com/2026/12/05/viability-next-gen-geothermal-unclear-tipping-point-2027/"
     ]
    ],
-   "deep": "power"
+   "deep": "power",
+   "on": "2026-12-27"
   },
   {
    "id": "peltan-texas",
@@ -776,7 +815,8 @@
    ],
    "who": "Jesse Peltan",
    "role": "能源创业者",
-   "deep": "power"
+   "deep": "power",
+   "on": "2026-12-26"
   },
   {
    "id": "p-agnes",
@@ -792,7 +832,8 @@
      "GitHub",
      "https://github.com/lcy362/agnes-video-generator"
     ]
-   ]
+   ],
+   "on": "2026-12-28"
   },
   {
    "id": "fan-groot",
@@ -814,7 +855,8 @@
     ]
    ],
    "who": "Jim Fan",
-   "role": "英伟达机器人研究负责人"
+   "role": "英伟达机器人研究负责人",
+   "on": "2026-12-26"
   },
   {
    "id": "p-wjs-video",
@@ -830,7 +872,8 @@
      "GitHub",
      "https://github.com/jianshuo/claude-skills"
     ]
-   ]
+   ],
+   "on": "2026-12-27"
   },
   {
    "id": "musk-d2c",
@@ -852,7 +895,8 @@
     ]
    ],
    "who": "Elon Musk",
-   "role": "SpaceX CEO"
+   "role": "SpaceX CEO",
+   "on": "2026-12-26"
   },
   {
    "id": "adcock-homes",
@@ -874,7 +918,8 @@
     ]
    ],
    "who": "Brett Adcock",
-   "role": "Figure CEO"
+   "role": "Figure CEO",
+   "on": "2026-12-26"
   }
  ]
 }
