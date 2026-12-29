@@ -141,7 +141,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 .flash{text-align:center;align-items:center;min-height:360px;justify-content:center}.flash .big{font-size:clamp(32px,5vw,48px)}#wLeft{font-size:14px;font-weight:600;color:var(--sub)}.ipa{font-size:19px;color:var(--sub)}
 .flash .row{justify-content:center}.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}.rate button{min-height:52px}#wYes{background:var(--ok);color:#fff}
 .vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 28px;padding:6px 20px}
-.vl>div{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.vl>div:last-child{border:0}.vl b{font-size:17px}.vl p{font-size:14px}
+.vl>div{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.vl>div:last-child{border:0}.vl b{font-size:17px}.vb{display:grid;gap:6px}.vb .hbt{min-height:40px;font-size:14px;color:var(--sub)}#langNav .seg button{padding-inline:4px}#lHard[aria-pressed=true]{background:var(--sun);color:var(--ink)}#toHard{margin-bottom:14px}.vl p{font-size:14px}
 .two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}.two>*{margin:0!important}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}.two .card>*+*{margin-top:12px}
 .chat{background:var(--fill);border-radius:14px;padding:14px;min-height:260px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 .chat>div{max-width:88%;padding:10px 14px;border-radius:14px;background:#fff;align-self:start}.chat>.u{align-self:end;background:var(--sun)}.chat .fix{font-size:14px;color:var(--red);margin-top:6px}.chat button{font-size:14px;margin-top:8px;padding:4px 14px}
@@ -176,7 +176,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 .fx{background:#fff;border-radius:var(--r);padding:18px 20px 8px}.fx .mt{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}.fx .mt b{color:var(--ink)}
 .fx .wh{margin-top:10px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.fx .wh span{font-size:14px;color:var(--sub)}.fx h3{font-size:21px;line-height:1.42;margin:8px 0}.fx .wh+h3{border-left:3px solid var(--sun);padding-left:12px}.fx p{line-height:1.85}
 .fx>div:not(.mt) h3{font-family:inherit;font-size:15px;margin:22px 0 6px}.fx>div button{margin:4px 0 6px}.fxm{width:100%;background:none;border-top:1px solid var(--line);border-radius:0;margin-top:12px;font-size:15px}
-#toExp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:start;background:rgba(255,255,255,.55);border-radius:var(--r);padding:16px 18px}#toExp small{display:block;font-weight:400;font-size:14px;color:var(--onsun)}#toExp b{font-size:17px}
+:is(#toExp,#toHard){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:start;background:rgba(255,255,255,.55);border-radius:var(--r);padding:16px 18px}:is(#toExp,#toHard) small{display:block;font-weight:400;font-size:14px;color:var(--onsun)}:is(#toExp,#toHard) b{font-size:17px}
 .sgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .sx{display:block;width:100%;padding:0;background:#fff;border-radius:var(--r);overflow:hidden;text-align:start;font-weight:400}.sx .cv{display:block;background:var(--paper);border-bottom:1px solid var(--hair)}.sx .cv svg{display:block;width:100%;height:auto}
 .sx .tx{display:block;padding:16px 20px 20px}.sx h3{font-size:25px;line-height:1.3;margin:2px 0 6px}.sx .tx>span{display:block;font-size:14px;color:var(--sub)}.sx p{font-size:16px;line-height:1.55}
@@ -247,13 +247,14 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 <div class="stat"><span>今天 <b id="sToday">0</b>/4</span><span>连续 <b id="sStreak">0</b> 天</span></div>
 </div></header>
 <div class="w pbw"><button id="pBar" aria-expanded="false" aria-controls="pPan"><span class="pt"><b id="pNow">0</b><span id="pGoal"></span></span><span id="pTip"></span><span class="tr" id="pSeg"></span></button><div id="pPan" hidden></div></div>
-<nav class="w subnav" id="langNav" aria-label="语言学习" hidden><div class="seg"><button id="t-hw">高频词汇</button><button id="t-hs">高频句子</button><button id="t-free">自由对练</button></div><select id="lang" aria-label="学习语言"><option value="en">英语</option><option value="es">西班牙语</option></select></nav>
+<nav class="w subnav" id="langNav" aria-label="语言学习" hidden><div class="seg"><button id="t-hw">高频词汇</button><button id="t-hs">高频句子</button><button id="t-hard">不熟</button><button id="t-free">对练</button></div><select id="lang" aria-label="学习语言"><option value="en">英语</option><option value="es">西班牙语</option></select></nav>
 <nav class="w subnav" id="mindNav" aria-label="认知提升" hidden><div class="seg"><button id="k-book">书籍</button><button id="k-case">案例</button><button id="k-war">战例</button><button id="k-master">大牛</button><button id="k-tool">工具</button></div></nav>
 
 <main>
 <section class="w" id="p-home">
 <figure class="motto"><blockquote>实践是检验真理的唯一标准</blockquote><figcaption>思想源自教员《实践论》（1937）<br>原句为《光明日报》1978 年文章标题</figcaption></figure>
 <div class="hero"><svg id="arc" viewBox="0 0 360 132" aria-hidden="true"></svg><div class="hm"><h2 id="hTitle"></h2><p id="hMsg"></p></div><div class="week" id="week"></div><button id="mini" aria-pressed="false">今天很忙，用 5 分钟版</button></div>
+<button class="bonus" id="toHard" hidden><svg class="i"><use href="#i-lang"/></svg><span><b id="hdT"></b><small id="hdS"></small></span><svg class="i"><use href="#i-next"/></svg></button>
 <div id="tasks"></div>
 <button class="bonus" id="toExp"><svg class="i"><use href="#i-exp"/></svg><span><b>探索：前沿、深度、历史、人物</b><small id="expMini"></small></span><svg class="i"><use href="#i-next"/></svg></button>
 <p class="rule"><b>习惯规则</b>积分分九级：基础 30、进阶 60、高阶 100、强者 150、卓越 200、牛逼 250、屌爆 300、无敌 350、神来 400。达到当天的目标，或完成任意 2 项，都算连续打卡。点最上面的积分条，看各项分值、调每天的目标等级。偶尔断一天不清零，连断两天才重新计。把每项绑在一个已有的习惯后面，忙的时候做 5 分钟版，保住节奏最重要。</p>
@@ -279,7 +280,7 @@ main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier
 <p class="zh" id="zh"></p>
 <p class="msg" id="msg" aria-live="polite"></p>
 <div class="ctl"><button id="slow"><svg class="i"><use href="#i-slow"/></svg>慢速</button><button id="prev"><svg class="i"><use href="#i-prev"/></svg>上一句</button><button class="main" id="play" aria-label="听原音"><svg class="i"><use href="#i-play"/></svg></button><button id="next"><svg class="i"><use href="#i-next"/></svg>下一句</button><button id="good"><svg class="i"><use href="#i-ok"/></svg>读顺了</button></div>
-<div class="voice"><button id="mic" hidden>跟读打分</button><button id="rec" hidden>录音对比</button></div>
+<div class="voice"><button id="mic" hidden>跟读打分</button><button id="rec" hidden>录音对比</button><button id="lHard" aria-pressed="false">标为不熟</button></div>
 <div class="row modes"><button id="auto" aria-pressed="false">连续跟读</button><button id="role" aria-pressed="false">角色扮演</button><button id="hideZh" aria-pressed="false">隐藏中文</button><select id="rate" aria-label="语速"><option value="0.75">语速 慢</option><option value="0.9">语速 稍慢</option><option value="1">语速 正常</option><option value="1.2">语速 快</option></select></div>
 </div>
 <p class="tip2" id="modeTip"></p>
@@ -371,7 +372,7 @@ const dic=SR&&!wx&&!pwa?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="fc860c445c";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="ee011407e3";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -925,7 +926,7 @@ $("dNext").onclick=()=>pick(nextSc());
 function pick(id){if(listening)stopListen();stopMode();S.scene=id;stopMode();S.i=0;chat=[];rail();drawAll();local()}
 function words(el,text,bad){el.replaceChildren();text.split(/\s+/).forEach((w,k)=>{const s=mk("span",bad?(bad.has(k)?"miss":"hit"):"",w);s.title="点击听这个词";s.onclick=()=>speak(w.replace(/[.,?!¿¡]/g,""),true,.85);el.append(s," ")})}
 function stage(res){const s=scene(),[me,en,zh]=line();$("who").textContent=me?"你说":s.other+"说";$("pos").textContent=S.i+1+" / "+s.lines.length;
-  shown=!(mode==="role"&&me)||!!res;
+  shown=!(mode==="role"&&me)||!!res;hardUI();
   if(shown)words($("en"),en,res?.bad);else{const b=mk("button","","想不起来？点这里看原文");b.onclick=()=>{shown=true;words($("en"),en)};$("en").replaceChildren(b)}
   $("zh").textContent=zh;$("zh").hidden=S.hideZh&&!(mode==="role"&&me);$("prev").disabled=S.i===0;$("next").disabled=S.i===s.lines.length-1&&mode!=="role";
   [...$("lines").children].forEach((l,k)=>l.firstChild.setAttribute("aria-current",k===S.i))}
@@ -955,24 +956,30 @@ $("delScene").onclick=async()=>{const s=scene(),b=$("delScene");if(b.dataset.s!=
 const slug=t=>t.replace(/[^a-z0-9]/gi,"_"),GAP=[0,1,3,7,15,30],wd=()=>mine().flatMap(s=>s.words.map((w,k)=>({id:s.id+"-"+k,w}))),
 hw=()=>{const L=lOf(scene()),H=HF[L],W=wd();return[...(H.top||[]).map(w=>({id:"X"+slug(w[0]),w})),...H.words.map(n=>W.find(x=>x.w[0]===n)).filter(Boolean),...H.extra.map(w=>({id:"X"+slug(w[0]),w}))]},
 hs=()=>HF[lOf(scene())].lines.map(l=>({id:"S"+slug(l[0]),w:[l[0],"",l[1],""]})),
-pool=()=>S.scope==="one"?scene().words.map((w,k)=>({id:scene().id+"-"+k,w})):S.scope==="hs"?hs():hw();
+pool=()=>S.scope==="hard"?HU():S.scope==="one"?scene().words.map((w,k)=>({id:scene().id+"-"+k,w})):S.scope==="hs"?hs():hw();
 const due=x=>{const r=P.words[x.id];return!r||r.d<=day()};
+/* 不熟：标记当天算第 0 天，第 1 天复习，之后隔 3 天、7 天巩固；三次都记住才摘掉标记，中间再标不熟就重来 */
+const isH=id=>!!P.words[id]?.h,setH=id=>{P.words[id]={b:1,d:day(1),t:Date.now(),h:1,m:day()}},offH=id=>{const r=P.words[id];P.words[id]={b:Math.max(1,r?.b||1),d:r?.d>day()?r.d:day(1),t:Date.now()}},sen=x=>!!x&&/^[SL]/.test(x.id);
+const HU=()=>{const m=new Map,put=(id,w)=>{if(isH(id)&&!m.has(id))m.set(id,{id,w})};for(const s of all()){s.words.forEach((w,k)=>put(s.id+"-"+k,w));s.lines.forEach((l,k)=>put("L"+s.id+"-"+k,[l[1],"",l[2],""]))}for(const L in HF){for(const w of[...(HF[L].top||[]),...HF[L].extra])put("X"+slug(w[0]),w);for(const l of HF[L].lines)put("S"+slug(l[0]),[l[0],"",l[1],""])}return[...m.values()].sort((a,b)=>P.words[a.id].d<P.words[b.id].d?-1:1)};
+const hSay=id=>{const r=P.words[id],n=Math.round((new Date(r.d+"T12:00")-new Date(day()+"T12:00"))/864e5),w=r.b<=1?"复习":"第 "+(r.b-1)+" 次巩固";return n<=0?"今天"+w:n===1?"明天"+w:n+" 天后"+w};
+function hardUI(){const L=HU(),n=L.filter(due).length;$("t-hard").textContent=n?"不熟 "+n:"不熟";$("toHard").hidden=!n;$("hdT").textContent="今天要复习 "+n+" 个不熟的";$("hdS").textContent=L.filter(due).slice(0,3).map(x=>x.w[0]).join("、");const id="L"+scene().id+"-"+S.i,b=$("lHard");b.setAttribute("aria-pressed",isH(id));b.textContent=isH(id)?"不熟，"+hSay(id):"标为不熟"}
+$("lHard").onclick=()=>{const id="L"+scene().id+"-"+S.i;isH(id)?offH(id):setH(id);did();hardUI();requeue();vocab()};$("toHard").onclick=()=>{S.scope="hard";tab("words");scope("hard");requeue();vocab();scrollTo({top:0})};
 /* 每天最多 12 个：先复习到期的（学过的场景词句也会回来），再加新的 */
-function requeue(){const B=pool();if(S.scope==="one"){queue=B.filter(due);card();return}
-  const ids=new Set(B.map(x=>x.id)),old=S.scope==="hs"?mine().flatMap(s=>s.lines.map((l,k)=>({id:"L"+s.id+"-"+k,w:[l[1],"",l[2],""]}))):wd(),re=[...B,...old.filter(x=>!ids.has(x.id))].filter(x=>P.words[x.id]&&due(x));
+function requeue(){const B=pool();if(S.scope==="one"||S.scope==="hard"){queue=B.filter(due);card();return}
+  const ids=new Set(B.map(x=>x.id)),old=S.scope==="hs"?mine().flatMap(s=>s.lines.map((l,k)=>({id:"L"+s.id+"-"+k,w:[l[1],"",l[2],""]}))):wd(),re=[...B,...old.filter(x=>!ids.has(x.id))].filter(x=>P.words[x.id]&&due(x)).sort((a,b)=>isH(b.id)-isH(a.id)),nh=re.filter(x=>isH(x.id)).length;
   const done=Object.entries(P.words).filter(([k,v])=>new Date(v.t).toDateString()===new Date().toDateString()&&v.b&&(ids.has(k))).length;
-  queue=[...re,...B.filter(x=>!P.words[x.id]).slice(0,Math.max(0,8-done))].slice(0,12);card()}
+  queue=[...re,...B.filter(x=>!P.words[x.id]).slice(0,Math.max(0,8-done))].slice(0,Math.max(12,nh));card()}
 function card(open){if(self.Voice?.busy())Voice.cancel();const x=queue[0];$("wMsg").textContent="";for(const i of["wPlay","wNo","wYes","wShow"])$(i).disabled=!x;$("wMic").disabled=!x;mics();
-  const mix=S.scope==="hs";$("wLeft").textContent=x?(mix?"看中文，先自己说出来。还剩 ":S.scope==="one"?"今天场景的词，还剩 ":"今天的高频词，还剩 ")+queue.length+" 个":"";$("wEn").textContent=x?(mix&&!open?x.w[2]:x.w[0]):"今天的过完了";$("wIpa").textContent=x&&x.w[1]&&!(mix&&!open)?"/"+x.w[1]+"/":"";$("wZh").textContent=x?(open?x.w[2]+"　"+x.w[3]:mix?"说完再点“看答案”":"先想想意思"):S.scope==="one"?"点上面的“高频词汇”继续":"往下做“今天的学习”";$("wShow").textContent=mix?"看答案":"看释义";$("wPlay").disabled=!x||mix&&!open}
+  const mix=x?sen(x):S.scope==="hs";$("wLeft").textContent=x?(S.scope==="hard"?"不熟的，"+hSay(x.id)+(mix?"。看中文先说出来":"")+"。还剩 ":mix?"看中文，先自己说出来。还剩 ":S.scope==="one"?"今天场景的词，还剩 ":"今天的高频词，还剩 ")+queue.length+" 个":"";$("wEn").textContent=x?(mix&&!open?x.w[2]:x.w[0]):S.scope==="hard"?"今天没有要复习的":"今天的过完了";$("wIpa").textContent=x&&x.w[1]&&!(mix&&!open)?"/"+x.w[1]+"/":"";$("wZh").textContent=x?(open?x.w[2]+"　"+x.w[3]:mix?"说完再点“看答案”":"先想想意思"):S.scope==="hard"?(HU().length?"下一次："+hSay(HU()[0].id):"学的时候点“不熟”，就会自动排进来"):S.scope==="one"?"点上面的“高频词汇”继续":"往下做“今天的学习”";$("wShow").textContent=mix?"看答案":"看释义";$("wPlay").disabled=!x||mix&&!open}
 let open6=false;$("more").onclick=()=>{open6=!open6;vocab()};
-function vocab(){const q=$("q").value.trim().toLowerCase();const seen=new Set,full=(q?[...hw(),...hs(),...wd()].filter(x=>!seen.has(x.w[0])&&seen.add(x.w[0])):pool()).filter(x=>!q||(x.w[0]+x.w[2]).toLowerCase().includes(q)),xs=q||open6?full:full.slice(0,6);$("vTitle").textContent=q?"搜索结果":(S.scope==="hs"?"高频句子":S.scope==="one"?"今天场景的词":"高频词汇")+"（"+full.length+"）";$("more").hidden=!!q||full.length<=6;$("more").textContent=open6?"收起":"全部展开";
-  $("vl").replaceChildren(...xs.map(({id,w})=>{const d=mk("div"),l=mk("div"),b=mk("button","","听"),r=P.words[id],e=mk("p","",w[3]);l.append(mk("b","",w[0]),mk("span","sub",w[1]?"  /"+w[1]+"/":""),mk("p","",w[2]+(r?.b?"　"+(r.d<=day()?"待复习":r.d.slice(5)+" 复习"):"")),e);b.setAttribute("aria-label","听 "+w[0]);e.lang="en";b.onclick=async()=>{if(await speak(w[0],true,.9)&&w[3])speak(w[3],true)};d.append(l,b);return d}));if(!xs.length)$("vl").append(mk("p","sub","没找到这个词"))}
-function rateW(ok){const x=queue.shift();if(!x)return;const b=ok?Math.min((P.words[x.id]?.b||0)+1,5):0;P.words[x.id]={b,d:day(GAP[b]),t:Date.now()};if(!ok)queue.push(x);if(ok)add("lang",1,"w-"+x.id);if(ok&&!queue.length){if(S.scope==="one")stepDone(3);else habit("lang")}did();card();vocab()}
+function vocab(){const q=$("q").value.trim().toLowerCase();const seen=new Set,full=(q?[...hw(),...hs(),...wd()].filter(x=>!seen.has(x.w[0])&&seen.add(x.w[0])):pool()).filter(x=>!q||(x.w[0]+x.w[2]).toLowerCase().includes(q)),xs=q||open6?full:full.slice(0,6);$("vTitle").textContent=q?"搜索结果":(S.scope==="hard"?"不熟的词句":S.scope==="hs"?"高频句子":S.scope==="one"?"今天场景的词":"高频词汇")+"（"+full.length+"）";$("more").hidden=!!q||full.length<=6;$("more").textContent=open6?"收起":"全部展开";
+  $("vl").replaceChildren(...xs.map(({id,w})=>{const d=mk("div"),l=mk("div"),b=mk("button","","听"),r=P.words[id],e=mk("p","",w[3]);l.append(mk("b","",w[0]),mk("span","sub",w[1]?"  /"+w[1]+"/":""),mk("p","",w[2]+(r?.h?"　"+hSay(id):r?.b?"　"+(r.d<=day()?"待复习":r.d.slice(5)+" 复习"):"")),e);b.setAttribute("aria-label","听 "+w[0]);e.lang="en";b.onclick=async()=>{if(await speak(w[0],true,.9)&&w[3])speak(w[3],true)};const h=mk("button","hbt",r?.h?"已熟":"不熟"),g=mk("div","vb");h.setAttribute("aria-label",(r?.h?"取消不熟 ":"标为不熟 ")+w[0]);h.onclick=()=>{isH(id)?offH(id):setH(id);did();requeue();vocab()};g.append(b,h);d.append(l,g);return d}));if(!xs.length)$("vl").append(mk("p","sub",q||S.scope!=="hard"?"没找到这个词":"还没有标过不熟的词句"));hardUI()}
+function rateW(ok){const x=queue.shift();if(!x)return;const o=P.words[x.id];if(!ok){setH(x.id);queue.push(x)}else if(o?.h&&o.m===day())o.t=Date.now();else{const b=Math.min((o?.b||0)+1,5);P.words[x.id]={b,d:day(GAP[b]),t:Date.now(),...(o?.h&&b<4?{h:1}:{})}}if(ok)add("lang",sen(x)&&S.scope==="hard"?2:1,"w-"+x.id);if(ok&&!queue.length){if(S.scope==="one")stepDone(3);else habit("lang")}did();card();vocab()}
 $("wPlay").onclick=()=>speak(queue[0].w[0],true,.85);$("wShow").onclick=()=>{card(true);speak(queue[0].w[3]||queue[0].w[0],true)};$("wNo").onclick=()=>rateW(false);$("wYes").onclick=()=>rateW(true);
 $("wMic").onclick=()=>{const x=queue[0];if(VO()&&!isEs(x.w[0])){hush();const u=vui("wMsg","wCard"),say=u.say;u.say=t=>{if(x===queue[0])say(t)};Voice.run($("wMic"),x.w[0],u).then(r=>{if(r&&x===queue[0]){Voice.show($("wMsg"),r,vplay);vPts(x.w[0],r.score)}});return}listen($("wMic"),x.w[0],h=>{if(x!==queue[0])return;$("wMsg").textContent=grade(x.w[0],h).score===100?"听清了，读对了":"听成了 “"+h+"”，听一遍再试"})};
 $("q").oninput=vocab;function scope(v){if(v!==S.scope)open6=false;S.scope=v;segs();requeue();vocab();local()}
-function segs(){for(const x of["hw","hs"])$("t-"+x).setAttribute("aria-selected",S.tab!=="free"&&S.scope===x);$("t-free").setAttribute("aria-selected",S.tab==="free")}
-for(const x of["hw","hs"])$("t-"+x).onclick=()=>{if(S.tab==="free")tab("words");scope(x)};
+function segs(){for(const x of["hw","hs","hard"])$("t-"+x).setAttribute("aria-selected",S.tab!=="free"&&S.scope===x);$("t-free").setAttribute("aria-selected",S.tab==="free")}
+for(const x of["hw","hs","hard"])$("t-"+x).onclick=()=>{if(S.tab==="free")tab("words");scope(x)};
 
 /* 自由对练与自定义场景 */
 const opener=()=>{const s=scene(),k=s.lines.findIndex(l=>!l[0]);return s.lines[k]?.[1]||"Hi, how can I help?"};
@@ -1396,7 +1403,7 @@ for(const x of["home","body","exp"])$("m-"+x).onclick=()=>tab(x);for(const x of[
 $("m-lang").onclick=()=>tab(S.lang||"talk");$("m-mind").onclick=()=>tab("mind");$("m-news").onclick=()=>tab("news");
 $("lang").onchange=e=>{if(S.scope==="one")S.scope="hw";pick(all().find(s=>lOf(s)===e.target.value).id);segs()};$("region").onchange=e=>pick(e.target.value);
 $("t-free").onclick=()=>tab("free");
-function drawAll(){plan();S.i=Math.min(S.i,scene().lines.length-1);list();stage();requeue();vocab();drawChat();stats()}
+function drawAll(){for(const k in P.words){const w=P.words[k];if(w.b===0&&!w.h){w.b=1;w.h=1}}plan();S.i=Math.min(S.i,scene().lines.length-1);list();stage();requeue();vocab();drawChat();stats()}
 addEventListener("keydown",e=>{if(!["talk","words"].includes(S.tab)||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const f={" ":"play",ArrowRight:"next",ArrowLeft:"prev",r:"mic"}[e.key];if(f&&!$(f).hidden){e.preventDefault();$(f).click()}});
 
 function start(d){if(d?.S){Object.assign(S,d.S);chat=d.chat||[]}$("rate").value=S.rate;$("hideZh").setAttribute("aria-pressed",S.hideZh);if(d?.say)$("say").value=d.say;if(d?.idea)$("idea").value=d.idea;if(!["hw","hs","one"].includes(S.scope))S.scope="hw";daily();rail();drawAll();tab(S.tab==="me"?"home":S.tab)}
