@@ -21,7 +21,7 @@ r('</title>','''</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">''')
 r('<!--rec-->','<button id="rec" hidden>录音对比</button>')
 r('<script>\n/* 场景数据',open('shim.html').read().replace('__MAP__',json.dumps(M,ensure_ascii=False).replace('<','\\u003c'))+'<script>\n/* 场景数据')
-s=s.replace('src="voice.js"','src="voice.js?v='+hashlib.sha1(open('voice.js','rb').read()).hexdigest()[:8]+'"');ver=hashlib.sha1(s.encode()).hexdigest()[:10];s=s.replace('__VER__',ver);json.dump({'v':ver},open('../site/version.json','w'))
+s=s.replace('src="voice.js"','src="voice.js?v='+hashlib.sha1(open('voice.js','rb').read()).hexdigest()[:8]+'"');s=s.replace('src="night.js"','src="night.js?v='+hashlib.sha1(open('night.js','rb').read()).hexdigest()[:8]+'"');ver=hashlib.sha1(s.encode()).hexdigest()[:10];s=s.replace('__VER__',ver);json.dump({'v':ver},open('../site/version.json','w'))
 open('../site/index.html','w').write(s)
 import shutil;
 for n in ('news','books','cases','masters','explore','stories','deep','history','places','borders','rivers'):json.load(open(n+'.json'));shutil.copy(n+'.json',f'../site/{n}.json')
@@ -33,6 +33,6 @@ self.addEventListener("message",e=>e.waitUntil((async()=>{const c=await caches.o
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||/\\/asr\\//.test(e.request.url)||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(e.request);if(h&&/\\.(mp3|png|webp)$/.test(e.request.url))return h;try{const r=await fetch(e.request.url,{cache:'no-cache'});if(r.ok&&new URL(e.request.url).origin===location.origin)c.put(e.request,r.clone());return r}catch(x){return h||c.match("./")}})())});
 ''')
 for n in(180,512):im=Image.open('icon.png').convert('RGB').resize((n,n),Image.LANCZOS);im.save(f'../site/icon-{n}.png')
-shutil.copy('voice.js','../site/voice.js');shutil.copytree('asr','../site/asr',dirs_exist_ok=True)
+shutil.copy('voice.js','../site/voice.js');shutil.copy('night.js','../site/night.js');shutil.copytree('asr','../site/asr',dirs_exist_ok=True)
 for n in('maplibre-gl.js','maplibre-gl-worker.js','maplibre-gl.css'):shutil.copy(n,'../site/'+n)
 import subprocess,sys;subprocess.run([sys.executable,'build_friend.py'],check=True)
