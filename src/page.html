@@ -46,8 +46,7 @@ main>section{padding-block:6px 28px}main>section>*+*{margin-top:14px}
 
 /* 动效：只动位移、透明度和描边；系统开了“减弱动态效果”就全部关闭 */
 @media (prefers-reduced-motion:no-preference){
-main>section:not([hidden]),.subnav:not([hidden]){animation:rise .5s cubic-bezier(.2,.8,.2,1)}
-.rv{opacity:0;transform:translateY(22px)}.rv.in{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0}.rv.in{opacity:1;transition:opacity .4s ease-out}
 .tabs button[aria-selected=true] svg.i{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 .ar{stroke-dasharray:1;animation:draw .8s cubic-bezier(.4,0,.2,1) both .15s}.fd{animation:fade .6s both .1s}.un{animation:fade .5s both}
 .bars i{transform-origin:left;transform:scaleX(0)}.bars.in i{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.bars.in div:nth-of-type(2) i{transition-delay:.09s}.bars.in div:nth-of-type(3) i{transition-delay:.18s}.bars.in div:nth-of-type(4) i{transition-delay:.27s}
@@ -1070,6 +1069,13 @@ function party(name,note,ms=4400){document.querySelector(".party")?.remove();con
  const boom=(x,y,a,n)=>{for(let i=0;i<n;i++){const t=a+(Math.random()-.5)*1.05,v=(.45+Math.random()*.75)*Math.min(h,900)*1.45;N.push({x,y,vx:Math.cos(t)*v*.62,vy:Math.sin(t)*v,r:Math.random()*6,s:(Math.random()-.5)*14,f:Math.random()*6,z:6+Math.random()*7,c:C[i%6],k:i%3})}};
  boom(-10,h*.86,-1.15,80);boom(w+10,h*.86,-1.99,80);setTimeout(()=>boom(w/2,h*.3,-1.57,60),420);let l=performance.now();
  (function f(t){if(!o.isConnected)return;const d=Math.min(.04,Math.max(0,(t-l)/1000));l=t;g.clearRect(0,0,w,h);for(const p of N){p.vx*=1-1.3*d;p.vy=p.vy*(1-1.3*d)+720*d;p.x+=(p.vx+Math.sin(p.f)*26)*d;p.y+=p.vy*d;p.r+=p.s*d;p.f+=9*d;if(p.y>h+20)continue;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,Math.cos(p.f));g.fillStyle=p.c;if(p.k===0){g.beginPath();g.arc(0,0,p.z/2,0,7);g.fill()}else g.fillRect(-p.z/2,-p.z*(p.k===1?.3:.8),p.z,p.z*(p.k===1?.6:1.6));g.restore()}requestAnimationFrame(f)})(l)}
+/* iPhone 上内容高度突变或快速滑动后，偶尔会整块不重画；停稳后轻推 1 像素让它重画 */
+{let busy=0,need=0,tm,ly=0,self1=0;const go1=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!need||busy||document.hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||""))return;const y=scrollY,mx=document.documentElement.scrollHeight-innerHeight;need=0;ly=y;if(mx<2)return;self1=1;scrollTo(0,y>=1?y-1:1);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(Math.abs(scrollY-y)<=2)scrollTo(0,y);setTimeout(()=>self1=0,80)}))},180)};
+ self.heal=()=>{need=1;go1()};
+ addEventListener("touchstart",()=>{busy=1},{passive:true});for(const k of["touchend","touchcancel"])addEventListener(k,e=>{busy=e.touches.length;go1()},{passive:true});
+ addEventListener("scroll",()=>{if(self1)return;if(Math.abs(scrollY-ly)>innerHeight)need=1;if(need)go1()},{passive:true});
+ for(const k of["pageshow","resize"])addEventListener(k,heal);document.addEventListener("visibilitychange",heal);
+ if("ResizeObserver"in window){let h=0;new ResizeObserver(()=>{const n=document.body.offsetHeight;if(Math.abs(n-h)>40){h=n;heal()}}).observe(document.body)}}
 /* 内容滚到眼前时浮现 */
 if(!calm&&"IntersectionObserver"in window){const io=new IntersectionObserver(L=>{let k=0;for(const e of L)if(e.isIntersecting){io.unobserve(e.target);const t=e.target,w=Math.min(k++,5)*60;setTimeout(()=>{t.classList.add("in");setTimeout(()=>t.classList.remove("rv"),700)},w)}},{rootMargin:"0px 0px -4% 0px"}),Q=".fx,.dx,.sx,.item,#newsList article,.bars,.sce,.kk li,.vs,#tasks .task";
  new MutationObserver(L=>{for(const m of L)for(const n of m.addedNodes)if(n.nodeType===1)for(const e of[...(n.matches(Q)?[n]:[]),...n.querySelectorAll(Q)])if(!e.closest("#tasks")||!window.tsk){e.classList.add("rv");io.observe(e)}if($("tasks").firstChild)window.tsk=1}).observe(document.querySelector("main"),{childList:true,subtree:true})}
@@ -1381,7 +1387,8 @@ $("bPause").onclick=()=>{if(!B)return;B.pause=!B.pause;if(B.pause)B.rem=B.end-Da
 $("bSkip").onclick=()=>{if(!B)return;if(!B.rest)B.skip=1;bNext()};$("bStop").onclick=()=>{bEnd();bodyV()};
 
 if(S.mind==="hist")S.mind="book";
-function tab(t){document.querySelector(".mtip")?.remove();clearTimeout(memT);if(t==="mind")memE=true;bStop();self.Voice?.cancel();if($("gs"))gClose();if(WM?.classList.contains("full"))WM.querySelector(".wb button").click();if(listening)stopListen();stopMode();hush();if(t!=="body")bEnd();S.tab=t;const lang=["talk","words","free"].includes(t),mind=t==="mind";
+const tGrp=t=>t==="words"||t==="free"?"talk":t;
+function tab(t){if(S.tab&&tGrp(S.tab)!==tGrp(t)&&scrollY>0){clearTimeout(memT);if(S.tab==="mind"&&!memE&&scrollY>160)S.mem[memK()]={y:Math.round(scrollY),t:Date.now()};memE=memE||S.tab==="mind";const d=document.documentElement;d.style.overflow="hidden";scrollTo(0,0);requestAnimationFrame(()=>{d.style.overflow=""});if(t!=="mind")setTimeout(()=>memE=false,60)}document.querySelector(".mtip")?.remove();clearTimeout(memT);if(t==="mind")memE=true;bStop();self.Voice?.cancel();if($("gs"))gClose();if(WM?.classList.contains("full"))WM.querySelector(".wb button").click();if(listening)stopListen();stopMode();hush();if(t!=="body")bEnd();S.tab=t;const lang=["talk","words","free"].includes(t),mind=t==="mind";
   const both=t==="talk"||t==="words";$("p-words").hidden=$("p-talk").hidden=!both;$("p-free").hidden=t!=="free";segs();if(both){daily();rail()}
   if(lang)S.lang=t;$("langNav").hidden=!lang;$("mindNav").hidden=!mind;$("p-learn").hidden=!learn();$("p-deep").hidden=!mind||S.mind==="tool";$("p-home").hidden=t!=="home";$("p-me").hidden=t!=="me";$("p-gate").hidden=t!=="gate";$("p-news").hidden=t!=="news";$("p-body").hidden=t!=="body";$("p-exp").hidden=t!=="exp";
   for(const x of["home","lang","mind","news","exp","body"])$("m-"+x).setAttribute("aria-selected",x===(lang?"lang":t));

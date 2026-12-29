@@ -39,7 +39,7 @@ nav svg{display:block;margin:0 auto 1px;width:22px;height:22px;fill:none;stroke:
 #app.in>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}#app.in>*:nth-child(2){animation-delay:.07s}#app.in>*:nth-child(3){animation-delay:.14s}#app.in>*:nth-child(4){animation-delay:.21s}
 .rays{animation:spin 40s linear infinite}.star{animation:tw 3.4s ease-in-out infinite alternate}.pr div i{animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards .25s;transform-origin:left}.bar i{transition:width .5s}
 .st.new{animation:slide .42s cubic-bezier(.2,.9,.2,1)}.st.flip .rvl{animation:rise .4s cubic-bezier(.2,.8,.2,1) backwards}.st.flip .rvl+.rvl{animation-delay:.07s}.st.yes{animation:yes .26s ease-in forwards}.st.no{animation:no .26s ease-in forwards}
-.it.rv{opacity:0;transform:translateY(16px)}.it.rv.in{opacity:1;transform:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.it.rv{opacity:0}.it.rv.in{opacity:1;transition:opacity .4s ease-out}
 .eq i{animation:eq .9s ease-in-out infinite alternate paused}.snd .eq i{animation-play-state:running}nav button[aria-selected=true] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 }
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes tw{from{opacity:.2}to{opacity:.9}}@keyframes grow{from{transform:scaleX(0)}}@keyframes slide{from{opacity:0;transform:translateX(40px)}}@keyframes yes{to{opacity:0;transform:translate(60px,-14px) rotate(3deg)}}@keyframes no{to{opacity:0;transform:translate(-60px,10px) rotate(-3deg)}}@keyframes eq{to{transform:scaleY(1)}}@keyframes pop{from{transform:scale(.7)}}
@@ -108,6 +108,13 @@ const say=(t,rate=1)=>M[t]?play("../a/"+M[t]+".mp3",rate):Promise.resolve(false)
 /* 跟读评分：见 voice.js */
 const wx=/MicroMessenger/i.test(navigator.userAgent);
 const cancelRec=()=>self.Voice?.cancel();
+/* iPhone 上内容高度突变或快速滑动后，偶尔会整块不重画；停稳后轻推 1 像素让它重画 */
+{let busy=0,need=0,tm,ly=0,self1=0;const go1=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!need||busy||document.hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||""))return;const y=scrollY,mx=document.documentElement.scrollHeight-innerHeight;need=0;ly=y;if(mx<2)return;self1=1;scrollTo(0,y>=1?y-1:1);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(Math.abs(scrollY-y)<=2)scrollTo(0,y);setTimeout(()=>self1=0,80)}))},180)};
+ self.heal=()=>{need=1;go1()};
+ addEventListener("touchstart",()=>{busy=1},{passive:true});for(const k of["touchend","touchcancel"])addEventListener(k,e=>{busy=e.touches.length;go1()},{passive:true});
+ addEventListener("scroll",()=>{if(self1)return;if(Math.abs(scrollY-ly)>innerHeight)need=1;if(need)go1()},{passive:true});
+ for(const k of["pageshow","resize"])addEventListener(k,heal);document.addEventListener("visibilitychange",heal);
+ if("ResizeObserver"in window){let h=0;new ResizeObserver(()=>{const n=document.body.offsetHeight;if(Math.abs(n-h)>40){h=n;heal()}}).observe(document.body)}}
 async function record(t,b,m){if(!self.Voice?.on){m.textContent="这个浏览器录不了音，换 Safari 或 Chrome 打开";return}stop();const r=await Voice.run(b,t,{say:x=>{if(m.isConnected)m.textContent=x},live:v=>b.classList.toggle("live",v),after:m});if(r){const n=r.score>=90?2:r.score>=80?1:0;if(n)add("say",n,"v-"+t,"跟读 "+r.score+" 分");if(m.isConnected)Voice.show(m,r,u=>play(u))}}
 /* 今天这一组：先复习到期的，再学新的 */
 const due=x=>P.c[x.en]&&P.c[x.en].d<=day(),fresh=x=>!P.c[x.en];
@@ -118,7 +125,7 @@ function build(){const D=ALL.filter(due).sort((a,b)=>isH(b)-isH(a)||(P.c[a.en].d
 let tab="home",Q=null,done=0,total=0,shown=false,cat={},find="";
 function streak(){let n=0,d=new Date();if(!P.d[day()])d.setDate(d.getDate()-1);while(P.d[ds(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function head(){const n=streak();$("streak").textContent=n?"连续 "+n+" 天":"每天 10 分钟";for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-selected",b.dataset.t===tab)}
-function go(t){stop();cancelRec();tab=t;Q=null;find="";draw();enter();scrollTo(0,0)}
+function go(t){stop();cancelRec();{const d=document.documentElement;d.style.overflow="hidden";scrollTo(0,0);requestAnimationFrame(()=>{d.style.overflow=""})}tab=t;Q=null;find="";draw();enter();scrollTo(0,0)}
 for(const b of document.querySelectorAll("nav button"))b.onclick=()=>go(b.dataset.t);
 function draw(){head();if(tab==="home")Q?card():home();else if(tab==="n")fast();else list()}
 function home(){const q=build(),rv=q.filter(due).length,nw=q.length-rv,ok=P.d[day()],h=mk("div","hero home"),wk=mk("div","wk"),t0=new Date(),mon=(t0.getDay()+6)%7;
