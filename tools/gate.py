@@ -4,7 +4,7 @@ import json,os,re,sys,time,hashlib,threading
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs
 D=os.environ.get('STATE_DIRECTORY','/tmp/gate');PORT=int(os.environ.get('PORT','8791'));L=threading.Lock();MAXU=20
-RULE={'learn':30,'body':10,'base':30,'max':90,'free':60,'per':5}
+RULE={'learn':30,'body':10,'base':30,'max':90,'free':90,'per':5}
 LIM={'learn':(0,240),'body':(0,60),'base':(5,180),'max':(5,300),'free':(0,480),'per':(0,30)}
 path=lambda k:os.path.join(D,hashlib.sha256(k.encode()).hexdigest()+'.json')
 def load(k,new=False):
