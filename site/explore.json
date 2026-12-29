@@ -2,6 +2,82 @@
  "cards": [],
  "items": [
   {
+   "id": "neo-saltflat",
+   "kind": "推文",
+   "field": "具身智能",
+   "date": "2026-12-28",
+   "title": "人形机器人在盐滩上连跑五分钟，一镜到底",
+   "sum": "他发出一段五分钟不剪辑的视频：家用人形机器人 NEO 在盐滩上持续奔跑。公司账号几分钟前刚发了 75 秒的短版。NEO 售价 2 万美元，挪威媒体说已有一万多名客户付了订金，公司承诺今年开始交付，但到 28 日还没有宣布任何一笔。",
+   "why": "一镜到底比剪辑片段更有说服力，因为摔倒和重来都藏不住。它证明的是电池、散热和平衡能撑过几分钟。家里需要的却是另一种能力：认识杂物、下手有轻重。跑得稳是入场券，做家务才是产品。",
+   "doubt": "视频由公司自己发布，没有说明是自主运行还是有人遥控，也没有第三方测试。交付承诺只剩最后三天，帖子没有提这件事。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/BerntBornich/status/2137581615216046219"
+    ],
+    [
+     "Humanoids Daily",
+     "https://www.humanoidsdaily.com/news/1x-neo-update-hints-bornich-christmas-present"
+    ]
+   ],
+   "who": "Bernt Børnich",
+   "role": "1X 创始人兼 CEO"
+  },
+  {
+   "id": "musk-payload",
+   "kind": "推文",
+   "field": "科学",
+   "date": "2026-12-28",
+   "title": "再过三四年，星舰一天的运力会超过全球其他火箭一年",
+   "sum": "他说，星舰会给“理解宇宙”带来根本性突破，还预计大约三到四年后，星舰一天送入轨道的重量，会超过地球上其他火箭一整年的总和。作为对照，摩根士丹利预计星舰 2027 年发射 42 次，2026 年是 5 次。",
+   "why": "科学卫星和望远镜贵，一大原因是每克重量都要省，只能用昂贵材料和复杂折叠。运力一旦便宜又充足，就可以造得更重、更简单，坏了再发一台。最先受益的，可能是大口径太空望远镜和深空探测器。",
+   "doubt": "从一年几十次到一天超过别人一年，中间隔着几个数量级，他给的时间表过去常常推迟。他是公司负责人，公司股票已上市，说法有利益关系。内容依据媒体报道，没有找到原帖链接。",
+   "src": [
+    [
+     "24/7 Wall St",
+     "https://247wallst.com/investing/2026/12/28/starship-will-enable-radical-breakthroughs-in-understanding-the-universe-says-elon-musk-spacex-stock-has-surged-22-in-a-month/"
+    ]
+   ],
+   "who": "Elon Musk",
+   "role": "SpaceX 创始人兼 CEO"
+  },
+  {
+   "id": "quantum-battery",
+   "kind": "研究",
+   "field": "科学",
+   "date": "2026-12-28",
+   "title": "越大充得越快的“量子电池”，第一次能把电放出来",
+   "sum": "普通电池越大充得越慢，量子电池相反：分子越多，彼此协同吸收光能，充电越快。澳大利亚团队 2022 年做出原型，但能量存进去取不出来。新论文加了几层材料，把存下的能量变成电流。成果发表在《光：科学与应用》。",
+   "why": "能充能放，才配叫电池。它补上了从物理现象到器件之间缺的那一环。作者设想的第一个用途不是手机，而是给量子计算机供能，因为那里需要的能量极小，却要求快。",
+   "doubt": "容量只有几十亿电子伏，电量只能保持几纳秒，离日常使用非常远。报道转自研究者本人撰写的文章，论文原文没有读到，独立重复实验也没有提及。",
+   "src": [
+    [
+     "Around Prague：转载研究者文章",
+     "https://aroundprague.cz/en/news/science/this-battery-charges-faster-as-it-gets-bigger-now-its-makers-can-draw-power-out"
+    ]
+   ]
+  },
+  {
+   "id": "openai-bsd",
+   "kind": "重磅",
+   "field": "AI",
+   "date": "2026-12-27",
+   "title": "OpenAI 称模型证明了一道千禧年难题，正在等人验证",
+   "sum": "OpenAI 说，一个未公开的模型证明了完整的 BSD 猜想。这是七道“千禧年难题”之一，讲的是一类方程有多少组解。材料有 2478 页论文和 256 万行可由电脑检查的代码。麻省理工一位学者在复查，27 日时 88 项通过了 70 项，没有被否的。",
+   "why": "电脑能查每一步推理对不对，却查不了题目有没有写对。机器一次交出几千页，人类的瓶颈就从“想出证明”变成“读懂并确认”。往后更稀缺的，是会出题、会验收的人，别的行业也会遇到同样的事。",
+   "doubt": "没有经过同行评审，最重的两项检查当时还没跑完，数学界没有接受。颁奖的克雷研究所要求正式发表，并至少等两年。OpenAI 是利益相关方。整理本文的 Claude 出自它的竞争对手 Anthropic。",
+   "src": [
+    [
+     "MACCUS",
+     "https://maccus.fr/en/openai-full-bsd-proof/"
+    ],
+    [
+     "AI Daily Digest",
+     "https://github.com/diclogic/ai-daily-digest/issues/257"
+    ]
+   ]
+  },
+  {
    "id": "chollet-rnn",
    "kind": "推文",
    "field": "AI",
@@ -236,6 +312,32 @@
      "https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review"
     ]
    ]
+  },
+  {
+   "id": "topol-statin",
+   "kind": "推文",
+   "field": "医疗",
+   "date": "2026-12-21",
+   "title": "四十岁以前要不要降血脂？1.99 万人的数据偏向“高危者要”",
+   "sum": "他转了一项《内科学年鉴》研究：香港 1.99 万名 18 至 39 岁的心血管高危人群，持续服用他汀类降脂药的，五年内心梗、中风或心衰的估计风险为 1.53%，不服用的是 2.05%。相对下降约 26%，绝对差距约 0.5 个百分点。",
+   "why": "过去的他汀试验很少纳入四十岁以下的人，医生只能靠推测。动脉硬化是按年累积的，越早控制，理论上省下的风险越多。这类证据会推动指南讨论：年轻的高危者，该从几岁开始管。",
+   "doubt": "这是病历数据的模拟试验，不是随机试验，愿意坚持吃药的人本来可能就更健康。服药者中 87% 有糖尿病，不能推到普通年轻人。总死亡率差异不显著。原帖没能直接打开，依据搜索摘要和报道。这是科研动态，不是治疗建议，用药请问医生。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/EricTopol/status/2135148924981977548"
+    ],
+    [
+     "Patient Care",
+     "https://www.patientcareonline.com/view/sustained-statin-use-linked-to-lower-ascvd-risk-in-high-risk-adults-under-40"
+    ],
+    [
+     "《内科学年鉴》论文页",
+     "https://www.acpjournals.org/doi/10.7326/ANNALS-26-00190"
+    ]
+   ],
+   "who": "Eric Topol",
+   "role": "心脏科医生，斯克里普斯研究所"
   },
   {
    "id": "naval-commons",
@@ -577,6 +679,26 @@
    ],
    "who": "Jesse Peltan",
    "role": "能源创业者"
+  },
+  {
+   "id": "hh70-record",
+   "kind": "重磅",
+   "field": "能源",
+   "date": "2026-12-11",
+   "title": "中国民营公司让核聚变装置连续运行 5.5 小时，破 23 年纪录",
+   "sum": "能量奇点公司的 HH70 装置在 12 月 11 日把等离子体，也就是聚变所需的高温带电气体，稳定维持了 19,835 秒，超过日本 2003 年创下的 18,974 秒。几天前它先跑出过 11,339 秒，温度约 1000 万摄氏度。",
+   "why": "发电厂不能一闪就灭，得长时间开着。这次考验的是超导磁体、散热和控制系统的耐力，而且由一家民营公司完成。它说明工程上的“开得久”可以单独推进，下一步要把“开得久”和“烧得热”合到一台机器上。",
+   "doubt": "结果来自公司，还没有同行评审。1000 万度远低于发电所需的温度，两篇报道都说没有实现净能量增益。破纪录那次的温度，报道没有给出。",
+   "src": [
+    [
+     "Singularity Hub",
+     "https://singularityhub.com/2026/12/21/chinese-fusion-startup-breaks-23-year-old-record-for-longest-plasma-run/"
+    ],
+    [
+     "Interesting Engineering",
+     "https://interestingengineering.com/energy/china-fusion-reactor-sets-world-record"
+    ]
+   ]
   },
   {
    "id": "openai-astra",
