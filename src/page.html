@@ -1437,27 +1437,30 @@ function ntCard(e){if(!self.Night?.on)return false;const N=hN("h-night"),D=Objec
     if(D.length>1){const w=mk("div","ntt");for(const k of D.slice(-7)){const q=mk("div"),i=mk("i"),u=mk("u");i.style.height=Math.min(80,N[k][0]/540*80)+"px";u.style.height=Math.min(100,(N[k][12]||0)/N[k][0]*100)+"%";i.append(u);q.append(i,mk("span","",k.slice(8)+" 日"),mk("small","",(N[k][0]/60).toFixed(1)));w.append(q)}e.append(mk("p","sub","最近几晚：数字是睡眠小时，绿色是深睡，黄色是浅睡"),w)}}return true}
 /* 睡眠打分：满分 100，分五块。只手动记时间的晚上，只按时长和作息打分再折算 */
 const dPrev=d=>{const q=new Date(d+"T12:00");q.setDate(q.getDate()-1);return q.getFullYear()+"-"+String(q.getMonth()+1).padStart(2,0)+"-"+String(q.getDate()).padStart(2,0)};
-const SLN=["时长","深睡","连续","打鼾","作息"],SLM=[30,20,20,15,15],slG2=t=>t>=90?"优秀":t>=80?"良好":t>=70?"一般":t>=60?"偏差":"差";
-function slS(d){const x=hN("h-night")[d],h=hN("h-sleep"),z=h[d];if(!x&&!z)return null;const sl=x?x[0]:z[1]+1440-z[0],auto=!!(x&&x[12]!=null),L=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
-  const p=[30*(sl>570?1-L(sl,570,720)*.5:L(sl,180,420)),auto?20*L(x[12]/sl,.03,.17):null,x?Math.max(0,20-4*x[4]-(x[10]?0:Math.min(8,Math.max(0,x[1]-20)/5))):null,x?Math.max(0,15*(1-L(x[2]/sl,.05,.5))-(x[3]>=5?4:0)):null,null];
-  const B=z?z[0]:null;if(B!=null){const D=Object.keys(h).filter(k=>/^\d/.test(k)&&k<d).sort().slice(-5),av=D.length>=2?D.reduce((a,k)=>a+h[k][0],0)/D.length:null;p[4]=9*(1-L(B,1440,1620))+(av==null?6:6*(1-L(Math.abs(B-av),30,120)))}
-  let g=0,m=0;p.forEach((v,i)=>{if(v!=null){g+=v;m+=SLM[i]}});return{t:Math.round(g/m*100),p,auto:!!x,sl,B,x}}
+const SLN=["时长","规律","连续","深睡"],SLM=[50,20,20,10],slG2=t=>t>95?"很好":t>80?"好":t>60?"一般":t>40?"偏低":"很低";
+/* 框架照苹果：时长 50、入睡规律（和前 13 晚比）、中断 20；规律让出 10 分给深睡。打鼾各家都不进总分，单列 */
+function slS(d){const x=hN("h-night")[d],h=hN("h-sleep"),z=h[d];if(!x&&!z)return null;const sl=x?x[0]:z[1]+1440-z[0],L=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a))),C=[[180,0],[240,10],[300,24],[350,37],[410,45],[470,50]],i=C.findIndex(c=>sl<c[0]);
+  const du=i<0?50:i<1?0:C[i-1][1]+(C[i][1]-C[i-1][1])*L(sl,C[i-1][0],C[i][0]),B=z?z[0]:null,wk=x&&z?Math.max(0,Math.min(180,z[1]+1440-z[0]-sl)):0,p=[du,null,x?Math.max(0,20-3*x[4]-Math.min(8,wk/8)-(x[10]?0:Math.min(6,Math.max(0,x[1]-20)/6))):null,x&&x[12]!=null?10*L(x[12]/sl,.03,.17):null];let av=null;
+  if(B!=null){const D=Object.keys(h).filter(k=>/^\d/.test(k)&&k<d).sort().slice(-13).map(k=>h[k][0]).sort((a,b)=>a-b);if(D.length>=3){av=D[D.length>>1];const q=B-av;p[1]=q>=0?20*(1-L(q,20,150)):20-8*L(-q,60,240)}}
+  let g=0,m=0;p.forEach((v,i)=>{if(v!=null){g+=v;m+=SLM[i]}});return{t:Math.round(g/m*100),p,auto:!!x,sl,B,x,av,wk}}
 /* 建议：先处理丢分最多的一块，只给一件今晚能做的事，其余放后面 */
 function slTip(d){const s=slS(d);if(!s)return[];const x=s.x,h=hN("h-sleep"),G=slG(),R=[],lose=i=>s.p[i]==null?0:SLM[i]-s.p[i],meal=hN("h-eat")[dPrev(d)]||[],lm=meal.length?Math.max(...meal.map(q=>q[0]<240?q[0]+1440:q[0])):0,late=s.B!=null&&lm&&s.B>lm&&s.B-lm<180;
   const z=h[d],up=z?z[1]:0,need=420-s.sl;
-  R.push([lose(0),s.sl>570?"睡了 "+hmin(s.sl)+"，偏长。|定一个固定的起床闹钟，响了就起。":need>0?"只睡了 "+hmin(s.sl)+"，离 7 小时还差 "+hmin(need)+"。|今晚 "+hm(up-450)+" 前躺下。":""]);
-  R.push([lose(1),x&&x[12]!=null&&x[12]/s.sl<.15?"深睡只占 "+Math.round(x[12]/s.sl*100)+"%，偏少。深睡集中在刚睡着的三四个小时。|睡前把空调开凉一点，被子盖好。":""]);
-  if(x){const w=4*x[4],l=x[10]?0:Math.min(8,Math.max(0,x[1]-20)/5);R.push([Math.min(20,w),x[4]>=2?"中途醒了 "+x[4]+" 次。|睡前一小时不再喝水，手机静音。":""]);R.push([l,x[1]>30&&!x[10]?"躺下 "+x[1]+" 分钟才睡着。|困了再上床；躺 20 分钟还没睡着，就起来坐一会儿。":""])}
-  R.push([lose(3),x&&x[2]>=20?"打鼾 "+x[2]+" 分钟，占睡眠的 "+Math.round(x[2]/s.sl*100)+"%。|侧着睡，背后塞个枕头，防止翻成平躺。":""]);
-  R.push([lose(4),s.B!=null&&s.B>1455?hm(s.B)+" 才睡着，太晚。|"+(G?"今晚提前到 "+hm(G.g)+"，"+hm(G.g-30)+" 就放下手机。":"今晚比昨晚早 15 分钟躺下。"):s.B!=null&&lose(4)>4?"入睡时间和前几天差得多。|这周每天同一个时间起床。":""]);
+  R.push([lose(0),need>=15?"只睡了 "+hmin(s.sl)+"，离 7 小时还差 "+hmin(need)+"。|今晚 "+hm(G?G.g:up-450)+" 前躺下，提前半小时放下手机。":""]);
+  R.push([lose(3),x&&x[12]!=null&&x[12]/s.sl<.15?"深睡只占 "+Math.round(x[12]/s.sl*100)+"%，偏少。深睡集中在刚睡着的三四个小时。|睡前把空调开凉一点，被子盖好。":""]);
+  if(x){const w=3*x[4]+Math.min(8,s.wk/8),l=x[10]?0:Math.min(6,Math.max(0,x[1]-20)/6);R.push([Math.min(20,w),x[4]>=2?"中途醒了 "+x[4]+" 次"+(s.wk>=5?"，共 "+s.wk+" 分钟":"")+"。|睡前一小时不再喝水，手机静音。":""]);R.push([l,x[1]>30&&!x[10]?"躺下 "+x[1]+" 分钟才睡着。|困了再上床；躺 20 分钟还没睡着，就起来坐一会儿。":""])}
+  R.push([x?Math.min(12,x[2]/s.sl*30)+(x[3]>=5?4:0):0,x&&x[2]>=20?"打鼾 "+x[2]+" 分钟，占睡眠的 "+Math.round(x[2]/s.sl*100)+"%。|侧着睡，背后塞个枕头，防止翻成平躺。":""]);
+  if(need>=15);else if(s.av!=null&&s.B-s.av>45)R.push([lose(1),"比平时晚睡 "+hmin(s.B-s.av)+"。|今晚回到 "+hm(G?G.g:s.av)+" 前躺下。"]);
+  else if(s.B>1455)R.push([6,hm(s.B)+" 才睡着，太晚。|"+(G?"今晚提前到 "+hm(G.g)+"，"+hm(G.g-30)+" 就放下手机。":"今晚比昨晚早 15 分钟躺下。")]);
   if(late)R.push([6,"最后一餐离睡着只隔 "+hmin(s.B-lm)+"。|今天最后一餐提前，离睡觉隔开 3 小时。"]);if(x&&x[11]>=60)R.push([5,"旁边放了 "+x[11]+" 分钟视频，容易睡得浅。|给视频设 30 分钟定时关闭。"]);
   return R.filter(r=>r[1]&&r[0]>=1.5).sort((a,b)=>b[0]-a[0]).map(r=>r[1].split("|"))}
 /* 报告主体：分数、分项、和平时比、今晚做什么 */
 function slRep(e,d){const s=slS(d);if(!s)return;const b=mk("div","slp"),h=mk("div","slh"),K=[...new Set([...Object.keys(hN("h-night")),...Object.keys(hN("h-sleep"))])].filter(k=>/^\d/.test(k)&&k<d).sort().slice(-7).map(slS).filter(Boolean),av=K.length>=2?Math.round(K.reduce((a,q)=>a+q.t,0)/K.length):null,df=av==null?0:s.t-av;
-  const n=mk("b","",s.t),t=mk("div");t.append(mk("strong","",slG2(s.t)),mk("span","sub",(av==null?"睡眠质量，满分 100":df>=3?"比前几晚平均高 "+df+" 分":df<=-3?"比前几晚平均低 "+-df+" 分":"和前几晚差不多")+(s.auto?"":"（没开监测，只按时间打分）")));h.append(n,t);b.append(h);
-  const L=mk("div","slb");s.p.forEach((v,i)=>{if(v==null)return;const r=v/SLM[i],q=mk("div"),B=mk("i"),u=mk("u");u.style.width=Math.max(3,r*100)+"%";u.className=r>=.8?"g":r>=.5?"m":"b";B.append(u);q.append(mk("span","",SLN[i]),B,mk("span","",Math.round(v)+" / "+SLM[i]));L.append(q)});b.append(L);
+  const n=mk("b","",s.t),t=mk("div");t.append(mk("strong","",slG2(s.t)),mk("span","sub",(av==null?"睡眠质量，满分 100":df>=3?"比前几晚平均高 "+df+" 分":df<=-3?"比前几晚平均低 "+-df+" 分":"和前几晚差不多")+(s.auto?"":"（没开监测，只按时间算）")));h.append(n,t);b.append(h);
+  const L=mk("div","slb");s.p.forEach((v,i)=>{if(v==null)return;const r=v/SLM[i],q=mk("div"),B=mk("i"),u=mk("u");u.style.width=Math.max(3,r*100)+"%";u.className=r>=.8?"g":r>=.5?"m":"b";B.append(u);q.append(mk("span","",SLN[i]),B,mk("span","",Math.round(v)+" / "+SLM[i]));L.append(q)});if(s.x){const v=s.x[2]/s.sl,q=mk("div"),B=mk("i"),u=mk("u");u.style.width=Math.max(3,Math.min(1,v)*100)+"%";u.className=v<.1?"g":v<.3?"m":"b";B.append(u);q.append(mk("span","","打鼾"),B,mk("span","",Math.round(v*100)+"%"));L.append(q)}b.append(L);
   const T=slTip(d);b.append(mk("h3","","今晚只做一件事"),(()=>{const q=mk("div","slt");q.append(mk("span","",T[0]?T[0][0]:"昨晚睡得不错。"),mk("b","",T[0]?T[0][1]:"今晚照同样的时间睡。"));return q})());if(T.length>1){const ul=mk("ul");ul.append(...T.slice(1,4).map(q=>mk("li","",q[0]+q[1])));b.append(mk("h3","","做到了再看这些"),ul)}
-  const W=[...K.slice(-6),s];if(W.length>=4){const wa=f=>W.reduce((a,q)=>a+f(q),0)/W.length,lo=W.reduce((a,q)=>{q.p.forEach((v,i)=>{if(v!=null)a[i]+=1-v/SLM[i]});return a},[0,0,0,0,0]),k=lo.indexOf(Math.max(...lo));b.append(mk("p","sub","最近 "+W.length+" 晚：平均 "+Math.round(wa(q=>q.t))+" 分，每晚睡 "+(wa(q=>q.sl)/60).toFixed(1)+" 小时，最常丢分的是“"+SLN[k]+"”。"))}
+  const W=[...K.slice(-6),s];if(W.length>=4){const wa=f=>W.reduce((a,q)=>a+f(q),0)/W.length,lo=W.reduce((a,q)=>{q.p.forEach((v,i)=>{if(v!=null)a[i]+=1-v/SLM[i]});return a},[0,0,0,0]),k=lo.indexOf(Math.max(...lo));b.append(mk("p","sub","最近 "+W.length+" 晚：平均 "+Math.round(wa(q=>q.t))+" 分，每晚睡 "+(wa(q=>q.sl)/60).toFixed(1)+" 小时，最常丢分的是“"+SLN[k]+"”。"))}
+  const X=mk("details","slm");X.append(mk("summary","","这个分怎么来的"),mk("p","sub","总分按苹果手表的规则搭：时长 50 分、入睡规律、中断 20 分。苹果给规律 30 分，这里分出 10 分给深睡。Fitbit 也是时长占一半，深睡单独算分。"),mk("p","sub","时长：睡满 7 小时 50 分得满分。规律：和前 13 晚的入睡时间比，要先攒够 3 晚。连续：醒了几次、醒了多久、多久睡着。深睡：占 17% 以上得满分。"),mk("p","sub","打鼾各家都不算进总分，这里只列出占睡眠的比例。缺的项不扣分，按其余项折算。苹果没有公开细分扣分表，细则是按公开测试和我们的数据定的，不是医学诊断。"),srcs([["苹果：睡眠评分说明","https://support.apple.com/108906"],["谷歌 Fitbit：睡眠评分说明","https://support.google.com/fitbit/answer/14236513"],["苹果扣分规则测试","https://the5krunner.com/2025/09/19/apple-watch-sleep-score-calculation-all-you-need-to-know-improve-sleep-health/"],["Oura：睡眠评分构成","https://ouraring.com/blog/sleep-score/"]]));b.append(X);
   e.append(b)}
 /* 首页卡片：每天自动出现昨晚的结果 */
 function slHome(){const d=day(),s=slS(d),b=$("slC");if(!b)return;$("slT").textContent=s?"昨晚睡眠 "+s.t+" 分，"+slG2(s.t):"昨晚没有睡眠记录";$("slS").textContent=s?slTip(d)[0]?.[1]||"睡得不错，今晚照同样的时间睡。":self.Night?.on?"睡前点开始监测，早上自动出报告。也可以手动记时间":"点这里记下几点睡、几点起"}
