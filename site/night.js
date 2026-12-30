@@ -19,11 +19,13 @@ const NightCalc={
   const st=m.map((_,i)=>i<on||i>=wk?"w":"l");for(let i=on;i<wk;i++)if(mv(i)>=3&&(mv(i+1<n?i+1:i)>=3||mv(i-1<0?0:i-1)>=3))st[i]="w";
   const CAP=[38,30,18,10,6,4],LEAD=[8,10,14,18,22,25];for(let c=0;on+c*90<wk;c++){const a=on+c*90,z=Math.min(wk,a+90),K=Math.min(c,5);let got=0,still=0;for(let i=a;i<z&&got<CAP[K];i++){if(mv(i)>=2||st[i]==="w"){still=0;continue}if(mv(i)===1){still=Math.max(0,Math.min(still,LEAD[K])-5);continue}if(++still>LEAD[K]&&mv(i+1<n?i+1:i)===0&&mv(i+2<n?i+2:i)===0){st[i]="d";got++}}}
   for(let i=on;i<wk;){if(st[i]!=="d"){i++;continue}let j=i;while(j<wk&&st[j]==="d")j++;if(j-i<5)for(let k=i;k<j;k++)st[k]="l";i=j}
-  const dp=st.filter(x=>x==="d").length,lt=st.filter(x=>x==="l").length;
+  /* 做梦：声音分不出来，按规律推算。每个周期的末尾，越到后半夜越长 */
+  const RM=[10,18,24,30,32,32];for(let c=0;on+c*90<wk;c++){const a=on+c*90,z=Math.min(wk,a+90);if(z-a<45)continue;let k=RM[Math.min(c,5)];for(let i=z-4;i>=a+30&&k>0;i--,k--){if(st[i]==="d")break;if(st[i]==="l")st[i]="r"}}
+  const rm=st.filter(x=>x==="r").length,dp=st.filter(x=>x==="d").length,lt=st.filter(x=>x==="l").length;
   /* 分贝：手机麦克风没有校准，把当晚最安静的 5% 当作卧室常见的 34 分贝来换算 */
   const Q=m.map(x=>x[8]??x[0]).filter(x=>x>-89).sort((a,b)=>a-b),off=Math.max(80,Math.min(122,34-(Q[Math.floor(Q.length*.05)]??-64)));let ct=m.some(x=>x.length>6)?0:-1,mx=0,sv=0,sk=0,ep=0,le=-9;for(let i=on;i<wk;i++){const x=m[i];if(ct>=0)ct+=x[6]||0;if(x[1]>=1){const v=(x[7]||x[0])+off;mx=Math.max(mx,v);if(x[1]>=2){sv+=x[0]+off;sk++}if(i-le>4)ep++;le=i}}
   let sn=0,co=0;for(let i=on;i<wk;i++){sn+=m[i][1];co+=m[i][3]}const sl=Math.max(1,wk-on-am),snM=Math.round(sn/6),r=sn/6/sl;
-  const sc=Math.round(Math.min(50,50*sl/420)+Math.max(0,25-5*aw)+25*(1-Math.min(1,r/.5)));return{st:st.join(""),dp,lt,ct,mx:Math.round(mx),av:sk?Math.round(sv/sk):0,off:Math.round(off),ep,on,wk,n,vd,vm:bg.filter(Boolean).length,sl,aw,am,calm,snM,r,co,sc,tOn:t0+on*6e4,tWk:t0+wk*6e4}}};
+  const sc=Math.round(Math.min(50,50*sl/420)+Math.max(0,25-5*aw)+25*(1-Math.min(1,r/.5)));return{st:st.join(""),dp,lt,rm,ct,mx:Math.round(mx),av:sk?Math.round(sv/sk):0,off:Math.round(off),ep,on,wk,n,vd,vm:bg.filter(Boolean).length,sl,aw,am,calm,snM,r,co,sc,tOn:t0+on*6e4,tWk:t0+wk*6e4}}};
 if(typeof module!=="undefined")module.exports=NightCalc;else{
 const ROOT=new URL(".",document.currentScript.src).href,KEY="en.nt";let R=null;
 const db=()=>new Promise((ok,no)=>{const q=indexedDB.open("sky-night",1);q.onupgradeneeded=()=>q.result.createObjectStore("n");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),tx=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction("n",m),r=f(t.objectStore("n"));t.oncomplete=()=>{ok(r?.result);d.close()};t.onerror=()=>no(t.error)})};
