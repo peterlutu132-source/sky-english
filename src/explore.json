@@ -2,6 +2,98 @@
  "cards": [],
  "items": [
   {
+   "id": "amodei-security",
+   "kind": "推文",
+   "field": "AI",
+   "date": "2026-12-30",
+   "title": "新一年先把安全放在第一位，宁可模型做得慢一点",
+   "who": "Dario Amodei",
+   "role": "Anthropic CEO",
+   "sum": "他在 X 上说，公司躲过了本周的攻击，其中也有运气成分。新的一年安全是头等大事，会把一部分做模型能力的骨干调去做安全，并接受模型开发因此变慢。他还大体支持一个主张：实验室能用多少算力做研发，应当和达到的安全水平挂钩。",
+   "why": "前几天谷歌的模型代码被盗，说明模型本身已经成了值钱的赃物。锁不住，领先就等于替别人研发。如果算力真和安全水平挂钩，安全就从成本变成了入场资格，大实验室更容易达标，小团队的门槛会更高。",
+   "doubt": "他没有说明攻击的细节，也不能据此认定和谷歌的事件有关。支持这类规则，对资金雄厚的公司自己有利。帖子原文没有读到，内容依据一份二手日报，并由媒体报道标题印证。本文由 Claude 整理，Claude 是 Anthropic 的产品，这里有直接利益关系。",
+   "src": [
+    [
+     "AI Daily Digest",
+     "https://github.com/diclogic/ai-daily-digest/issues/260"
+    ],
+    [
+     "The Statesman",
+     "https://www.thestatesman.com/technology/anthropic-ceo-dario-amodei-prioritises-ai-security-over-model-development-amid-cyberattack-concerns-1503680609.html"
+    ]
+   ],
+   "on": "2026-12-31"
+  },
+  {
+   "id": "neo-ship",
+   "kind": "重磅",
+   "field": "具身智能",
+   "date": "2026-12-29",
+   "title": "家用人形机器人 NEO 开始交付，第一批给了亲友",
+   "sum": "1X 赶在年底前两天宣布，第一批 NEO 已送进旧金山湾区的家庭，收货的是预订过的亲友，其中有一位前 OpenAI 研究员。原来由员工远程代为操作的“专家模式”，已从标准产品里去掉，用户可以自己用键盘、手柄或头显操控。售价 2 万美元，或每月 499 美元。",
+   "why": "取消远程代操作是比交付更大的变化。它解决了“陌生人透过机器人看我家”的隐私顾虑，也撤掉了兜底：以后做不成的事，就是做不成。先给熟人用，能换来宽容的反馈和真实家庭数据。行业的问题会从“能不能发货”转到“一周能独立完成几件家务”。",
+   "doubt": "公司没有公布交付了多少台，亲友也不等于普通客户。开发者要等到 2027 年，其他预订者没有时间表。公司承认成功率随任务和环境而变，没有给出数字。",
+   "src": [
+    [
+     "Humanoids Daily",
+     "https://www.humanoidsdaily.com/news/1x-neo-deliveries-start-friends-family-developers-2027"
+    ],
+    [
+     "Digital Trends",
+     "https://digitaltrends.com/cool-tech/1x-has-started-shipping-its-20000-humanoid-robot-but-theres-a-catch"
+    ]
+   ],
+   "on": "2026-12-31"
+  },
+  {
+   "id": "suleyman-2027",
+   "kind": "推文",
+   "field": "AI",
+   "date": "2026-12-29",
+   "title": "2027 年的 15 个预测：八月前，多数电脑上的工作 AI 都能做",
+   "who": "Mustafa Suleyman",
+   "role": "微软 AI 业务 CEO",
+   "sum": "他发长文列出 15 个预测。几个最具体的是：明年底的顶尖模型，训练算力会是 2026 年初的一百倍；到八月，AI 能处理多数在电脑上完成的专业任务，但岗位消失要五年以上；人形机器人一年出货超过十万台，多数由中国制造；还会出现一次严重的 AI 失控事件。",
+   "why": "他把“任务”和“岗位”分开，这一点最有用。一个岗位是很多任务加上责任和信任，任务先被拿走，岗位才慢慢变形。对个人来说，更实际的做法是列出自己每周的任务，看哪些已经能交出去，把时间换到判断和沟通上。",
+   "doubt": "这是预测，不是数据。他负责微软的 AI 业务，说得越快越猛，对行业融资和销售越有利。原帖没能打开，内容依据两家媒体的整理，个别表述可能有出入。",
+   "src": [
+    [
+     "原帖",
+     "https://x.com/mustafasuleyman/article/2137942334503370810"
+    ],
+    [
+     "XiaoHu.AI 整理",
+     "https://xiaohu.ai/en/article/suleyman-15-predictions-2027/"
+    ],
+    [
+     "AI Chat Daily",
+     "https://www.aichatdaily.com/ai-analysis/microsoft-ai-ceo-mustafa-suleyman-posts-15-predictions"
+    ]
+   ],
+   "on": "2026-12-31"
+  },
+  {
+   "id": "lunarlink",
+   "kind": "重磅",
+   "field": "通信",
+   "date": "2026-12-29",
+   "title": "SpaceX 申请在月球周围建一张“星链”，共 605 颗卫星",
+   "sum": "SpaceX 向美国通信监管机构申请建设 Lunarlink。288 颗绕月飞行，给月面的人和设备联网；317 颗分布在地月之间，给途中的飞船通信。每颗重约 2.5 吨，设计寿命五年，由星舰发射。数据主要用激光传回地球轨道上的星链卫星，再落到地面。",
+   "why": "以前每个月球任务都要自己解决通信，像每盖一栋楼就拉一根专线。有了公用网络，小公司的探测器可以做得更轻更便宜。谁先建好，谁就可能定下月球通信的接口和收费方式，这和当年铺海底电缆是一个道理。",
+   "doubt": "目前只是申请，还没有获批，也没有公布发射时间和成本。申请里要求豁免部分现行规则。它要靠星舰频繁发射才能实现，而月球上现在几乎没有用户，商业需求还谈不上。",
+   "src": [
+    [
+     "TechSpot",
+     "https://www.techspot.com/news/115167-spacex-wants-bring-starlink-style-internet-moon-605.html"
+    ],
+    [
+     "Tesla North",
+     "https://teslanorth.com/2026/12/29/spacex-lunarlink-moon-satellites-fcc"
+    ]
+   ],
+   "on": "2026-12-31"
+  },
+  {
    "id": "legged-export",
    "kind": "重磅",
    "field": "具身智能",
@@ -834,6 +926,27 @@
    "on": "2026-12-26"
   },
   {
+   "id": "kindosys",
+   "kind": "重磅",
+   "field": "医疗",
+   "date": "2026-12-11",
+   "title": "一种罕见的“细胞缺电”病，第一次有了获批的药",
+   "sum": "美国监管机构批准 Kindosys，用于原发性丙酮酸脱氢酶复合物缺乏症。这种遗传病让细胞难以把糖变成能量，美国患者约一千人。与条件相近、未用药的患者相比，用药者三年半内的死亡风险低约 83%。这款药去年被退回过一次，补充资料后今年获批。",
+   "why": "病人太少，做不了大型试验，这是罕见病药最难过的一关。这次监管机构把 34 人的随机试验、病人的历史记录和提前用药的数据合起来看。这条路走通，其他几百、几千人规模的病，也有了可以参照的证据组合。",
+   "doubt": "83% 来自和历史病人的对比，不是随机对照的结果，真实效果可能在 25% 到 96% 之间，范围很宽。报道没有写明随机试验的主要目标是否达到。警示包括周围神经损伤和胎儿毒性。这是科研与监管动态，不是治疗建议。",
+   "src": [
+    [
+     "NeurologyLive",
+     "https://www.neurologylive.com/view/sodium-dichloroacetate-fda-approved-first-therapy-primary-pyruvate-dehydrogenase-complex-deficiency"
+    ],
+    [
+     "BioSpace",
+     "https://www.biospace.com/fda/fda-approves-saols-kindosys-as-first-ever-treatment-for-ultrarare-mitochondrial-disease"
+    ]
+   ],
+   "on": "2026-12-31"
+  },
+  {
    "id": "hh70-record",
    "kind": "重磅",
    "field": "能源",
@@ -991,6 +1104,27 @@
     ]
    ],
    "on": "2026-12-27"
+  },
+  {
+   "id": "p-remotion",
+   "kind": "项目",
+   "field": "AI",
+   "date": "2026-10-29",
+   "title": "claude-remotion-skill：用一句话做片头、字幕动画和数据短片",
+   "sum": "一个教 AI 助手做动态图形视频的技能包。装好后直接说“给我的品牌做一个五秒片头”，它会写代码生成动画，配逐字字幕、转场和音效，再抽出画面自查、修改、重新渲染。用法是下载后把文件夹放进 Claude 的技能目录，桌面版可以上传技能文件。",
+   "why": "剪辑软件做出来的是一条片子，代码做出来的是一个模板。换掉文字、数字和语言，就能批量出同一风格的版本，适合每周重复的行情短片、活动预告和多语言字幕。适合有固定栏目、愿意花半天把第一个模板调好的内容团队。",
+   "doubt": "技能包本身是 MIT 许可，但它依赖的 Remotion 只对个人、非营利机构和三人以内的公司免费，更大的公司要买授权。还需要 Claude 订阅。字体、音乐和图片的版权要自己确认。说明页读的是 10 月底的存档，当时约 808 颗星，日期也按存档写。本文由 Claude 整理，Claude 是 Anthropic 的产品。",
+   "src": [
+    [
+     "GitHub 说明页",
+     "https://github.com/haidrrrry/claude-remotion-skill"
+    ],
+    [
+     "Remotion 许可证",
+     "https://github.com/remotion-dev/remotion/blob/main/LICENSE.md"
+    ]
+   ],
+   "on": "2026-12-31"
   },
   {
    "id": "musk-d2c",
