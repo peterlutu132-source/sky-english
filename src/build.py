@@ -5,6 +5,7 @@ s=open('page.html').read()
 def r(a,b):
     global s
     assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+import subprocess;subprocess.run(['node','jobs.js'],check=True)  # 清单必须按当前内容重算，否则会误删新语音
 J=json.load(open('jobs.json'));M={}
 for t,v,_ in J:
     h=hashlib.sha1((v+t).encode()).hexdigest()[:10]
