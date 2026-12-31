@@ -83,3 +83,4 @@ stories.json 的 lives 每条必须有 `card`：`{"from":哪国人（注明当�
 - `src/night.js`（录音、分格统计、推算）和 `src/asr/night-worker.js`（声音识别）。界面在 page.html 的 nt 开头的函数里。全部在手机本机运行，录音不上传，只存手机 IndexedDB，保留 7 晚。
 - 模型 `asr/night.onnx`：CED-tiny（小米语音团队，Apache 2.0，经 sherpa-onnx 导出 int8）。
 - 网页不能在锁屏后录音，所以监测时屏幕保持打开、画面变黑。每日内容任务不要改这几个文件。
+- 大牛条目可加两个字段：`bio`（一两句：哪国人、什么年代、主要贡献）和 `add`（加入日期，决定排在前面）。新人物第一次出现必须写 `bio`。
