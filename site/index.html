@@ -389,7 +389,7 @@ const dic=SR&&!wx&&!pwa?{onPartial(f){part=f},onFinal(){},onState(f){state=f},
 window.recES=true;window.claude={use:async n=>n==="tts"?tts:n==="dictation"?dic:null};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage(Object.values(MAP)),4000)).catch(()=>{});
 /* 打开或切回来时检查新版，不打断正在进行的录音、锻炼和输入 */
-const VER="cfcd4c4e5a";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
+const VER="e794982a34";let chk=0;async function fresh(){if(document.hidden||Date.now()-chk<60000)return;chk=Date.now();try{const v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;const a=document.activeElement;if(v!==VER&&!/INPUT|TEXTAREA/.test(a?.tagName||"")&&!document.querySelector(".live")&&document.getElementById("bRun").hidden&&!cur&&sessionStorage.getItem("up")!==v){sessionStorage.setItem("up",v);location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",fresh);window.addEventListener("pageshow",fresh);
 window.addEventListener("load",()=>{
  const alone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;let seen;try{seen=localStorage.getItem("en.tip")}catch(e){}
@@ -860,7 +860,7 @@ const MOD=["lang","mind","news","body"],cnt=d=>MOD.filter(m=>P.hab[d]?.[m]).leng
 function streak(){let n=0,miss=0;for(let o=good(day())?0:-1;o>-3000;o--){if(good(day(o))){n++;miss=0}else if(++miss>1)break}return n}
 /* 积分：使用、学习、锻炼都得分；每个星期几有自己的目标线，过线才撒花 */
 const HP={lang:5,mind:5,news:10,body:0},HN={lang:"语言完成",mind:"认知完成",news:"资讯完成",body:"锻炼完成"},BP={r4:12,power:35,meal:20,pose:15,desk:8},
-PS=[["body","锻炼","四个动作每记一组 3（一天最多 16 组），体态放松 15，记录睡眠 5，按目标早睡 10，记一餐 2，做到饮食目标 8"],["mind","认知","读完一本书 30，学完一章或一篇 10，写了复述再加 10，学完一个案例 15，看完一条大牛观点 4，微信读书每 10 分钟 5（最多 30），答对一课 8（答错 3），当天首次完成再加 5"],["news","资讯","深度长文 6，要闻、速递、快讯每条 1（快讯最多 10），当天首次完成再加 10"],["lang","语言","跟读 90 分以上 2、80 分以上 1，场景每练完一步 3，记住一词 1，完成再加 5"],["exp","探索","深度长文 6，人物和战例 4，替主将做一次决定 3，一条前沿 2"],["soc","超时","抖音、消消乐、微信用超了就扣分，一天最多扣 60"],["use","使用","每 3 分钟 1 分，最多 10 分"]],
+PS=[["body","锻炼","每个动作记一组 3（一天最多 16 组），体态放松 15，记录睡眠 5，按目标早睡 10，记一餐 2，做到饮食目标 8"],["mind","认知","读完一本书 30，学完一章或一篇 10，写了复述再加 10，学完一个案例 15，看完一条大牛观点 4，微信读书每 10 分钟 5（最多 30），答对一课 8（答错 3），当天首次完成再加 5"],["news","资讯","深度长文 6，要闻、速递、快讯每条 1（快讯最多 10），当天首次完成再加 10"],["lang","语言","跟读 90 分以上 2、80 分以上 1，场景每练完一步 3，记住一词 1，完成再加 5"],["exp","探索","深度长文 6，人物和战例 4，替主将做一次决定 3，一条前沿 2"],["soc","超时","抖音、消消乐、微信用超了就扣分，一天最多扣 60"],["use","使用","每 3 分钟 1 分，最多 10 分"]],
 TR=[[30,"基础"],[60,"进阶"],[100,"高阶"],[150,"强者"],[200,"卓越"],[250,"牛逼"],[300,"屌爆"],[350,"无敌"],[400,"神来"]],TD=[1,1,2,1,1,2,0],CAP={"f:":10,"w-":20,"v-":30},wdOf=(d=new Date())=>(d.getDay()+6)%7,tierOf=i=>(S.tier||TD)[i],goalOf=i=>TR[tierOf(i)][0],lvOf=t=>TR.filter(x=>t>=x[0]).length;
 function ptD(){const d=day();if(!P.pts[d]){for(const k in P.pts)delete P.pts[k].k;const h=P.hab[d]||{},b={};for(const m of MOD)if(h[m])b[m]=HP[m];P.pts[d]={b,k:{}}}return P.pts[d]}
 const ptSum=()=>Object.values(ptD().b).reduce((a,b)=>a+b,0);
@@ -1432,7 +1432,7 @@ hip:["髋前侧拉伸","前后弓步，后膝着地，骨盆往前推，上身�
 cat:["猫牛式","四点跪地，吸气塌腰抬头，呼气拱背低头，跟着呼吸走。",[[80,64,"71,58 54,44 36,58|36,58 36,90 18,90|71,58 71,90"],[82,44,"71,54 54,64 36,54|36,54 36,90 18,90|71,54 71,90"]]],
 breath:["腹式呼吸","吸气 4 秒肚子鼓起，呼气 6 秒慢慢放松，肩膀不动。",[[50,26,"50,34 50,68|50,68 28,84 62,88|50,68 72,84 38,88|50,40 38,54 48,60|50,40 62,54 52,60"],[50,24,"50,32 50,68|50,68 28,84 62,88|50,68 72,84 38,88|50,38 34,54 44,60|50,38 66,54 56,60"]]],
 scap:["肩胛后夹","双臂弯曲，肩胛骨往中间夹，停 2 秒，胸口打开。",[[50,18,"50,26 50,60|50,60 42,92|50,60 58,92|50,32 38,46 48,54|50,32 62,46 52,54"],[50,18,"50,26 50,60|50,60 42,92|50,60 58,92|50,32 30,42 26,26|50,32 70,42 74,26"]]]};
-const RT=[["r4","四个动作","马步、俯卧撑、胯下击掌、两侧抬腿",[["horse"],["push"],["clap"],["side"]],20],["meal","饭后活动","饭后轻活动，帮助平稳餐后血糖",[["march",120],["sit",40],["calf",40],["march",90],["push",30],["sit",40],["march",120]],10],
+const RT=[["r4","动作满 4 组","六个动作任选",[["horse"],["push"],["clap"],["side"]],20],["meal","饭后活动","饭后轻活动，帮助平稳餐后血糖",[["march",120],["sit",40],["calf",40],["march",90],["push",30],["sit",40],["march",120]],10],
 ["power","力量训练","俯卧撑和马步为主，练肌肉、提代谢",[["march",60],["push",30],["horse",30],["bridge",40],["bird",40],["push",30],["horse",30],["bridge",40],["bird",40],["breath",60]],20],
 ["pose","体态放松","缓解久坐含胸、头前伸和腰紧",[["cat",60],["angel",50],["chin",40],["chest",60],["hip",80],["scap",40],["breath",90]],8],
 ["desk","办公室微运动","久坐时起来动一动，不用换衣服",[["march",60],["scap",30],["calf",40],["chin",30]],4]];
@@ -1442,20 +1442,20 @@ function fig(m){const N="http://www.w3.org/2000/svg",v=document.createElementNS(
   m[2].forEach(([x,y,l],i)=>{const g=add(v,"g",{class:i?"b":"a"});add(g,"circle",{cx:x,cy:y,r:7});l.split("|").forEach(p=>add(g,"polyline",{points:p}))});return v}
 let B=null,ac=null;
 function beep(f=880,t=.15){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch(e){}}
-/* 四个动作只记组数。目标由历史推出来：做满 3 天加一点；实际做得更多，第二天直接按做到的来；连着 2 天够不着就降到做得到的量 */
-const MVR={horse:["马步",20,5,"秒",[35,60],180,5],push:["俯卧撑",5,1,"个",[10,20],60,1],clap:["胯下击掌",20,4,"下",[32,48],120,2],side:["两侧抬腿",8,2,"下",[12,16],50,1]},MVK=Object.keys(MVR),
+/* 动作只记组数。目标由历史推出来：做满 3 天加一点；实际做得更多，第二天直接按做到的来；连着 2 天够不着就降到做得到的量 */
+const MVR={horse:["马步",20,5,"秒",[35,60],180,5],push:["俯卧撑",5,1,"个",[10,20],60,1],clap:["胯下击掌",20,4,"下",[32,48],120,2],side:["两侧抬腿",8,2,"下",[12,16],50,1],calf:["站立踮脚",15,3,"下",[25,35],100,1],box:["拳击",30,10,"秒",[60,90],300,10]},MVK=Object.keys(MVR),
 mvS=(k,d=day())=>hN("h-rep")[d]?.[k]||[],mvT=(d=day())=>MVK.reduce((a,k)=>a+mvS(k,d).length,0),
 mvG=k=>{const[,g0,st,,th,cap]=MVR[k],h=hN("h-rep");let g=g0,c=0,l=0;const rd=()=>g<th[0]?2:g<th[1]?3:4;
   for(const d of Object.keys(h).filter(d=>/^\d/.test(d)&&d<day()).sort()){const A=[...(h[d][k]||[])].sort((a,b)=>b-a);if(!A.length)continue;const q=A[rd()-1]||0;if(q>=g+st){g=Math.min(cap,q);c=l=0}else if(q>=g){l=0;if(++c>=3){g=Math.min(cap,g+st);c=0}}else if(A[0]<g){if(++l>=2){g=A[0];c=l=0}}else l=0}
   return{g,c,rd:rd(),st}},
 rds=(d=day())=>(P.body[d]||[]).filter(k=>k==="r4").length;
-const mvD={};let mvR=null;
-/* 做一组：马步先准备 3 秒再倒计时，到点自动记；其他动作做完点一下就记 */
-function mvGo(k,n){try{ac=ac||new(self.AudioContext||self.webkitAudioContext)();ac.resume()}catch(e){}mvR={k,n,t:Date.now()+(k==="horse"?3000:0),last:null};navigator.wakeLock?.request("screen").then(w=>{if(mvR)mvR.w=w;else w.release()}).catch(()=>{});mvR.iv=setInterval(mvTick,200);bodyV();scrollTo({top:0})}
+const mvD={},mvTm=k=>MVR[k][3]==="秒";let mvR=null;
+/* 做一组：按秒的（马步、拳击）先准备 3 秒再倒计时，到点自动记；其他动作做完点一下就记 */
+function mvGo(k,n){try{ac=ac||new(self.AudioContext||self.webkitAudioContext)();ac.resume()}catch(e){}mvR={k,n,t:Date.now()+(mvTm(k)?3000:0),last:null};navigator.wakeLock?.request("screen").then(w=>{if(mvR)mvR.w=w;else w.release()}).catch(()=>{});mvR.iv=setInterval(mvTick,200);bodyV();scrollTo({top:0})}
 function mvX(){if(!mvR)return;clearInterval(mvR.iv);mvR.w?.release().catch(()=>{});mvR=null;$("bSeg").hidden=false}
 function mvEnd(v){const k=mvR.k;mvX();if(v>0){mvD[k]=mvD[k]||v;mvPut(k,[...mvS(k),v].slice(0,12),1)}else bodyV();$("mv-"+k)?.scrollIntoView({block:"center"})}
-function mvTick(){if(!mvR)return;const s=(Date.now()-mvR.t)/1000,c=$("mvK");if(!c)return;if(mvR.k==="horse"){const pre=s<0,left=Math.ceil(pre?-s:mvR.n-s);if(!pre&&left<=0){beep(990,.6);mvEnd(mvR.n);return}const key=pre+"|"+left;if(key!==mvR.last){if(mvR.last&&pre!==mvR.last.startsWith("true"))beep(880,.3);else if(pre||left<=3)beep(660,.1);mvR.last=key;c.textContent=left;$("mvP").textContent=pre?"准备":"坚持住，还剩";$("mvF").style.width=(pre?0:Math.min(100,s/mvR.n*100))+"%"}}else $("mvP").textContent="用时 "+Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
-function mvRun(){const{k,n}=mvR,[nm,,,u]=MVR[k],e=mk("div","stage mvrun"),hs=k==="horse",p=mk("p","mvp",hs?"准备":"用时 0:00"),c=mk("div","mvk",hs?3:n),ok=mk("button","main",hs?"提前结束":"做完了"),no=mk("button","","取消"),row=mk("div","mvbt");p.id="mvP";c.id="mvK";e.append(mk("h2","",nm+(hs?"　"+n+" 秒":"")),p,c);
+function mvTick(){if(!mvR)return;const s=(Date.now()-mvR.t)/1000,c=$("mvK");if(!c)return;if(mvTm(mvR.k)){const pre=s<0,left=Math.ceil(pre?-s:mvR.n-s);if(!pre&&left<=0){beep(990,.6);mvEnd(mvR.n);return}const key=pre+"|"+left;if(key!==mvR.last){if(mvR.last&&pre!==mvR.last.startsWith("true"))beep(880,.3);else if(pre||left<=3)beep(660,.1);mvR.last=key;c.textContent=left;$("mvP").textContent=pre?"准备":mvR.k==="box"?"出拳，还剩":"坚持住，还剩";$("mvF").style.width=(pre?0:Math.min(100,s/mvR.n*100))+"%"}}else $("mvP").textContent="用时 "+Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function mvRun(){const{k,n}=mvR,[nm,,,u]=MVR[k],e=mk("div","stage mvrun"),hs=mvTm(k),p=mk("p","mvp",hs?"准备":"用时 0:00"),c=mk("div","mvk",hs?3:n),ok=mk("button","main",hs?"提前结束":"做完了"),no=mk("button","","取消"),row=mk("div","mvbt");p.id="mvP";c.id="mvK";e.append(mk("h2","",nm+(hs?"　"+n+" 秒":"")),p,c);
   if(hs){const b=mk("div","mvf"),i=mk("i");i.id="mvF";b.append(i);e.append(b);ok.onclick=()=>{const v=Math.round((Date.now()-mvR.t)/1000);mvEnd(v>=3?Math.min(v,mvR.n):0)}}
   else{const a=mk("button","","−"),z=mk("button","","+"),q=mk("div","mvadj"),f=d=>{mvR.n=Math.max(1,mvR.n+d);c.textContent=mvR.n};a.setAttribute("aria-label","少做了一"+u);z.setAttribute("aria-label","多做了一"+u);a.onclick=()=>f(-1);z.onclick=()=>f(1);q.append(a,mk("span","",(k==="side"?"每侧，":k==="clap"?"左右共，":"")+"按实际做到的改"),z);e.append(q);ok.onclick=()=>mvEnd(mvR.n)}
   no.onclick=()=>mvEnd(0);row.append(ok,no);e.append(row);return e}
